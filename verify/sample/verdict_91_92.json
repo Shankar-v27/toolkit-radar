@@ -1,0 +1,76 @@
+[
+  {
+    "id": 91,
+    "name": "NotebookLM",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/set-up-notebooklm"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://github.com/google/mcp/issues/19"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/notebooklm"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/set-up-notebooklm"
+      }
+    },
+    "notes": "All 6 fields hold: REST v1alpha discoveryengine API, OAuth2 bearer (gcloud), NotebookLM Enterprise license + GCP billing required (paid_plan_required), no official Google MCP (open feature request google/mcp#19, community servers only), composio.dev/toolkits/notebooklm is 404 (docs list only a 0-tool GOOGLE_NOTEBOOKLM placeholder). Caveat outside the 6 checked fields: the row's api_surface.notes/blocker claim audio-overview generation is not exposed, but notebooks.audioOverviews.create IS documented (docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-audio-overview); chat/Q&A remains unexposed, so verdict red still stands on the enterprise-licensing gate."
+  },
+  {
+    "id": 92,
+    "name": "Otter AI",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://help.otter.ai/hc/en-us/articles/4412365535895-Does-Otter-offer-an-open-API"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/otter"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+      }
+    },
+    "notes": "Official docs confirm all 6: Public API is REST (Bearer API keys created in Integrations > Developer, cursor pagination, webhooks), 'available for all Enterprise workspaces... contact your Otter account manager' (partner_gated), official Otter MCP Server documented at help.otter.ai with OAuth (matches auth_methods OAuth2), composio.dev/toolkits/otter is 404 and no Otter entry among Composio's 1403 toolkits. Minor caveat: the blocker's claim that the MCP (not just the API) is Enterprise-gated is not stated in the MCP help article, which shows OAuth setup via Claude/ChatGPT connectors with no plan restriction mentioned; the red verdict on API access still stands."
+  }
+]

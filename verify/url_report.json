@@ -1,21 +1,11 @@
 {
- "total_citations": 437,
- "unique_urls": 388,
- "ok": 396,
+ "total_citations": 449,
+ "unique_urls": 398,
+ "ok": 409,
  "negative_evidence": 17,
  "bot_blocked": 23,
- "dead": 1,
- "dead_list": [
-  {
-   "id": 73,
-   "app": "Linear",
-   "claim": "mcp",
-   "url": "https://linear.app/docs/mcp",
-   "status": 503,
-   "ok": false,
-   "negative_evidence": false
-  }
- ],
+ "dead": 0,
+ "dead_list": [],
  "blocked_list": [
   {
    "id": 1,
@@ -380,6 +370,15 @@
    "negative_evidence": false
   },
   {
+   "id": 4,
+   "app": "Attio",
+   "claim": "existing_mcp",
+   "url": "https://docs.attio.com/mcp/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
    "id": 5,
    "app": "Twenty",
    "claim": "auth",
@@ -423,6 +422,15 @@
    "status": 404,
    "ok": false,
    "negative_evidence": true
+  },
+  {
+   "id": 5,
+   "app": "Twenty",
+   "claim": "existing_mcp",
+   "url": "https://twenty.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
   },
   {
    "id": 6,
@@ -1631,6 +1639,33 @@
    "negative_evidence": false
   },
   {
+   "id": 34,
+   "app": "GoHighLevel",
+   "claim": "access",
+   "url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxAccount",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 34,
+   "app": "GoHighLevel",
+   "claim": "buildability",
+   "url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxPIT",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 34,
+   "app": "GoHighLevel",
+   "claim": "buildability",
+   "url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxPIT",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
    "id": 35,
    "app": "Mailchimp",
    "claim": "auth",
@@ -2252,6 +2287,15 @@
    "negative_evidence": false
   },
   {
+   "id": 50,
+   "app": "fanbasis",
+   "claim": "access",
+   "url": "https://www.fanbasis.com/terms",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
    "id": 51,
    "app": "DataForSEO",
    "claim": "auth",
@@ -2583,6 +2627,15 @@
    "status": 404,
    "ok": false,
    "negative_evidence": true
+  },
+  {
+   "id": 59,
+   "app": "Waterfall.io",
+   "claim": "access",
+   "url": "https://www.waterfall.io/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
   },
   {
    "id": 60,
@@ -3111,8 +3164,8 @@
    "app": "Linear",
    "claim": "mcp",
    "url": "https://linear.app/docs/mcp",
-   "status": 503,
-   "ok": false,
+   "status": 200,
+   "ok": true,
    "negative_evidence": false
   },
   {
@@ -3587,7 +3640,16 @@
    "id": 86,
    "app": "QuickBooks",
    "claim": "access",
-   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes/manage-your-sandboxes",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 86,
+   "app": "QuickBooks",
+   "claim": "api_surface",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started",
    "status": 200,
    "ok": true,
    "negative_evidence": false
@@ -3614,6 +3676,15 @@
    "id": 87,
    "app": "Xero",
    "claim": "auth",
+   "url": "https://developer.xero.com/documentation/guides/oauth2/overview/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 87,
+   "app": "Xero",
+   "claim": "auth",
    "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
    "status": 200,
    "ok": true,
@@ -3623,7 +3694,25 @@
    "id": 87,
    "app": "Xero",
    "claim": "access",
+   "url": "https://developer.xero.com/documentation/development-accounts/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 87,
+   "app": "Xero",
+   "claim": "access",
    "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 87,
+   "app": "Xero",
+   "claim": "api_surface",
+   "url": "https://developer.xero.com/documentation/api/accounting/overview",
    "status": 200,
    "ok": true,
    "negative_evidence": false
@@ -3795,6 +3884,15 @@
    "app": "NotebookLM",
    "claim": "composio",
    "url": "https://request.composio.dev/boards/tool-requests/posts/notebooklm",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 91,
+   "app": "NotebookLM",
+   "claim": "api_surface",
+   "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-audio-overview",
    "status": 200,
    "ok": true,
    "negative_evidence": false

@@ -1,0 +1,76 @@
+[
+  {
+    "id": 23,
+    "name": "Zoho Cliq",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.zoho.com/cliq/help/restapi/v2/"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.zoho.com/cliq/pricing.html"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.zoho.com/cliq/help/restapi/v2/"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp-tools.html"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/zoho_cliq"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.zoho.com/cliq/help/restapi/v2/"
+      }
+    },
+    "notes": "All six fields hold: docs state the API 'uses the OAuth 2.0 protocol' exclusively, REST v2 with broad module coverage, free plan exists, official Zoho Cliq MCP server documented on zoho.com (tools page lists 21 modules vs the row's '~23' -- cosmetic only), and composio.dev/toolkits/zoho_cliq (and zoho-cliq) return 404 with no Cliq toolkit in Composio's catalog."
+  },
+  {
+    "id": 24,
+    "name": "Lark (Larksuite)",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/reference/authen-v1/access_token/create"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.larksuite.com/en_us/plans"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://open.larksuite.com/document/server-docs/getting-started/terminology"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/mcp_introduction"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/lark"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://github.com/larksuite/lark-openapi-mcp"
+      }
+    },
+    "notes": "All six fields hold: official docs show OAuth2 authorization_code flow plus app/tenant/user access tokens (matches OAuth2+Token), HTTP/REST open-apis endpoints, free Starter plan with self-serve custom-app creation yielding App ID/Secret in Developer Console, official larksuite/lark-openapi-mcp documented on open.larksuite.com, and composio.dev/toolkits/lark, /larksuite, /feishu all return 404."
+  }
+]

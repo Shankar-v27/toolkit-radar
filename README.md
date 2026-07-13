@@ -42,6 +42,8 @@ python3 verify/check_urls.py
 python3 verify/verify_sample.py --n 20
 
 # 5. Adjudicate refutations by hand -> verify/corrections.json, then
+#    (order matters: merge.py rebuilds results.json from raw, so fixes replay after it)
+python3 verify/reapply_url_fixes.py
 python3 verify/apply_corrections.py
 
 # 6. Recompute aggregates for the page

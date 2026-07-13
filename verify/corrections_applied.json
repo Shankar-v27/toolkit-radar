@@ -1,0 +1,65 @@
+[
+ {
+  "id": 4,
+  "app": "Attio",
+  "field": "existing_mcp.exists",
+  "old": "community",
+  "new": "official",
+  "evidence_url": "https://docs.attio.com/mcp/overview",
+  "adjudication": "Verifier found Attio's official hosted MCP at mcp.attio.com, documented at docs.attio.com/mcp/overview and announced in the 2026 changelog. Researcher's sources predated it. Accepted."
+ },
+ {
+  "id": 5,
+  "app": "Twenty",
+  "field": "existing_mcp.exists",
+  "old": "community",
+  "new": "official",
+  "evidence_url": "https://twenty.com/",
+  "adjudication": "Twenty's homepage states every Cloud workspace ships with a native MCP server (OAuth). Accepted."
+ },
+ {
+  "id": 34,
+  "app": "GoHighLevel",
+  "field": "access",
+  "old": "self_serve_trial",
+  "new": "self_serve_free",
+  "evidence_url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxAccount",
+  "adjudication": "Free Marketplace developer signup grants a self-serve sandbox with working OAuth installs and Private Integration Tokens \u2014 no paid/trial account needed. Accepted."
+ },
+ {
+  "id": 34,
+  "app": "GoHighLevel",
+  "field": "buildability.verdict",
+  "old": "yellow",
+  "new": "green",
+  "evidence_url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxPIT",
+  "adjudication": "The yellow verdict's sole blocker was the assumed trial gate; the free sandbox invalidates it. Accepted."
+ },
+ {
+  "id": 34,
+  "app": "GoHighLevel",
+  "field": "buildability.blocker",
+  "old": "No free tier \u2014 a paid/trial HighLevel account is needed to obtain a Private Integration Token or test an OAuth app.",
+  "new": "none",
+  "evidence_url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxPIT",
+  "adjudication": "Follows from the verdict correction."
+ },
+ {
+  "id": 50,
+  "app": "fanbasis",
+  "field": "access",
+  "old": "self_serve_free",
+  "new": "admin_approval",
+  "evidence_url": "https://www.fanbasis.com/terms",
+  "adjudication": "FanBasis terms require Payment-Partner approval with KYC/AML/OFAC screening before seller onboarding; API keys only issue from an approved seller dashboard. Researcher had flagged this row low-confidence. Accepted."
+ },
+ {
+  "id": 59,
+  "app": "Waterfall.io",
+  "field": "access",
+  "old": "self_serve_trial",
+  "new": "partner_gated",
+  "evidence_url": "https://www.waterfall.io/",
+  "adjudication": "Site's only CTA is Book a Call; no signup, trial, or pricing exists; app.waterfall.io does not resolve; full docs index has no key-acquisition page. Accepted."
+ }
+]

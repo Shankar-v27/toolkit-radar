@@ -1,0 +1,76 @@
+[
+  {
+    "id": 52,
+    "name": "SE Ranking",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://seranking.com/api.html"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://seranking.com/api-pricing.html"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://seranking.com/api.html"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://seranking.com/mcp.html"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/seranking"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://seranking.com/api-pricing.html"
+      }
+    },
+    "notes": "All six fields hold: official api-pricing.html states '14-day trial to test every API endpoint' with 100K credits and 'Full API & MCP access from day one' (self_serve_trial confirmed); single API key auth; REST/JSON; official MCP at seranking.com/mcp.html (now advertises 180+ tools vs row's 160+, immaterial to exists=official); composio.dev/toolkits/seranking and /se_ranking both 404."
+  },
+  {
+    "id": 59,
+    "name": "Waterfall.io",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.waterfall.io/"
+      },
+      "access": {
+        "verdict": "refute",
+        "correct_value": "partner_gated",
+        "evidence_url": "https://www.waterfall.io/book-a-call"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.waterfall.io/"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://registry.modelcontextprotocol.io/v0/servers?search=waterfall"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/waterfall"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.waterfall.io/"
+      }
+    },
+    "notes": "access refuted: not self_serve_trial. Every CTA on waterfall.io is 'Book a Call' (no signup/get-started/trial button, no pricing, no free credits), app.waterfall.io does not resolve (DNS ENOTFOUND), and docs.waterfall.io (incl. full llms.txt index of all 40 pages) has zero getting-started/signup/API-key-acquisition page - keys come only after a sales conversation, i.e. sales/partner-gated. Auth (x-api-key header), REST (api.waterfall.io + OpenAPI spec), no MCP (registry search returns only unrelated 'waterfallbridge' variance-analysis servers), and composio 404 all confirm. Yellow buildability stands, though the row's 'signup appears self-serve' rationale is wrong - the gate is harder than stated."
+  }
+]

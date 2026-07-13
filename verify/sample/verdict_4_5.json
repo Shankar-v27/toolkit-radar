@@ -1,0 +1,76 @@
+[
+  {
+    "id": 4,
+    "name": "Attio",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.attio.com/rest-api/guides/authentication"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://attio.com/pricing"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.attio.com/rest-api/guides/authentication"
+      },
+      "existing_mcp": {
+        "verdict": "refute",
+        "correct_value": "official",
+        "evidence_url": "https://docs.attio.com/mcp/overview"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/attio"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://attio.com/pricing"
+      }
+    },
+    "notes": "Attio now ships an official hosted MCP server (mcp.attio.com, docs.attio.com/mcp/overview, changelog 2026) so existing_mcp=community is stale; everything else checks out, incl. API+webhook access on the Free plan and the 99-tool Composio Attio toolkit."
+  },
+  {
+    "id": 5,
+    "name": "Twenty",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.twenty.com/developers/api-and-webhooks/api"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://twenty.com/pricing"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.twenty.com/developers/api-and-webhooks/api"
+      },
+      "existing_mcp": {
+        "verdict": "refute",
+        "correct_value": "official",
+        "evidence_url": "https://twenty.com/"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/twenty"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.twenty.com/developers/api-and-webhooks/api"
+      }
+    },
+    "notes": "twenty.com homepage now states 'Every Cloud workspace ships with a native MCP server' (OAuth-connected), refuting existing_mcp=community; API keys + OAuth, REST+GraphQL Core/Metadata APIs and 100 req/min confirmed in official docs; no Twenty toolkit on Composio (404 at /toolkits/twenty and /toolkits/twenty_crm); cloud is trial/paid but free open-source self-hosting yields full API credentials, so self_serve_free stands as the lowest gate."
+  }
+]

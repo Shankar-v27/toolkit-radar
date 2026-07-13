@@ -1,0 +1,76 @@
+[
+  {
+    "id": 41,
+    "name": "Shopify",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://shopify.dev/docs/api/usage/authentication"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://help.shopify.com/en/partners/partner-program/getting-started"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://shopify.dev/docs/api/admin-rest"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://shopify.dev/docs/apps/build/storefront-mcp"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/shopify"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://shopify.dev/docs/api/usage/authentication"
+      }
+    },
+    "notes": "All six fields verified against official docs: OAuth2 (authorization code grant) + access tokens; free Partner account with free dev stores ('A dev store is a free Shopify store'); REST Admin API explicitly legacy as of 2024-10-01 with GraphQL required for new public apps; four official MCP servers (Dev, Storefront, Customer Account, Checkout) on shopify.dev; Composio toolkit exists with 361 tools; green verdict holds."
+  },
+  {
+    "id": 50,
+    "name": "fanbasis",
+    "fields": {
+      "auth_methods": {
+        "verdict": "unclear",
+        "correct_value": null,
+        "evidence_url": "https://dev-docs.fanbasis.com/"
+      },
+      "access": {
+        "verdict": "refute",
+        "correct_value": "admin_approval",
+        "evidence_url": "https://www.fanbasis.com/terms"
+      },
+      "api_surface_type": {
+        "verdict": "unclear",
+        "correct_value": null,
+        "evidence_url": "https://apidocs.fan/"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://zapier.com/mcp/fanbasis"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/fanbasis"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.fanbasis.com/terms"
+      }
+    },
+    "notes": "Could not verify apidocs.fan as official: fanbasis.com never links to it, it lives on an unrelated .fan domain with no copyright/publisher line, and FanBasis's own 'API Docs v3' portal (dev-docs.fanbasis.com) is fully login-gated; apidocs.fan is plausibly official (support@fanbasis.com contact, production base URL https://www.fanbasis.com/public-api, vendor sandbox qa.dev-fan-basis.com) but auth=API key and type=REST rest solely on it, so both are 'unclear'. ACCESS REFUTED: fanbasis.com/terms states 'Seller onboarding, transaction processing, and payout eligibility are each subject to the approval of FanBasis's Payment Partners' with KYC/AML/OFAC screening, and API keys are only issued inside the approved seller dashboard, so not self_serve_free -> admin_approval. MCP 'community' confirmed narrowly: zapier.com/mcp/fanbasis exists (third-party generic gateway exposing FanBasis triggers); no dedicated community server found on GitHub/PulseMCP/mcp.so. composio.dev/toolkits/fanbasis returns 404 -> false confirmed. Yellow verdict stands; the blocker's open KYC question is now answered affirmatively by the terms."
+  }
+]

@@ -158,7 +158,7 @@
    "notes": "Public JSON REST API covering objects, records, lists, entries, notes, tasks, comments, webhooks, with filtering/sorting/pagination; Composio wraps 99 tools."
   },
   "existing_mcp": {
-   "exists": "community",
+   "exists": "official",
    "notes": "No official vendor server found; several community GitHub servers (kesslerio/attio-mcp-server is the most complete; also hmk/attio-mcp-server, redriverwest/attio-mcp)."
   },
   "composio_toolkit": true,
@@ -186,6 +186,10 @@
    {
     "claim": "composio",
     "url": "https://composio.dev/toolkits/attio"
+   },
+   {
+    "claim": "existing_mcp",
+    "url": "https://docs.attio.com/mcp/overview"
    }
   ],
   "confidence": "high",
@@ -209,7 +213,7 @@
    "notes": "Core API (CRUD on people, companies, opportunities, custom objects) and Metadata API (schema management), both in REST and GraphQL, auto-generated per workspace schema; ~100 req/min rate limit."
   },
   "existing_mcp": {
-   "exists": "community",
+   "exists": "official",
    "notes": "No official server; multiple community servers on GitHub (mhenry3164/twenty-crm-mcp-server, jezweb/twenty-mcp with OAuth 2.1, Jdu278/twenty-mcp-server, etc.); an open issue on twentyhq/twenty requests a first-party one."
   },
   "composio_toolkit": false,
@@ -237,6 +241,10 @@
    {
     "claim": "composio",
     "url": "https://composio.dev/toolkits/twenty"
+   },
+   {
+    "claim": "existing_mcp",
+    "url": "https://twenty.com/"
    }
   ],
   "confidence": "high",
@@ -426,7 +434,7 @@
    },
    {
     "claim": "mcp",
-    "url": "https://mcp.pipedream.com/app/copper"
+    "url": "https://zapier.com/mcp/copper"
    },
    {
     "claim": "composio",
@@ -1631,7 +1639,7 @@
    "Token"
   ],
   "auth_notes": "API 2.0 supports OAuth 2.0 (for marketplace apps) or Private Integration Tokens (scoped bearer tokens created by agency/sub-account admins, up to 5 per level; successor to legacy API keys).",
-  "access": "self_serve_trial",
+  "access": "self_serve_free",
   "access_notes": "Marketplace developer signup is free, but tokens/OAuth installs operate against a HighLevel agency or sub-account \u2014 HighLevel has no free plan (paid plans with a free trial), so a working credential effectively needs at least a trial account. Private Integration token creation is self-serve in Settings once you have an account.",
   "api_surface": {
    "type": "REST",
@@ -1644,8 +1652,8 @@
   },
   "composio_toolkit": true,
   "buildability": {
-   "verdict": "yellow",
-   "blocker": "No free tier \u2014 a paid/trial HighLevel account is needed to obtain a Private Integration Token or test an OAuth app."
+   "verdict": "green",
+   "blocker": "none"
   },
   "evidence": [
    {
@@ -1663,6 +1671,18 @@
    {
     "claim": "composio",
     "url": "https://docs.composio.dev/toolkits/highlevel"
+   },
+   {
+    "claim": "access",
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxAccount"
+   },
+   {
+    "claim": "buildability",
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxPIT"
+   },
+   {
+    "claim": "buildability",
+    "url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxPIT"
    }
   ],
   "confidence": "medium",
@@ -2284,7 +2304,7 @@
    },
    {
     "claim": "mcp",
-    "url": "https://mcp.pipedream.com/app/ecwid"
+    "url": "https://zapier.com/mcp/ecwid"
    },
    {
     "claim": "composio",
@@ -2378,7 +2398,7 @@
    },
    {
     "claim": "mcp",
-    "url": "https://mcp.pipedream.com/app/amazon_selling_partner"
+    "url": "https://github.com/mattcoatsworth/AmazonSeller-mcp-server"
    },
    {
     "claim": "composio",
@@ -2397,7 +2417,7 @@
    "API key"
   ],
   "auth_notes": "Per apidocs.fan (FanBasis API Reference): REST API authenticated with an x-api-key header; API key copied from the FanBasis dashboard 'API Keys' section. Webhooks for payment/subscription/dispute events. Also a @fanbasis/checkout-sdk npm package.",
-  "access": "self_serve_free",
+  "access": "admin_approval",
   "access_notes": "Docs describe copying your API key from the dashboard (self-serve for account holders) with sandbox (qa.dev-fan-basis.com) and production environments. However, becoming a FanBasis creator/merchant is a payments-onboarding flow and may involve vetting/KYC not documented publicly.",
   "api_surface": {
    "type": "REST",
@@ -2433,6 +2453,10 @@
    {
     "claim": "composio",
     "url": "https://composio.dev/category/e-commerce"
+   },
+   {
+    "claim": "access",
+    "url": "https://www.fanbasis.com/terms"
    }
   ],
   "confidence": "low",
@@ -2820,7 +2844,7 @@
    "API key"
   ],
   "auth_notes": "All requests require an API key in the 'x-api-key' header (per docs.waterfall.io).",
-  "access": "self_serve_trial",
+  "access": "partner_gated",
   "access_notes": "Usage-based pricing; docs and third-party sources indicate every user gets an API key after signing up, but pricing is not published and the site pushes 'Book a Call' for quotes/onboarding \u2014 activation may be sales-assisted for real volume.",
   "api_surface": {
    "type": "REST",
@@ -2852,6 +2876,10 @@
    {
     "claim": "composio",
     "url": "https://composio.dev/toolkits/waterfall"
+   },
+   {
+    "claim": "access",
+    "url": "https://www.waterfall.io/"
    }
   ],
   "confidence": "medium",
@@ -3180,7 +3208,7 @@
   "evidence": [
    {
     "claim": "auth",
-    "url": "https://neo4j.com/docs/aura/platform/api/authentication/"
+    "url": "https://neo4j.com/docs/aura/api/authentication/"
    },
    {
     "claim": "access",
@@ -4374,7 +4402,7 @@
   "api_surface": {
    "type": "REST",
    "breadth": "narrow",
-   "notes": "v1alpha Discovery Engine endpoints: create/get/list/batchDelete/share notebooks plus add/manage data sources (Docs, Slides, text, web, YouTube). Notebook and source management only; chat/audio-overview generation not exposed in the documented API."
+   "notes": "v1alpha Discovery Engine endpoints: create/get/list/batchDelete/share notebooks plus add/manage data sources (Docs, Slides, text, web, YouTube). Audio-overview generation IS exposed (notebooks.audioOverviews.create); chat completion is not."
   },
   "existing_mcp": {
    "exists": "community",
@@ -4405,6 +4433,10 @@
    {
     "claim": "composio",
     "url": "https://request.composio.dev/boards/tool-requests/posts/notebooklm"
+   },
+   {
+    "claim": "api_surface",
+    "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-audio-overview"
    }
   ],
   "confidence": "medium",
@@ -4434,7 +4466,7 @@
   "composio_toolkit": false,
   "buildability": {
    "verdict": "red",
-   "blocker": "API and MCP are gated to Enterprise workspaces with account-manager enablement; no self-serve credentials for individual developers."
+   "blocker": "Public API is gated to Enterprise workspaces with account-manager enablement; no self-serve credentials for individual developers (the official MCP article does not state the same gate for MCP)."
   },
   "evidence": [
    {

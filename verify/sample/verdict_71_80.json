@@ -1,0 +1,76 @@
+[
+  {
+    "id": 71,
+    "name": "Notion",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://developers.notion.com/docs/authorization"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.notion.com/releases/2026-05-13"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://developers.notion.com/docs/authorization"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://developers.notion.com/docs/mcp"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/notion"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://developers.notion.com/docs/getting-started"
+      }
+    },
+    "notes": "All fields hold: docs list internal tokens, personal access tokens, and OAuth 2.0 on a REST API; official hosted Notion MCP ('our hosted server') on developers.notion.com; composio.dev/toolkits/notion live with 45 tools; only SCIM/SAML are Enterprise-gated, core API is self-serve on free accounts (developer portal + PATs, individuals free forever)."
+  },
+  {
+    "id": 80,
+    "name": "Harvest",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.getharvest.com/pricing"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/harvest"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.getharvest.com/pricing"
+      }
+    },
+    "notes": "All fields hold: API v2 auth docs confirm personal access tokens + OAuth2 on REST at api.harvestapp.com/v2; getharvest.com/pricing confirms a permanently free plan (1 seat / 2 projects) with no documented API gate; official 'Harvest MCP' Help Center article found at support.getharvest.com (help.getharvest.com 403 risk avoided); composio.dev/toolkits/harvest live with 57 tools."
+  }
+]

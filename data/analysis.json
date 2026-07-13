@@ -1,0 +1,248 @@
+{
+ "n": 100,
+ "auth_methods": {
+  "OAuth2": 63,
+  "API key": 51,
+  "Token": 34,
+  "Basic": 15,
+  "Other": 7,
+  "JWT": 6,
+  "None/Public": 3,
+  "Session": 1,
+  "HMAC": 1
+ },
+ "auth_combos": {
+  "OAuth2 + Token": 21,
+  "API key": 19,
+  "API key + OAuth2": 15,
+  "OAuth2": 14,
+  "API key + Basic + OAuth2": 4,
+  "API key + Token": 4,
+  "API key + Basic": 3,
+  "Token": 2,
+  "Basic + OAuth2": 2,
+  "None/Public": 2,
+  "API key + OAuth2 + Token": 1,
+  "API key + Basic + JWT": 1,
+  "API key + Basic + Other": 1,
+  "JWT + OAuth2": 1,
+  "Other + Session + Token": 1,
+  "Basic": 1,
+  "Basic + JWT + OAuth2 + Token": 1,
+  "API key + Other + Token": 1,
+  "API key + JWT + OAuth2 + Token": 1,
+  "JWT + OAuth2 + Other + Token": 1,
+  "Basic + OAuth2 + Other + Token": 1,
+  "Basic + JWT + OAuth2": 1,
+  "API key + HMAC + None/Public + Other": 1,
+  "Other": 1
+ },
+ "access": {
+  "self_serve_free": 60,
+  "self_serve_trial": 18,
+  "partner_gated": 7,
+  "admin_approval": 7,
+  "paid_plan_required": 7,
+  "no_public_api": 1
+ },
+ "buildability": {
+  "green": 63,
+  "yellow": 29,
+  "red": 8
+ },
+ "existing_mcp": {
+  "official": 72,
+  "community": 23,
+  "none_found": 5
+ },
+ "api_type": {
+  "REST": 86,
+  "REST+GraphQL": 7,
+  "GraphQL": 3,
+  "SDK/CLI only": 2,
+  "gRPC": 1,
+  "None": 1
+ },
+ "composio_toolkit": {
+  "yes": 55,
+  "no": 45
+ },
+ "blockers_raw": {
+  "No free tier \u2014 API credentials only via 14-day trial, then a paid plan is required for ongoing access.": 1,
+  "API access requires Professional-tier or higher (trial or paid); no free tier, and the API is plan-gated.": 1,
+  "Partner/customer gate: API credentials only exist inside a paid DealCloud client site with admin-enabled API capability; no public sandbox or trial.": 1,
+  "No self-serve signup or public trial: getting a workspace (and thus an API token) requires booking a sales demo, and API access is gated to Professional plan or above.": 1,
+  "Sales/demo-gated access: no self-serve signup, trial, or sandbox, so working API credentials require becoming a customer via contact-sales despite well-documented broad REST API.": 1,
+  "Narrow, messaging-only API surface (addon-based; no broad org/user/admin endpoints), so a toolkit would be thin though credentials are free and instant.": 1,
+  "Test mode limited to 5 pre-registered recipients; real-world use requires payment method + Meta Business Verification (and app review for multi-tenant tech providers).": 1,
+  "No free tier \u2014 working credentials need a paid Aircall subscription (3-license minimum) after a 7-day trial; OAuth partner flow needed for marketplace-grade multi-tenant apps.": 1,
+  "Developer token approval process via the Google Ads API Center (manual review possible; Basic/Standard access needs a further application), plus need for a manager account.": 1,
+  "Own-account use is self-serve, but App Review / Advanced Access (ads_management) plus usage thresholds are required before an agent product can manage other users' ad accounts at production rate limits.": 1,
+  "Marketing Developer Platform product approval (access form) required even for Development tier; Standard tier requires video-demo review \u2014 a real gating process for a distributable agent toolkit.": 1,
+  "Narrow public API surface (mostly contacts/tags) limits how much of the product an agent toolkit can drive.": 1,
+  "Manual app-registration review for trial access, plus a second review to reach standard access limits.": 1,
+  "Works self-serve only for tester accounts; Meta App Review and app publication required to let real users connect, and API scope is narrow.": 1,
+  "No permanent free tier since July 2025 \u2014 credentials stop working after the 60-day trial without a paid plan; sender verification adds setup friction.": 1,
+  "Self-serve store is a 15-day trial; a long-lived free sandbox requires Partner Program approval.": 1,
+  "No self-serve credentials: requires an enterprise B2C Commerce license/instance and Account Manager access (contact-sales / partner route).": 1,
+  "API key requires a paid Commerce Advanced subscription; OAuth requires an Extension application review.": 1,
+  "API requires a paid plan (free dev upgrade exists but is a manual email process).": 1,
+  "Developer registration/approval process plus a paid Professional seller account for private apps; sandbox helps but production data needs approval.": 1,
+  "Thin, partly unverifiable documentation: main dev portal (dev-docs.fanbasis.com) is behind a login; unclear whether merchant account onboarding requires approval/KYC before API keys are issued.": 1,
+  "Paid plan required for real API access (Lite ~$129/mo); free tier only allows limited test queries and unit-based metering constrains volume.": 1,
+  "Opaque access: no published pricing or documented free credits; signup appears self-serve for an API key but working volume likely requires a sales conversation and prepaid usage.": 1,
+  "No general public read/enrichment API below Enterprise: self-serve creds only get you webhook ingestion into tables (async, table-scoped); programmatic data retrieval requires Enterprise plan or brittle wrapper patterns.": 1,
+  "No perpetual free tier \u2014 credentials come from a 30-day/credit-limited trial; sustained agent usage requires a paid account. Key-pair/PAT setup is also heavier than a simple API key.": 1,
+  "API access requires a paid Business/Enterprise plan; trial accounts cannot generate API tokens, so no self-serve free credentials.": 1,
+  "Identity unresolved and no public developer docs for any candidate: the hinted NMI-powered 'Paygent Connect' could not be found at all, and the most plausible match (Paygent Co., Ltd., Japan) gates integration specs behind a merchant contract.": 1,
+  "Conflicting access story (free tier advertised but the first documented API plan is $99/mo Developer), narrow single-purpose API, and an unbranded Supabase base URL indicating a very early-stage service.": 1,
+  "Real credentials require admin access to an approved Brex business account; docs show production-only (no self-serve sandbox), and third-party OAuth apps are gated behind Brex partner registration.": 1,
+  "Credentials require admin access to a Ramp business account; the sandbox (demo-api.ramp.com) is not documented as self-serve \u2014 provisioning appears to go through a Ramp account manager.": 1,
+  "API access requires a standalone paid contract negotiated with PitchBook's Direct Data sales team plus prepaid API credits; no self-serve credentials, sandbox only via account manager, and official docs are not publicly accessible.": 1,
+  "Consumer NotebookLM has no public API; the enterprise REST API requires Google Cloud + NotebookLM Enterprise licensing and covers only notebook/source management, not the core Q&A/generation features.": 1,
+  "Public API is gated to Enterprise workspaces with account-manager enablement; no self-serve credentials for individual developers (the official MCP article does not state the same gate for MCP).": 1,
+  "Direct REST API keys are application-only with per-call pricing; self-serve path is the OAuth MCP, which is free but rate-limited and search-only (very narrow surface).": 1,
+  "No free API tier \u2014 requires at least the $20/mo Pro plan plus ACU usage costs; otherwise well-documented self-serve REST + official MCP.": 1,
+  "Credit-based billing with no confirmed free API allowance, and official docs are thin on auth/pricing details; otherwise self-serve keys and a solid SDK/CLI exist.": 1,
+  "API access appears gated to the paid Business plan (workspace API) and plan requirements for personal tokens are undocumented; API itself is well-documented REST once credentials exist.": 1
+ },
+ "by_category": {
+  "CRM and Sales": {
+   "access": {
+    "self_serve_free": 7,
+    "self_serve_trial": 2,
+    "partner_gated": 1
+   },
+   "verdict": {
+    "green": 7,
+    "yellow": 2,
+    "red": 1
+   },
+   "mcp_official": 9,
+   "composio": 6
+  },
+  "Support and Helpdesk": {
+   "access": {
+    "self_serve_trial": 6,
+    "self_serve_free": 2,
+    "partner_gated": 2
+   },
+   "verdict": {
+    "green": 8,
+    "red": 2
+   },
+   "mcp_official": 7,
+   "composio": 6
+  },
+  "Communications and Messaging": {
+   "access": {
+    "self_serve_free": 7,
+    "self_serve_trial": 3
+   },
+   "verdict": {
+    "green": 7,
+    "yellow": 3
+   },
+   "mcp_official": 4,
+   "composio": 5
+  },
+  "Marketing, Ads, Email and Social": {
+   "access": {
+    "admin_approval": 3,
+    "self_serve_free": 6,
+    "self_serve_trial": 1
+   },
+   "verdict": {
+    "yellow": 7,
+    "green": 3
+   },
+   "mcp_official": 6,
+   "composio": 6
+  },
+  "Ecommerce": {
+   "access": {
+    "self_serve_free": 4,
+    "self_serve_trial": 1,
+    "partner_gated": 1,
+    "paid_plan_required": 2,
+    "admin_approval": 2
+   },
+   "verdict": {
+    "green": 4,
+    "yellow": 5,
+    "red": 1
+   },
+   "mcp_official": 4,
+   "composio": 2
+  },
+  "Data, SEO and Scraping": {
+   "access": {
+    "self_serve_trial": 2,
+    "paid_plan_required": 1,
+    "self_serve_free": 6,
+    "partner_gated": 1
+   },
+   "verdict": {
+    "green": 7,
+    "yellow": 3
+   },
+   "mcp_official": 7,
+   "composio": 5
+  },
+  "Developer, Infra and Data platforms": {
+   "access": {
+    "self_serve_free": 9,
+    "self_serve_trial": 1
+   },
+   "verdict": {
+    "green": 9,
+    "yellow": 1
+   },
+   "mcp_official": 10,
+   "composio": 8
+  },
+  "Productivity and Project Management": {
+   "access": {
+    "self_serve_free": 9,
+    "paid_plan_required": 1
+   },
+   "verdict": {
+    "green": 9,
+    "yellow": 1
+   },
+   "mcp_official": 10,
+   "composio": 9
+  },
+  "Finance and Fintech": {
+   "access": {
+    "self_serve_free": 5,
+    "no_public_api": 1,
+    "self_serve_trial": 1,
+    "admin_approval": 2,
+    "partner_gated": 1
+   },
+   "verdict": {
+    "green": 5,
+    "red": 2,
+    "yellow": 3
+   },
+   "mcp_official": 7,
+   "composio": 5
+  },
+  "AI, Research and Media-native": {
+   "access": {
+    "paid_plan_required": 3,
+    "partner_gated": 1,
+    "self_serve_free": 5,
+    "self_serve_trial": 1
+   },
+   "verdict": {
+    "red": 2,
+    "green": 4,
+    "yellow": 4
+   },
+   "mcp_official": 8,
+   "composio": 3
+  }
+ }
+}

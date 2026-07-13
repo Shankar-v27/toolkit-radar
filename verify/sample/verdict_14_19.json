@@ -1,0 +1,76 @@
+[
+ {
+  "id": 14,
+  "name": "Front",
+  "fields": {
+   "auth_methods": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://dev.frontapp.com/docs/create-and-revoke-api-tokens"
+   },
+   "access": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://front.com/pricing"
+   },
+   "api_surface_type": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://dev.frontapp.com/reference/introduction"
+   },
+   "existing_mcp": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://dev.frontapp.com/docs/mcp-server"
+   },
+   "composio_toolkit": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://composio.dev/toolkits/frontapp"
+   },
+   "buildability_verdict": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://dev.frontapp.com/reference/introduction"
+   }
+  },
+  "notes": "All confirmed: REST Core API with API token + OAuth2 auth (tokens require admin, but a 14-day no-credit-card trial makes you admin; API on all plans); official MCP at mcp.frontapp.com/mcp (open beta); composio.dev/toolkits/front and /frontapp both absent (404 / category fallback), matching composio_toolkit=false."
+ },
+ {
+  "id": 19,
+  "name": "Gorgias",
+  "fields": {
+   "auth_methods": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://developers.gorgias.com/docs/access-tokens-api-keys"
+   },
+   "access": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://docs.gorgias.com/en-US/rest-api-208286"
+   },
+   "api_surface_type": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://developers.gorgias.com/reference/authentication"
+   },
+   "existing_mcp": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://docs.gorgias.com/en-US/connect-your-ai-assistant-to-the-gorgias-mcp-6310546"
+   },
+   "composio_toolkit": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://composio.dev/toolkits/gorgias"
+   },
+   "buildability_verdict": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://developers.gorgias.com/reference/authentication"
+   }
+  },
+  "notes": "All confirmed: REST API; API key used via HTTP Basic (email:API_KEY base64) for private apps plus OAuth2 mandatory for public apps; API key self-served from Settings > REST API on any account incl. trial; official first-party MCP at mcp.gorgias.com/mcp (open beta, all plans); composio.dev/toolkits/gorgias exists with 32 tools."
+ }
+]

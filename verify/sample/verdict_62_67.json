@@ -1,0 +1,76 @@
+[
+  {
+    "id": 62,
+    "name": "Vercel",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://vercel.com/docs/rest-api/authentication/create-an-auth-token"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://vercel.com/docs/rest-api"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://openapi.vercel.sh/"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://vercel.com/docs/agent-resources/vercel-mcp"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/vercel"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://vercel.com/docs/rest-api"
+      }
+    },
+    "notes": "All fields hold: Bearer access tokens + OAuth2 (Sign in with Vercel), REST API with published OpenAPI spec, official remote MCP at https://mcp.vercel.com, Composio Vercel toolkit live with 131 tools; token creation is self-serve from account settings with no paid-plan gate documented, so green is consistent."
+  },
+  {
+    "id": 67,
+    "name": "Snowflake",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/authentication"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.snowflake.com/en/user-guide/admin-trial-account"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/authentication"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/snowflake"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://docs.snowflake.com/en/user-guide/admin-trial-account"
+      }
+    },
+    "notes": "REST API auth docs list OAuth, key-pair JWT, and PATs (plus workload identity federation, matching 'Other'); trial docs confirm 30 days or free-usage-balance depletion then account suspension with NO perpetual free tier, supporting self_serve_trial and the yellow verdict; Snowflake-managed MCP server is official and GA (Nov 4, 2025); Composio Snowflake toolkit live with 14 tools incl. Execute SQL."
+  }
+]

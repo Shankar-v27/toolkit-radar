@@ -1,0 +1,76 @@
+[
+ {
+  "id": 34,
+  "name": "GoHighLevel",
+  "fields": {
+   "auth_methods": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://marketplace.gohighlevel.com/docs/Authorization/PrivateIntegrationsToken/"
+   },
+   "access": {
+    "verdict": "refute",
+    "correct_value": "self_serve_free",
+    "evidence_url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxAccount"
+   },
+   "api_surface_type": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://marketplace.gohighlevel.com/docs/"
+   },
+   "existing_mcp": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://marketplace.gohighlevel.com/docs/other/mcp/"
+   },
+   "composio_toolkit": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://composio.dev/toolkits/highlevel"
+   },
+   "buildability_verdict": {
+    "verdict": "refute",
+    "correct_value": "green",
+    "evidence_url": "https://marketplace.gohighlevel.com/docs/oauth/SandboxPIT"
+   }
+  },
+  "notes": "Auth (OAuth2 + static PIT bearer tokens), REST surface, official LeadConnector MCP, and Composio toolkit (slug 'highlevel', 94 tools; 'gohighlevel' 404s) all check out; but access is refuted: Marketplace developer signup is free and self-serve grants a Sandbox account (6 months, Enterprise-feature trial auto-enabled) supporting OAuth installs and Private Integration Tokens that make real API calls (25 req/10s, 10k/day), so no paid/trial HighLevel account is needed for working credentials — which also invalidates the yellow verdict's sole blocker."
+ },
+ {
+  "id": 39,
+  "name": "Threads (Meta)",
+  "fields": {
+   "auth_methods": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://developers.facebook.com/docs/threads/get-started/get-access-tokens-and-permissions/"
+   },
+   "access": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://developers.facebook.com/docs/threads/get-started/"
+   },
+   "api_surface_type": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://developers.facebook.com/docs/threads/get-started/"
+   },
+   "existing_mcp": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://github.com/oliverames/meta-mcp-server"
+   },
+   "composio_toolkit": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://composio.dev/toolkits/threads"
+   },
+   "buildability_verdict": {
+    "verdict": "confirm",
+    "correct_value": null,
+    "evidence_url": "https://developers.facebook.com/docs/threads/get-started/"
+   }
+  },
+  "notes": "developers.facebook.com fetched successfully: OAuth 2.0 authorization-window/code-exchange flow confirmed with no API-key alternative; Threads testers invited via App Dashboard can call the HTTP GET/POST API for free without App Review, while each permission needs App Review plus app publication for public users (matching the yellow blocker); Meta's only official MCP is the Ads server (mcp.facebook.com/ads) with no Threads coverage, so community-only is correct; and composio.dev/toolkits/threads returns 404, confirming false."
+ }
+]

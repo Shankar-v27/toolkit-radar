@@ -1,0 +1,76 @@
+[
+  {
+    "id": 82,
+    "name": "Plaid",
+    "fields": {
+      "auth_methods": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://plaid.com/docs/api/"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://plaid.com/docs/sandbox/"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://plaid.com/docs/api/"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://plaid.com/docs/resources/mcp/"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/plaid"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://plaid.com/docs/sandbox/"
+      }
+    },
+    "notes": "All six fields hold: docs confirm client_id/secret ('Almost all Plaid API endpoints require a client_id and secret') plus access/Link tokens; Sandbox is 'a free and fully-featured environment' with keys issued at Dashboard signup (Production requires an application per support.plaid.com/hc/en-us/articles/16110110883479, so self_serve_free is the correct LOWEST gate); the API is 'JSON over HTTP. Requests are POST requests' — REST-as-coarse-bucket is acceptable given the row's own 'RPC-flavored' caveat; two official MCP servers exist at plaid.com/docs/resources/mcp/; composio.dev/toolkits/plaid returns HTTP 404 (control fetch of /toolkits/github succeeded) and docs.composio.dev/toolkits/plaid is a stub showing 0 tools/0 triggers, so composio_toolkit=false is correct."
+  },
+  {
+    "id": 84,
+    "name": "Paygent Connect",
+    "fields": {
+      "auth_methods": {
+        "verdict": "unclear",
+        "correct_value": null,
+        "evidence_url": "https://www.paygent.co.jp/"
+      },
+      "access": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.paygent.co.jp/"
+      },
+      "api_surface_type": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.paygent.co.jp/"
+      },
+      "existing_mcp": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://paygent.net/"
+      },
+      "composio_toolkit": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://composio.dev/toolkits/paygent"
+      },
+      "buildability_verdict": {
+        "verdict": "confirm",
+        "correct_value": null,
+        "evidence_url": "https://www.paygent.co.jp/"
+      }
+    },
+    "notes": "Independent search corroborates no_public_api: no NMI-linked 'Paygent Connect' exists anywhere (NMI's site, docs.nmi.com, and partner pages have zero Paygent mentions; paygentconnect.com does not resolve — DNS ENOTFOUND); the hint's 'NMI-powered' claim found no support. New identity evidence the original row missed: Japan's Paygent gateway authenticates with credentials literally named connect_id/connect_password (visible in third-party libs jinzhu/paygent and qor/gomerchant), which plausibly explains the 'Paygent Connect' name and strengthens the Japan-Paygent identification — but paygent.co.jp offers only consult-with-staff contract onboarding, no public developer docs or self-serve signup, so access=no_public_api and api_surface=None (as a PUBLIC surface) stand. auth_methods 'Other' is unfalsifiable without official docs (third-party libs show ID/password pairs, but that is not official evidence) — unclear. No Paygent MCP found; paygent.net's crypto-wallet MCP is the unrelated namesake the row already flagged. composio.dev/toolkits/paygent returns 404. Buildability red follows."
+  }
+]
