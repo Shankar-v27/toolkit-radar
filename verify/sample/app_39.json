@@ -1,0 +1,23 @@
+{
+ "id": 39,
+ "name": "Threads (Meta)",
+ "category": "Marketing, Ads, Email and Social",
+ "auth_methods": [
+  "OAuth2"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "narrow",
+  "notes": "Graph-style REST endpoints for publishing (single/carousel posts), replies/moderation, media retrieval and insights \u2014 content-focused, no ads or DM surface."
+ },
+ "existing_mcp": {
+  "exists": "community",
+  "notes": "No official Meta Threads MCP; multiple community servers (tttn13/threads-mcp, baguskto/threads-mcp, mikusnuz/meta-mcp with 57 tools incl. Threads, oliverames/meta-mcp-server)."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "yellow",
+  "blocker": "Works self-serve only for tester accounts; Meta App Review and app publication required to let real users connect, and API scope is narrow."
+ }
+}

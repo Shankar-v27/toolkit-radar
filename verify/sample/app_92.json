@@ -1,0 +1,24 @@
+{
+ "id": 92,
+ "name": "Otter AI",
+ "category": "AI, Research and Media-native",
+ "auth_methods": [
+  "API key",
+  "OAuth2"
+ ],
+ "access": "partner_gated",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "narrow",
+  "notes": "Read-oriented endpoints: channels, conversations, transcripts, audio, action items, insights, outlines, workspace details. Unofficial Python wrappers of the private API exist (gmchad/otterai-api) but are unsupported."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official hosted Otter MCP server (mcp.otter.ai/mcp, OAuth, documented at help.otter.ai and otter.ai blog); community alternatives exist (DarrenZal/otter-mcp, bcharleson/otter-cli) using unofficial auth."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "red",
+  "blocker": "API and MCP are gated to Enterprise workspaces with account-manager enablement; no self-serve credentials for individual developers."
+ }
+}

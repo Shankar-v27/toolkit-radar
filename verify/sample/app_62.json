@@ -1,0 +1,24 @@
+{
+ "id": 62,
+ "name": "Vercel",
+ "category": "Developer, Infra and Data platforms",
+ "auth_methods": [
+  "Token",
+  "OAuth2"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "broad",
+  "notes": "Covers deployments, projects, domains, DNS, env vars, teams, logs, auth tokens, webhooks, etc. Machine-readable OpenAPI spec published."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official remote MCP at mcp.vercel.com (OAuth, public beta); docs at vercel.com/docs/agent-resources/vercel-mcp. Initially read-only tools for projects, deployments, logs, docs."
+ },
+ "composio_toolkit": true,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

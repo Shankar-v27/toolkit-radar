@@ -1,0 +1,23 @@
+{
+ "id": 52,
+ "name": "SE Ranking",
+ "category": "Data, SEO and Scraping",
+ "auth_methods": [
+  "API key"
+ ],
+ "access": "self_serve_trial",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "broad",
+  "notes": "Covers keyword research, domain/competitor analysis, backlinks, site audit, rank tracking, SERP data and AI search visibility; official MCP exposes 160+ tools over the same data."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official hosted MCP server (seranking.com/api/integrations/mcp/, seranking.com/mcp.html) with 160+ tools; included in every paid subscription. Community forks exist (e.g. TeamDay-AI/se-ranking-mcp)."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none (trial gives working API key; sustained use needs a paid plan starting ~$129/mo or API credits)"
+ }
+}

@@ -1,0 +1,324 @@
+[
+  {
+    "id": 31,
+    "name": "Google Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Google's search/display/video advertising platform; the Google Ads API manages campaigns, budgets, audiences and reporting programmatically.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "OAuth 2.0 (user consent or service accounts) is required for every call, PLUS a 22-character developer token sent as a 'developer-token' header. Both are needed to call the API.",
+    "access": "admin_approval",
+    "access_notes": "Developer token is requested via the API Center in a Google Ads manager account; applications get automatic approval or manual review by Google's compliance team. Tiers: Explorer (default for many, restricted), Test-account-only, then Basic/Standard access which require a separate application. Free to use once approved.",
+    "api_surface": {
+      "type": "gRPC",
+      "breadth": "broad",
+      "notes": "gRPC-first API with a REST (HTTP/JSON) interface as well; GAQL query language over the full campaign/ad-group/asset/reporting object model. Client libraries in all major languages."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Google open-sourced an official Google Ads API MCP server (github.com/googleads/google-ads-mcp) with a developer integration guide on developers.google.com; several community servers also exist (gomarble-ai, adkit, etc)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Developer token approval process via the Google Ads API Center (manual review possible; Basic/Standard access needs a further application), plus need for a manager account."
+    },
+    "evidence": [
+      {"claim": "access", "url": "https://developers.google.com/google-ads/api/docs/get-started/dev-token"},
+      {"claim": "auth", "url": "https://developers.google.com/google-ads/api/docs/oauth/overview"},
+      {"claim": "mcp", "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server"},
+      {"claim": "mcp", "url": "https://github.com/googleads/google-ads-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/googleads"}
+    ],
+    "confidence": "high",
+    "open_questions": "How often developer-token applications are auto-approved vs manually reviewed in practice, and typical review turnaround for Basic access."
+  },
+  {
+    "id": 32,
+    "name": "Meta Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Meta's Marketing API for creating and managing Facebook/Instagram ad campaigns, audiences, creatives and insights.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "OAuth 2.0 user/system-user access tokens issued through a Meta developer app; requires an active ad account and a registered app with the Marketing API product added.",
+    "access": "self_serve_free",
+    "access_notes": "A developer can self-serve today for their OWN ad account: standard access to ads_read/ads_management is automatically available, but the default 'Limited/development' tier is heavily rate-limited. Managing OTHER people's ad accounts requires Advanced Access via App Review; Full (production) access requires 500+ API calls in 15 days with <15% error rate. Business verification typically applies for advanced access.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Graph-API-based REST surface covering campaigns, ad sets, ads, creatives, custom audiences, catalogs, insights/reporting — one of the broadest ad APIs."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Meta launched official 'Meta Ads AI Connectors' including a hosted MCP server at mcp.facebook.com/ads (April 2026, 29 tools, Meta Business OAuth). Mature community servers too (pipeboard-co/meta-ads-mcp, mikusnuz/meta-ads-mcp with 135 tools)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Own-account use is self-serve, but App Review / Advanced Access (ads_management) plus usage thresholds are required before an agent product can manage other users' ad accounts at production rate limits."
+    },
+    "evidence": [
+      {"claim": "access", "url": "https://developers.facebook.com/docs/marketing-apis/get-started"},
+      {"claim": "auth", "url": "https://developers.facebook.com/docs/marketing-api/overview/authorization/"},
+      {"claim": "mcp", "url": "https://github.com/pipeboard-co/meta-ads-mcp"},
+      {"claim": "mcp", "url": "https://www.admove.ai/blog/metas-mcp-and-cli-for-advertisers"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/facebook"}
+    ],
+    "confidence": "high",
+    "open_questions": "Composio has a Facebook Pages toolkit (43 tools, organic only) but no Meta Ads toolkit was found — marked false; worth re-checking their catalog. Exact business-verification requirements for Advanced Access not re-verified on this pass."
+  },
+  {
+    "id": 33,
+    "name": "LinkedIn Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "LinkedIn Marketing APIs for managing LinkedIn ad accounts, campaigns, targeting, conversions, lead sync and reporting.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "OAuth 2.0 only: 3-legged authorization-code flow for member auth (required for Marketing APIs); 2-legged client-credentials exists for non-member APIs. Developer Portal provides a token generator for testing.",
+    "access": "admin_approval",
+    "access_notes": "Must create a LinkedIn Page + developer app, then apply for the Advertising API (or Community Management / Lead Sync / Conversions API) product via an access form; Development tier granted on approval and is capped to mapped ad accounts. Standard tier upgrade requires a further request with a video demo of your platform. Lead Sync production requires becoming a certified partner.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Versioned Rest.li-style REST APIs (monthly versions, e.g. li-lms-2026-06) covering ad accounts, campaigns, creatives, audiences, demographics reporting, conversions, events, community management."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No first-party LinkedIn MCP server as of mid-2026; community options include danielpopamd/linkedin-ads-mcp and hosted connectors (Zapier, Improvado, Synter)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Marketing Developer Platform product approval (access form) required even for Development tier; Standard tier requires video-demo review — a real gating process for a distributable agent toolkit."
+    },
+    "evidence": [
+      {"claim": "access", "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start"},
+      {"claim": "auth", "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication"},
+      {"claim": "mcp", "url": "https://github.com/danielpopamd/linkedin-ads-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/linkedin_ads"}
+    ],
+    "confidence": "high",
+    "open_questions": "Approval rate/turnaround for the Advertising API Development tier access form; whether generic third-party agent tools are an accepted use case under LinkedIn's restricted-use-cases policy."
+  },
+  {
+    "id": 34,
+    "name": "GoHighLevel",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "All-in-one agency CRM and marketing automation platform (funnels, SMS/email, calendars, pipelines, payments) with a public API 2.0.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "API 2.0 supports OAuth 2.0 (for marketplace apps) or Private Integration Tokens (scoped bearer tokens created by agency/sub-account admins, up to 5 per level; successor to legacy API keys).",
+    "access": "self_serve_trial",
+    "access_notes": "Marketplace developer signup is free, but tokens/OAuth installs operate against a HighLevel agency or sub-account — HighLevel has no free plan (paid plans with a free trial), so a working credential effectively needs at least a trial account. Private Integration token creation is self-serve in Settings once you have an account.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Documented REST API 2.0 covering contacts, conversations/messaging (SMS/email/calls), calendars, opportunities/pipelines, payments, locations, custom fields, plus 50+ webhook events."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official HighLevel (LeadConnector) MCP server at https://services.leadconnectorhq.com/mcp/ (~21 tools; needs Private Integration Token + location ID); popular community servers too (mastanley13/GoHighLevel-MCP)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "No free tier — a paid/trial HighLevel account is needed to obtain a Private Integration Token or test an OAuth app."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://marketplace.gohighlevel.com/docs/"},
+      {"claim": "access", "url": "https://help.gohighlevel.com/support/solutions/articles/155000003054-private-integrations-everything-you-need-to-know"},
+      {"claim": "mcp", "url": "https://marketplace.gohighlevel.com/docs/other/mcp/"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/highlevel"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Original stoplight docs URL (highlevel.stoplight.io) returned empty content. Could not confirm from official docs whether a free developer/test sub-account is available to marketplace developers without a paid plan, or which plan tiers include Private Integrations."
+  },
+  {
+    "id": 35,
+    "name": "Mailchimp",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Email marketing and automation platform; Marketing API manages audiences, campaigns, templates, automations and reports.",
+    "auth_methods": ["API key", "OAuth2", "Basic"],
+    "auth_notes": "API key sent via HTTP Basic auth (any username + key, key embeds data-center suffix e.g. -us6) for your own account; OAuth 2.0 for accessing other users' accounts. Separate Transactional (Mandrill) API uses its own key.",
+    "access": "self_serve_free",
+    "access_notes": "Fully self-serve: generate an API key from account settings on any Mailchimp account, including the free plan. No review process.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Marketing API 3.0 (REST, JSON, OpenAPI spec published) covering lists/audiences, members, campaigns, templates, automations, reports, e-commerce; plus separate Transactional (Mandrill) and Open Commerce APIs."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official MCP exists only for Transactional/Mandrill (https://mandrillapp.com/mcp, documented on mailchimp.com/developer). Marketing API coverage is via community servers (AgentX-ai, cyanheads, Pipedream, Zapier)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://mailchimp.com/developer/marketing/docs/fundamentals/"},
+      {"claim": "access", "url": "https://mailchimp.com/developer/marketing/docs/fundamentals/"},
+      {"claim": "mcp", "url": "https://mailchimp.com/developer/transactional/guides/how-to-use-mailchimps-transactional-messaging-mcp/"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/mailchimp"}
+    ],
+    "confidence": "high",
+    "open_questions": "None significant; free-plan feature limits (e.g. automations) may constrain some API endpoints."
+  },
+  {
+    "id": 36,
+    "name": "Klaviyo",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "E-commerce-focused email/SMS marketing and CDP platform; APIs cover profiles, events, lists/segments, campaigns, flows and metrics.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "Private API keys ('Authorization: Klaviyo-API-Key ...') for server-side /api endpoints; 6-char public site ID for client-side /client endpoints; OAuth 2.0 recommended for tech-partner apps (better rate limits).",
+    "access": "self_serve_free",
+    "access_notes": "API keys are generated self-serve under Settings > API Keys on any account; Klaviyo offers a free tier, so working credentials are free. OAuth apps go through the partner/app-marketplace path but are not required to call the API.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Versioned (date-stamped revisions, e.g. v2026-04-15) JSON:API-style REST covering profiles, events, lists, segments, campaigns, flows, catalogs, metrics/reporting, webhooks."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Klaviyo MCP server (local + remote) documented at developers.klaviyo.com, available to all customers; listed in Klaviyo's app marketplace."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.klaviyo.com/en/docs/authenticate_"},
+      {"claim": "access", "url": "https://developers.klaviyo.com/en/docs/authenticate_"},
+      {"claim": "mcp", "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/klaviyo/framework/claude-code"}
+    ],
+    "confidence": "high",
+    "open_questions": "Free-plan API rate limits vs paid tiers not verified on this pass."
+  },
+  {
+    "id": 37,
+    "name": "systeme.io",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "All-in-one funnel builder with email marketing, courses and automations; exposes a Public API for contacts, tags and related operations.",
+    "auth_methods": ["API key"],
+    "auth_notes": "API key sent in the X-API-Key header; keys are created self-serve under Settings > Public API keys (up to 3 per account, with expiry dates).",
+    "access": "self_serve_free",
+    "access_notes": "systeme.io has a free plan and API keys are generated from the dashboard with no review; the official MCP server is explicitly available on the free plan as well.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "REST Public API centered on contacts, tags and contact custom fields with pagination/rate-limiting conventions; far from full product coverage (funnel/course/sales endpoints are limited)."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official systeme.io MCP server at mcp.systeme.io/mcp using MCP keys (Settings > MCP & API keys, 90-day validity); covers contacts/tags, newsletters and funnels. OAuth support planned. Community servers also exist."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Narrow public API surface (mostly contacts/tags) limits how much of the product an agent toolkit can drive."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.systeme.io/reference/api"},
+      {"claim": "access", "url": "https://help.systeme.io/article/2323-how-to-create-a-public-api-key-on-systeme-io"},
+      {"claim": "mcp", "url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Full endpoint catalog behind developer.systeme.io reference nav not enumerated (intro page fetched; help-center key-creation and MCP articles seen via search, not fetched). Composio marked false because no systeme.io toolkit surfaced in searches of composio.dev — worth confirming in their catalog."
+  },
+  {
+    "id": 38,
+    "name": "Pinterest",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Visual discovery/social platform; API v5 covers pins, boards, ads campaigns, catalogs and analytics.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "OAuth 2.0 authorization-code flow; after trial approval, 'product limited tokens' let you test without implementing the full OAuth flow.",
+    "access": "admin_approval",
+    "access_notes": "Requires a Pinterest business account, acceptance of Developer ToS, and an app registration request that is manually reviewed ('application requests are reviewed each business day'). Trial access is granted on approval with limits; standard access requires a further upgrade application. Free once approved.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "REST API v5 covering pins, boards, media, ads (campaigns/ad groups/ads), audiences, catalogs/shopping and analytics."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No public first-party MCP product (Pinterest Engineering blogged about an internal MCP ecosystem); community servers include collactivelabs/pinterest-mcp-server, terryso/mcp-pinterest, CData, Zapier and Apify scrapers."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Manual app-registration review for trial access, plus a second review to reach standard access limits."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.pinterest.com/docs/getting-started/connect-app/"},
+      {"claim": "access", "url": "https://developers.pinterest.com/docs/getting-started/connect-app/"},
+      {"claim": "mcp", "url": "https://github.com/collactivelabs/pinterest-mcp-server"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/pinterest"}
+    ],
+    "confidence": "high",
+    "open_questions": "Access-tiers doc URL 404'd, so exact trial-tier rate limits and standard-access upgrade criteria not verified. Composio lists a Pinterest page but with 0 tools and 'Managed App Available? No' — recorded as false."
+  },
+  {
+    "id": 39,
+    "name": "Threads (Meta)",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Meta's text-based social network; the Threads API supports publishing posts/carousels, reading and moderating replies, and insights.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "Threads user access tokens conforming to OAuth 2.0 (short-lived 1h, long-lived 60d renewable), issued by a Meta app configured with the Threads use case (Threads-specific app ID/secret).",
+    "access": "self_serve_free",
+    "access_notes": "Self-serve for development: create a Meta app with the Threads use case and add yourself as a Threads Tester to call the API on your own account without review. App Review + app publication required before non-tester users can authorize the app.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "Graph-style REST endpoints for publishing (single/carousel posts), replies/moderation, media retrieval and insights — content-focused, no ads or DM surface."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official Meta Threads MCP; multiple community servers (tttn13/threads-mcp, baguskto/threads-mcp, mikusnuz/meta-mcp with 57 tools incl. Threads, oliverames/meta-mcp-server)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Works self-serve only for tester accounts; Meta App Review and app publication required to let real users connect, and API scope is narrow."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.facebook.com/docs/threads/get-started"},
+      {"claim": "access", "url": "https://developers.facebook.com/docs/threads/get-started"},
+      {"claim": "mcp", "url": "https://github.com/tttn13/threads-mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits"}
+    ],
+    "confidence": "high",
+    "open_questions": "No Composio Threads toolkit found (docs.composio.dev/toolkits/threads 404) — recorded false. App Review turnaround for Threads permissions not verified."
+  },
+  {
+    "id": 40,
+    "name": "SendGrid",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Twilio SendGrid transactional and marketing email platform; v3 REST API for sending mail, contacts, templates, suppressions and stats.",
+    "auth_methods": ["API key"],
+    "auth_notes": "API key as 'Authorization: Bearer <key>' — the only documented auth for the v3 API; keys are scoped with granular permissions and created in account settings.",
+    "access": "self_serve_trial",
+    "access_notes": "Key creation is self-serve, but SendGrid retired its permanent free plan in 2025 (announced May 27, retired July 26, 2025); new accounts get a 60-day free trial (100 emails/day), after which a paid plan (from ~$19.95/mo) is required. Sender identity/domain verification also required before sending.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "v3 REST API: mail send, dynamic templates, marketing campaigns/contacts/segments, suppressions, webhooks, stats, subusers, domain authentication."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official SendGrid MCP product; Twilio published a build-your-own tutorial, and community servers exist (Garoth/sendgrid-mcp, CData, Pipedream)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "No permanent free tier since July 2025 — credentials stop working after the 60-day trial without a paid plan; sender verification adds setup friction."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication"},
+      {"claim": "access", "url": "https://www.twilio.com/en-us/changelog/sendgrid-free-plan"},
+      {"claim": "mcp", "url": "https://github.com/Garoth/sendgrid-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/sendgrid"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Free-plan retirement details taken from the Twilio changelog as surfaced in search results (page not fetched directly); getting-started docs URL 404'd. Exact current trial terms worth re-confirming."
+  }
+]

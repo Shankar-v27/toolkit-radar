@@ -1,0 +1,326 @@
+[
+  {
+    "id": 21,
+    "name": "Slack",
+    "category": "Communications and Messaging",
+    "one_liner": "Team messaging and collaboration platform with channels, DMs, huddles, and an extensive app/bot platform.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "OAuth 2.0 with granular scopes is the primary mechanism; apps use bot tokens, user tokens, and app-level tokens. Supports token rotation, PKCE, and Sign in with Slack.",
+    "access": "self_serve_free",
+    "access_notes": "Developer creates a free Slack workspace and a Slack app at api.slack.com self-serve; installing to your own workspace yields a working bot token immediately. Slack Marketplace review is only needed for public distribution; developer sandboxes are also available.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Web API (HTTP RPC-style methods over HTTPS, ~200+ methods) covering messages, channels, users, files, admin, plus Events API / Socket Mode for real-time events."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No Slack-published MCP server found. The modelcontextprotocol reference Slack server exists (archived) plus many active community servers, e.g. korotovsky/slack-mcp-server, ubie-oss/slack-mcp-server."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.slack.dev/authentication/"},
+      {"claim": "access", "url": "https://docs.slack.dev/quickstart"},
+      {"claim": "mcp", "url": "https://github.com/korotovsky/slack-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/slack"}
+    ],
+    "confidence": "high",
+    "open_questions": "None significant. Marketplace/app-directory review requirements only apply if distributing the app publicly."
+  },
+  {
+    "id": 22,
+    "name": "Twilio",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud communications platform providing APIs for SMS, voice, video, WhatsApp, email and verification.",
+    "auth_methods": ["Basic", "API key"],
+    "auth_notes": "HTTP Basic auth: Account SID + Auth Token (testing) or API key SID + secret as username/password (recommended for production; revocable, multiple keys).",
+    "access": "self_serve_trial",
+    "access_notes": "Free trial account with trial credit is self-serve (twilio.com/try-twilio); trial restricts sending to verified numbers and adds a trial notice until you upgrade/add funds.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST APIs across 30+ products (Messaging, Voice, Lookup, Verify, Conversations, Video, etc.); Twilio's own MCP docs cite 1,800+ endpoints. SDKs in many languages."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official: twilio-labs/mcp (exposes Twilio APIs as MCP tools) and hosted mcp.twilio.com docs/search MCP server, announced on Twilio's blog."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://www.twilio.com/docs/usage/requests-to-twilio"},
+      {"claim": "access", "url": "https://www.twilio.com/docs/usage/api"},
+      {"claim": "api_surface", "url": "https://www.twilio.com/docs/usage/api"},
+      {"claim": "mcp", "url": "https://github.com/twilio-labs/mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/twilio"}
+    ],
+    "confidence": "high",
+    "open_questions": "Trial credit amount and exact trial restrictions were not re-verified on the pricing page; trial mode limits messaging to verified numbers."
+  },
+  {
+    "id": 23,
+    "name": "Zoho Cliq",
+    "category": "Communications and Messaging",
+    "one_liner": "Zoho's team chat and collaboration product (channels, bots, meetings) within the Zoho suite.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "OAuth 2.0 via Zoho Accounts (register a client in the Zoho API console, scoped tokens, refresh tokens). Nine regional data centers (.com, .eu, .in, etc.) affect token endpoints.",
+    "access": "self_serve_free",
+    "access_notes": "Zoho Cliq has a free plan that includes the developer platform (bots, commands, extensions limited to 100 per org on free tier); OAuth client registration in the Zoho API console is self-serve and free.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST API v2 covers users/roles/departments/teams, chats/messages/threads/channels/reactions, meetings/calls/events, bots, databases, files, custom domains — 'read-and-write operations similar to the web client' across ~23 modules."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Zoho publishes an official Zoho MCP server with Zoho Cliq tools spanning 23 Cliq modules (documented on zoho.com)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://www.zoho.com/cliq/help/restapi/v2/"},
+      {"claim": "api_surface", "url": "https://www.zoho.com/cliq/help/restapi/v2/"},
+      {"claim": "access", "url": "https://www.zoho.com/cliq/pricing.html"},
+      {"claim": "mcp", "url": "https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp-tools.html"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/zoho_cliq"}
+    ],
+    "confidence": "high",
+    "open_questions": "Composio lists a zoho_cliq page but with 0 tools and no managed app, so treated as no toolkit. Whether any specific REST endpoints are gated to paid plans was not itemized."
+  },
+  {
+    "id": 24,
+    "name": "Lark (Larksuite)",
+    "category": "Communications and Messaging",
+    "one_liner": "ByteDance's enterprise collaboration superapp (messaging, docs, Base, calendar, meetings) with an open API platform.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "Server APIs use tenant_access_token (app identity, obtained with app_id + app_secret) or user_access_token (user identity, obtained via OAuth-style user authorization); app_access_token also exists for the token-issuing flow.",
+    "access": "self_serve_free",
+    "access_notes": "Lark has a free Starter plan; custom (self-built) apps are created self-serve in the Lark developer console with app_id/app_secret. Note: API scopes for a custom app must be approved by the org admin — trivially satisfied when the developer owns the (free) tenant.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Open Platform server APIs cover messaging/IM, groups, contacts, calendar, docs/sheets/Base, tasks, meetings, approvals and more — hundreds of endpoints; official lark-mcp tool wraps this OpenAPI surface."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official: larksuite/lark-openapi-mcp (@larksuiteoapi/lark-mcp), Lark/Feishu-published MCP wrapping Open Platform APIs with tenant/user token support; documented on open.larksuite.com."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://open.larksuite.com/document/faq/trouble-shooting/how-to-choose-which-type-of-token-to-use"},
+      {"claim": "access", "url": "https://www.larksuite.com/en_us/plans"},
+      {"claim": "mcp", "url": "https://github.com/larksuite/lark-openapi-mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/lark"}
+    ],
+    "confidence": "medium",
+    "open_questions": "open.larksuite.com getting-started/auth-guide pages returned only a page title to the fetcher (JS-rendered), so token flows were confirmed via an official FAQ page and the official MCP repo instead; the plans page (free Starter tier) was seen in search results but not fully fetched. Feishu (CN) vs Lark (global) endpoint split not examined."
+  },
+  {
+    "id": 25,
+    "name": "Pumble",
+    "category": "Communications and Messaging",
+    "one_liner": "Free-tier-friendly team chat app (Slack alternative) by CAKE.com with channels, DMs, threads, and calls.",
+    "auth_methods": ["API key"],
+    "auth_notes": "Install the free 'API' addon in the workspace, then generate personal API keys from the API menu or the /api-keys generate slash command; key is passed to a simple HTTP API (Swagger-documented).",
+    "access": "self_serve_free",
+    "access_notes": "API addon and key generation are available on all plans including the free plan; rate limit 1000 requests/min/user. Fully self-serve.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "Addon API centers on messaging: send/reply/delete messages, add reactions, create/list channels, list messages and DMs (full list in Swagger docs at pumble-api-keys.addons.marketplace.cake.com). There is also a pumble-sdk for building apps, but no broad admin/org API."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "Community only: e.g. shoutkol/pumble-mcp-server (npx pumble-mcp-server) plus hosted MCP endpoints via Pipedream/Zapier/viaSocket. No vendor MCP found."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Narrow, messaging-only API surface (addon-based; no broad org/user/admin endpoints), so a toolkit would be thin though credentials are free and instant."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/"},
+      {"claim": "access", "url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/"},
+      {"claim": "api_surface", "url": "https://pumble-api-keys.addons.marketplace.cake.com/api-docs/"},
+      {"claim": "mcp", "url": "https://lobehub.com/mcp/shoutkol-pumble-mcp-server"}
+    ],
+    "confidence": "high",
+    "open_questions": "Composio has no pumble toolkit page (composio.dev/toolkits/pumble and docs.composio.dev/toolkits/pumble both 404). Full Swagger endpoint list was not enumerated one-by-one; breadth judged from the official help page's action list."
+  },
+  {
+    "id": 26,
+    "name": "Discord",
+    "category": "Communications and Messaging",
+    "one_liner": "Chat platform for communities with servers (guilds), text/voice channels, and a large bot/app ecosystem.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "Two schemes: bot token from the app's Bot settings (Authorization: Bot TOKEN) or OAuth2 bearer token (Authorization: Bearer TOKEN) for user-scoped access.",
+    "access": "self_serve_free",
+    "access_notes": "Creating an app + bot in the developer portal is free and self-serve; token issued immediately. Privileged intents (e.g. message content) can be toggled freely for small bots but require verification/approval once the bot scales (~75+ servers).",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "HTTP REST API (discord.com/api, v10) covering guilds, channels, messages, users, roles, interactions/slash commands, webhooks, plus a Gateway WebSocket API for real-time events."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official Discord-published MCP server; multiple community servers (SaseQ/discord-mcp, v-3/discordmcp, barryyip0625/mcp-discord, etc.)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.discord.com/developers/reference"},
+      {"claim": "access", "url": "https://docs.discord.com/developers/quick-start/getting-started"},
+      {"claim": "api_surface", "url": "https://docs.discord.com/developers/reference"},
+      {"claim": "mcp", "url": "https://github.com/SaseQ/discord-mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/discord"}
+    ],
+    "confidence": "high",
+    "open_questions": "Exact server-count threshold for mandatory bot verification (~75-100 servers) not re-verified on an official page; irrelevant for a dev-scale toolkit. Composio Discord toolkit exists (28 tools) but is not a Composio-managed auth app."
+  },
+  {
+    "id": 27,
+    "name": "Telegram",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud-based messaging app; the Bot API lets developers build bots that message users, groups, and channels.",
+    "auth_methods": ["Token"],
+    "auth_notes": "Bot API: unique bot token embedded in the request path (https://api.telegram.org/bot<token>/METHOD), obtained free from @BotFather. Separate MTProto 'Telegram API' for user-client apps uses api_id/api_hash (not needed for bot toolkits).",
+    "access": "self_serve_free",
+    "access_notes": "Token issued instantly and free of charge via BotFather inside Telegram; no review, no payment, no rate-plan gate for normal usage.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "HTTP/JSON API (GET/POST, JSON responses) with 100+ methods: messaging, media, chats/groups/channels administration, inline queries, keyboards, polls, payments, games, stickers, webhooks. Bot-scoped: no access to arbitrary user message history."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "Many community servers (chigwell/telegram-mcp, dryeab/mcp-telegram, sparfenyuk/mcp-telegram, guangxiangdebizi/telegram-mcp); nothing vendor-published by Telegram."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://core.telegram.org/bots/api"},
+      {"claim": "access", "url": "https://core.telegram.org/bots/features#botfather"},
+      {"claim": "mcp", "url": "https://github.com/chigwell/telegram-mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/telegram"}
+    ],
+    "confidence": "high",
+    "open_questions": "None significant. A bot can only interact with users/chats where it has been added or messaged first — inherent platform constraint, not an access gate."
+  },
+  {
+    "id": 28,
+    "name": "WhatsApp Business",
+    "category": "Communications and Messaging",
+    "one_liner": "Meta's WhatsApp Business Platform (Cloud API) for sending/receiving WhatsApp messages programmatically at business scale.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "Meta Graph API bearer access tokens: temporary user access token for initial testing, permanent System User token (scopes: whatsapp_business_messaging, whatsapp_business_management, business_management) for production; standard Meta OAuth2 token infrastructure.",
+    "access": "self_serve_free",
+    "access_notes": "Dev can self-serve today: create a Meta app with the WhatsApp use case, get a free test phone number and temporary token, and message up to 5 pre-registered recipient numbers. Production (real customers, higher messaging tiers, template marketing) requires adding a payment method and Meta Business Verification, and app review for tech providers — a real gate to note.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Graph API endpoints for messages (text/template/media/interactive), message templates, phone numbers, business profiles, media, and webhooks — deep on messaging but scoped to the messaging domain, not a broad product API."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official Meta MCP server for WhatsApp found; popular community servers (lharries/whatsapp-mcp and forks) mostly bridge the unofficial WhatsApp Web protocol rather than the Business Cloud API."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Test mode limited to 5 pre-registered recipients; real-world use requires payment method + Meta Business Verification (and app review for multi-tenant tech providers)."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started"},
+      {"claim": "access", "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started"},
+      {"claim": "mcp", "url": "https://github.com/lharries/whatsapp-mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/whatsapp"}
+    ],
+    "confidence": "high",
+    "open_questions": "The 5-recipient test limit and 'verification optional for user-initiated replies' details were corroborated via third-party docs (help.wanotifier.com, respond.io) rather than the fetched Meta page, which describes the flow but not the numeric limits. Composio WhatsApp toolkit (57 tools) targets Business API accounts and is not Composio-managed auth."
+  },
+  {
+    "id": 29,
+    "name": "Aircall",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud business phone system and call-center software with a public API for calls, contacts, users, and numbers.",
+    "auth_methods": ["Basic", "OAuth2"],
+    "auth_notes": "Basic auth with api_id:api_token (Base64) created from the Aircall Dashboard API Keys section — for customers integrating their own account. OAuth2 flow is required for technology partners listing on the Aircall Marketplace.",
+    "access": "self_serve_trial",
+    "access_notes": "API keys require an Aircall customer account; there is no free plan — plans start around $30-40/user/mo with a 3-license minimum, and a 7-day free trial is available. Effectively paid after the short trial.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "REST API v1 (api.aircall.io/v1) covering calls, users, teams, numbers, contacts, tags, webhooks, and messages/AI artifacts (transcripts, summaries); rate limit ~120 req/min."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "Unofficial community server themobilefirstco/aircall-mcp-server (73 tools, explicitly 'NOT built, maintained, or endorsed by Aircall') plus hosted MCPs via Zapier/viaSocket; no vendor MCP found."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "No free tier — working credentials need a paid Aircall subscription (3-license minimum) after a 7-day trial; OAuth partner flow needed for marketplace-grade multi-tenant apps."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.aircall.io/tutorials/basic-authentication/"},
+      {"claim": "access", "url": "https://aircall.io/pricing/"},
+      {"claim": "api_surface", "url": "https://developer.aircall.io/api-references/"},
+      {"claim": "mcp", "url": "https://github.com/themobilefirstco/aircall-mcp-server"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/aircall"}
+    ],
+    "confidence": "medium",
+    "open_questions": "aircall.io/pricing was seen in search results but not fetched directly (trial length and per-seat prices came from search snippets and third-party pricing guides); could not confirm whether the 7-day trial exposes API key creation. Endpoint count for breadth not enumerated."
+  },
+  {
+    "id": 30,
+    "name": "Vonage",
+    "category": "Communications and Messaging",
+    "one_liner": "Communications-API platform (formerly Nexmo) for SMS, voice, video, verification, and messaging across channels.",
+    "auth_methods": ["API key", "Basic", "JWT"],
+    "auth_notes": "Three schemes per official auth guide: API key + secret as Basic auth (SMS, Messages, Numbers, Verify, Accounts, etc.), RS256 JWTs generated from an Application's private key (Voice, Messages, Conversation, Video), and Digest auth for SIP trunking.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve signup grants a free trial with test credit (about EUR 2, no credit card) in demo mode: messages to up to 10 whitelisted destination numbers with a demo-mode notice appended; add funds to lift restrictions.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "20+ REST API products (SMS, Messages, Voice, Verify, Video, Number Insight, Numbers, Applications, Reports, SIP, network APIs) with SDKs; Vonage's MCP tooling wraps this surface."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Vonage-published: Vonage/vonage-mcp-server-documentation (docs MCP) and Vonage-Community MCP servers (telephony-mcp-server, vonage-mcp-server-api-bindings), announced on developer.vonage.com blog."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.vonage.com/en/getting-started/concepts/authentication"},
+      {"claim": "access", "url": "https://api.support.vonage.com/hc/en-us/articles/212554438-What-are-the-limitations-of-a-trial-account"},
+      {"claim": "mcp", "url": "https://github.com/Vonage-Community/vonage-mcp-server-api-bindings"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/vonage"}
+    ],
+    "confidence": "medium",
+    "open_questions": "The trial-limitations support article returned 403 to the fetcher, so demo-mode details (EUR 2 credit, 10 whitelisted numbers) come from official support-page snippets in search results, not a full fetch. Composio has no vonage toolkit page (docs.composio.dev/toolkits/vonage 404)."
+  }
+]

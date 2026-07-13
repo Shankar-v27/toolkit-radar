@@ -1,0 +1,24 @@
+{
+ "id": 80,
+ "name": "Harvest",
+ "category": "Productivity and Project Management",
+ "auth_methods": [
+  "Token",
+  "OAuth2"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "moderate",
+  "notes": "REST API v2 (api.harvestapp.com/v2) covering time entries/timers, clients, projects, tasks, users, invoices, estimates, expenses, and reports \u2014 most of the product surface for a focused tool."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official 'Harvest MCP' documented in the Harvest Help Center (timers, logging hours, budgets, respecting user permissions); several community servers too (e.g. ianaleck/harvest-mcp-server with 60+ tools)."
+ },
+ "composio_toolkit": true,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

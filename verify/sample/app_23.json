@@ -1,0 +1,23 @@
+{
+ "id": 23,
+ "name": "Zoho Cliq",
+ "category": "Communications and Messaging",
+ "auth_methods": [
+  "OAuth2"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "broad",
+  "notes": "REST API v2 covers users/roles/departments/teams, chats/messages/threads/channels/reactions, meetings/calls/events, bots, databases, files, custom domains \u2014 'read-and-write operations similar to the web client' across ~23 modules."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Zoho publishes an official Zoho MCP server with Zoho Cliq tools spanning 23 Cliq modules (documented on zoho.com)."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

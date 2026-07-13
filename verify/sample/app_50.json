@@ -1,0 +1,23 @@
+{
+ "id": 50,
+ "name": "fanbasis",
+ "category": "Ecommerce",
+ "auth_methods": [
+  "API key"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "narrow",
+  "notes": "Checkout sessions/payment links, subscriptions, customers, refunds/disputes, discount codes, webhooks. Payments-focused; not a general store-management API."
+ },
+ "existing_mcp": {
+  "exists": "community",
+  "notes": "No dedicated MCP server found; only Zapier's generic MCP gateway exposes FanBasis actions (zapier.com/mcp/fanbasis)."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "yellow",
+  "blocker": "Thin, partly unverifiable documentation: main dev portal (dev-docs.fanbasis.com) is behind a login; unclear whether merchant account onboarding requires approval/KYC before API keys are issued."
+ }
+}

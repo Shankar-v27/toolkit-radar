@@ -1,0 +1,24 @@
+{
+ "id": 41,
+ "name": "Shopify",
+ "category": "Ecommerce",
+ "auth_methods": [
+  "OAuth2",
+  "Token"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST+GraphQL",
+  "breadth": "broad",
+  "notes": "GraphQL Admin API is the primary API (products, customers, orders, inventory, etc.); REST Admin API is explicitly legacy ('For new integrations, use the GraphQL Admin API instead'). Also Storefront API, webhooks, Functions, Payments Apps API."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official @shopify/dev-mcp (docs/schema introspection) plus official Storefront MCP for shopper-facing agent commerce. Many community servers too (e.g. GeLi2001/shopify-mcp)."
+ },
+ "composio_toolkit": true,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

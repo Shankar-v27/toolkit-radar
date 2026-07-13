@@ -1,0 +1,24 @@
+{
+ "id": 5,
+ "name": "Twenty",
+ "category": "CRM and Sales",
+ "auth_methods": [
+  "API key",
+  "OAuth2"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST+GraphQL",
+  "breadth": "moderate",
+  "notes": "Core API (CRUD on people, companies, opportunities, custom objects) and Metadata API (schema management), both in REST and GraphQL, auto-generated per workspace schema; ~100 req/min rate limit."
+ },
+ "existing_mcp": {
+  "exists": "community",
+  "notes": "No official server; multiple community servers on GitHub (mhenry3164/twenty-crm-mcp-server, jezweb/twenty-mcp with OAuth 2.1, Jdu278/twenty-mcp-server, etc.); an open issue on twentyhq/twenty requests a first-party one."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

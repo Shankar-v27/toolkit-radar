@@ -1,0 +1,24 @@
+{
+ "id": 14,
+ "name": "Front",
+ "category": "Support and Helpdesk",
+ "auth_methods": [
+  "Token",
+  "OAuth2"
+ ],
+ "access": "self_serve_trial",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "broad",
+  "notes": "Core API is JSON/REST with 'comprehensive control over all entities in Front' - conversations, messages, contacts, comments, tags, inboxes, channels, events, analytics."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official remote MCP server at mcp.frontapp.com/mcp, OAuth-authenticated with user-scoped permissions, documented at dev.frontapp.com/docs/mcp-server. Community servers also exist (zqushair/Frontapp-MCP, iktakahiro/frontapp-mcp-server)."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

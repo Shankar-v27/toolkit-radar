@@ -1,0 +1,327 @@
+[
+  {
+    "id": 41,
+    "name": "Shopify",
+    "category": "Ecommerce",
+    "one_liner": "Hosted ecommerce platform for building, running, and scaling online stores.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "Admin API uses access tokens (public/private/delegate). Embedded apps authenticate via session tokens + token exchange; standalone apps use OAuth2 authorization code grant. Shopify CLI scaffolds auth boilerplate.",
+    "access": "self_serve_free",
+    "access_notes": "Free Shopify Dev/Partner account gives unlimited free development stores that never expire, with most Advanced-plan features; up to 10 custom apps per store, test orders supported.",
+    "api_surface": {
+      "type": "REST+GraphQL",
+      "breadth": "broad",
+      "notes": "GraphQL Admin API is the primary API (products, customers, orders, inventory, etc.); REST Admin API is explicitly legacy ('For new integrations, use the GraphQL Admin API instead'). Also Storefront API, webhooks, Functions, Payments Apps API."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official @shopify/dev-mcp (docs/schema introspection) plus official Storefront MCP for shopper-facing agent commerce. Many community servers too (e.g. GeLi2001/shopify-mcp)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://shopify.dev/docs/api/usage/authentication"},
+      {"claim": "api_surface", "url": "https://shopify.dev/docs/api"},
+      {"claim": "access", "url": "https://shopify.dev/docs/storefronts/themes/tools/development-stores"},
+      {"claim": "mcp", "url": "https://shopify.dev/changelog/mcp-server-for-the-shopify-dev-assistant"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/shopify"}
+    ],
+    "confidence": "high",
+    "open_questions": "None significant. Dev-store free access confirmed via search results of official docs page (page itself not fetched directly)."
+  },
+  {
+    "id": 42,
+    "name": "WooCommerce",
+    "category": "Ecommerce",
+    "one_liner": "Open-source ecommerce plugin for WordPress with a full REST API.",
+    "auth_methods": ["API key", "Basic", "Other"],
+    "auth_notes": "Consumer key/secret (REST API keys generated in WP admin or via app-auth endpoint) sent via HTTP Basic over HTTPS; one-legged OAuth 1.0a signing for non-HTTPS ('Other'). Any WP REST API auth plugin also works.",
+    "access": "self_serve_free",
+    "access_notes": "Open source (free plugin on self-hosted WordPress) — treated as self_serve_free. API keys are self-generated in WooCommerce > Settings > Advanced > REST API on your own store; only cost is WordPress hosting.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST-only (built on WP REST API): coupons, customers, orders, refunds, products/variations/attributes, webhooks, settings, payment gateways, tax, shipping zones, reports, system status."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Native MCP support documented at developer.woocommerce.com (developer preview; product/order CRUD abilities via WordPress MCP adapter). Numerous community servers (techspawn, Quadica, Pipedream, Apideck)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none (requires spinning up a self-hosted WordPress+WooCommerce instance, which is free but adds setup work)"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/"},
+      {"claim": "api_surface", "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/"},
+      {"claim": "mcp", "url": "https://developer.woocommerce.com/docs/features/mcp/"},
+      {"claim": "composio", "url": "https://composio.dev/category/e-commerce"}
+    ],
+    "confidence": "high",
+    "open_questions": "Composio has no WooCommerce toolkit slug (composio.dev/toolkits/woocommerce is 404 and it is absent from the e-commerce category page), though the category page showed 30 of 35 toolkits."
+  },
+  {
+    "id": 43,
+    "name": "BigCommerce",
+    "category": "Ecommerce",
+    "one_liner": "SaaS ecommerce platform (mid-market/enterprise) with headless and storefront APIs.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "Admin REST/GraphQL APIs authenticate with X-Auth-Token header using access tokens from store-level API accounts (static token, created in store control panel) or app-level API accounts (OAuth2 install flow issues per-store tokens). Legacy Basic auth retired.",
+    "access": "self_serve_trial",
+    "access_notes": "15-day free trial store (no credit card) can create store-level API accounts for real API calls. Persistent developer sandbox stores require joining the BigCommerce Partner Program (Partner Portal).",
+    "api_surface": {
+      "type": "REST+GraphQL",
+      "breadth": "broad",
+      "notes": "Admin REST APIs (catalog, orders, customers, carts/checkout, price lists, promotions, webhooks, tax, shipping) plus GraphQL Admin, GraphQL Storefront, and Account APIs."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "BigCommerce launched an official Storefront MCP server for shopper-facing agents (catalog search, cart, checkout handoff); management-API MCP servers are community (isaacgounton/bigcommerce-api-mcp, Pipedream, Zapier, CData, StackOne)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Self-serve store is a 15-day trial; a long-lived free sandbox requires Partner Program approval."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.bigcommerce.com/docs/start/authentication"},
+      {"claim": "access", "url": "https://developer.bigcommerce.com/docs/start/about/sandboxes"},
+      {"claim": "access", "url": "https://www.bigcommerce.com/free-trial/"},
+      {"claim": "mcp", "url": "https://www.bigcommerce.com/blog/storefront-mcp/"},
+      {"claim": "composio", "url": "https://composio.dev/category/e-commerce"}
+    ],
+    "confidence": "high",
+    "open_questions": "Whether trial stores can be extended for dev purposes without partner status. developer.bigcommerce.com pages 301 to docs.bigcommerce.com and some old paths 404 via fetch tools; content verified via direct curl of the live pages."
+  },
+  {
+    "id": 44,
+    "name": "Salesforce Commerce Cloud",
+    "category": "Ecommerce",
+    "one_liner": "Enterprise B2C commerce platform (formerly Demandware) with SCAPI/OCAPI APIs.",
+    "auth_methods": ["OAuth2", "JWT"],
+    "auth_notes": "OAuth 2.x with JWT access tokens throughout: Admin APIs use API clients created in Account Manager (client-credentials token endpoint); Shopper APIs use SLAS (Shopper Login and API Access Service) clients with public/private client grant types.",
+    "access": "partner_gated",
+    "access_notes": "No self-serve signup or free trial found: creating API/SLAS clients requires Account Manager access tied to a licensed B2C Commerce instance (customer or partner org). SLAS admin setup requires the SLAS Organization Administrator role on a B2C instance.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "SCAPI (Shopper + Admin API families: products, baskets, orders, pricing, promotions, CDN, etc.) plus legacy OCAPI; enterprise-grade breadth but all scoped to a provisioned B2C instance."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official @salesforce/b2c-dx-mcp in SalesforceCommerceCloud/b2c-developer-tooling (SCAPI, cartridges, MRT toolsets, developer-focused); community servers exist (taurgis/sfcc-dev-mcp, BrinsilElias/commercecloud-mcp-server)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "red",
+      "blocker": "No self-serve credentials: requires an enterprise B2C Commerce license/instance and Account Manager access (contact-sales / partner route)."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization.html"},
+      {"claim": "access", "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/slas.html"},
+      {"claim": "mcp", "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling"},
+      {"claim": "composio", "url": "https://composio.dev/category/e-commerce"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Could not find an official page explicitly stating there is no trial/sandbox for non-customers; access verdict inferred from Account Manager/instance prerequisites in fetched docs. On-demand sandboxes exist but appear to require an existing realm (license)."
+  },
+  {
+    "id": 45,
+    "name": "Magento (Adobe Commerce)",
+    "category": "Ecommerce",
+    "one_liner": "Open-source (Magento Open Source) and commercial (Adobe Commerce) ecommerce platform with REST and GraphQL web APIs.",
+    "auth_methods": ["Token", "Other", "Session"],
+    "auth_notes": "Token-based bearer auth (admin, customer, and integration tokens), OAuth-based auth for third-party integrations (Magento's OAuth handshake is OAuth 1.0a-style with HMAC signatures — recorded as 'Other'), and session/cookie auth for storefront/admin contexts.",
+    "access": "self_serve_free",
+    "access_notes": "Magento Open Source is free and self-hosted (OSL-3.0 on GitHub) — full web API included; treated as self_serve_free. Adobe Commerce (PaaS/SaaS) is the paid enterprise edition of the same API.",
+    "api_surface": {
+      "type": "REST+GraphQL",
+      "breadth": "broad",
+      "notes": "REST covers catalog, customers, orders, carts, inventory, etc.; comprehensive GraphQL API for core and B2B commerce, with SaaS 'supergraph' variants (Catalog Service, Live Search, Recommendations)."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official Adobe MCP found; multiple community servers: rafaelstz/adobe-commerce-dev-mcp, thomastx05/magento-mcp (30+ tools), magendooro/magemcp, Codexpect/adobe-commerce-mcp, boldcommerce/magento2-mcp, plus a marketplace module by Freento."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none (self-hosting Magento is heavyweight — PHP/MySQL/Elasticsearch stack — but free and unrestricted)"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/"},
+      {"claim": "api_surface", "url": "https://developer.adobe.com/commerce/webapi/graphql/"},
+      {"claim": "access", "url": "https://github.com/magento/magento2"},
+      {"claim": "mcp", "url": "https://github.com/thomastx05/magento-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/category/e-commerce"}
+    ],
+    "confidence": "high",
+    "open_questions": "None significant. Whether Magento's integration OAuth counts as OAuth2 is debatable (it is OAuth 1.0a-style HMAC handshake)."
+  },
+  {
+    "id": 46,
+    "name": "Squarespace",
+    "category": "Ecommerce",
+    "one_liner": "Website builder with built-in commerce; offers Commerce APIs for orders, products, and inventory.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "API keys (generated in site Settings > Advanced > Developer API Keys, scoped permissions, never expire) or OAuth2 access tokens. OAuth clients are only granted for Squarespace Extensions after submitting an application form.",
+    "access": "paid_plan_required",
+    "access_notes": "Developer API keys are only available on the Commerce Advanced plan (official docs). OAuth/Extensions route works on any plan but is gated behind an application/approval form — so lowest reliable gate is a paid Commerce Advanced site.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Eight REST Commerce APIs: Orders, Products, Inventory, Transactions, Profiles, Webhook Subscriptions, plus Contacts and Analytics. Site-scoped; no full site-management API."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official server; community options include BusyBee3333/squarespace-mcp-2026-complete (100+ tools), Pipedream, viaSocket, Zapier MCP."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "API key requires a paid Commerce Advanced subscription; OAuth requires an Extension application review."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.squarespace.com/commerce-apis/authentication-and-permissions"},
+      {"claim": "access", "url": "https://developers.squarespace.com/commerce-apis/authentication-and-permissions"},
+      {"claim": "api_surface", "url": "https://developers.squarespace.com/commerce-apis/overview"},
+      {"claim": "mcp", "url": "https://github.com/BusyBee3333/squarespace-mcp-2026-complete"},
+      {"claim": "composio", "url": "https://composio.dev/category/e-commerce"}
+    ],
+    "confidence": "high",
+    "open_questions": "Whether a trial site can temporarily upgrade to Commerce Advanced to obtain a key; turnaround time for the Extensions OAuth application form."
+  },
+  {
+    "id": 47,
+    "name": "Ecwid",
+    "category": "Ecommerce",
+    "one_liner": "Embeddable hosted ecommerce platform (Ecwid by Lightspeed) that adds a store to any website.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "All REST calls use Bearer access tokens. Custom (private) apps come with a self-serve secret token (full API per granted scopes) and a public token (limited public data); public/marketplace apps use OAuth 2.0.",
+    "access": "paid_plan_required",
+    "access_notes": "Official docs: 'Only stores on paid plans can access API' (Venture and up). Ecwid offers a free upgrade to a paid plan for developer test stores on request (email API support).",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "REST API v3 covers products, categories, orders, customers, discount coupons, store profile, inventory, webhooks, Instant Site; plus a storefront JS API. Batch requests supported."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official server found; Pipedream Connect exposes an Ecwid MCP server; an Apify scraper MCP also exists."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "API requires a paid plan (free dev upgrade exists but is a manual email process)."
+    },
+    "evidence": [
+      {"claim": "access", "url": "https://docs.ecwid.com/get-started/set-up-your-dev-environment-in-ecwid.md"},
+      {"claim": "auth", "url": "https://docs.ecwid.com/get-started/make-your-first-api-request.md"},
+      {"claim": "mcp", "url": "https://mcp.pipedream.com/app/ecwid"},
+      {"claim": "composio", "url": "https://composio.dev/category/e-commerce"}
+    ],
+    "confidence": "high",
+    "open_questions": "api-docs.ecwid.com now redirects to docs.ecwid.com (fetched the markdown mirror of official docs). Ecwid support Help Center is behind Cloudflare challenge, so exact plan tiers (Venture/Business/Unlimited) come from search snippets of that article."
+  },
+  {
+    "id": 48,
+    "name": "Gumroad",
+    "category": "Ecommerce",
+    "one_liner": "Platform for creators to sell digital products, memberships, and physical goods.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "OAuth 2.0 (Doorkeeper; token endpoint api.gumroad.com/oauth/token) with scopes such as view_public, view_sales, edit_products, view_payouts, mark_sales_as_shipped. For personal use you create an application in settings and generate an access token directly (self-serve).",
+    "access": "self_serve_free",
+    "access_notes": "Free Gumroad account -> Settings > Advanced > Applications -> create app and 'Generate access token'; no review process found for self-use tokens.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "Small resource set: products, sales, offer codes, custom fields, subscribers, licenses, resource subscriptions (webhooks), user. Seller-scoped only."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official server; community servers rmarescu/gumroad-mcp (npx gumroad-mcp) and keithah/gumroad-mcp."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none (narrow API limits toolkit depth, but credentials are free and instant)"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://gumroad.com/api"},
+      {"claim": "access", "url": "https://gumroad.com/help/article/280-create-application-api"},
+      {"claim": "mcp", "url": "https://github.com/rmarescu/gumroad-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/gumroad"}
+    ],
+    "confidence": "medium",
+    "open_questions": "gumroad.com/api and the help-center article are client-side rendered, so fetches returned little content; auth/scope details corroborated from search results (n8n docs, Gumroad's open-source repo) rather than a clean fetch of the official API page."
+  },
+  {
+    "id": 49,
+    "name": "Amazon Selling Partner",
+    "category": "Ecommerce",
+    "one_liner": "Amazon's SP-API for sellers and vendors to automate listings, orders, fulfillment, finances, and reports.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "Login with Amazon (LWA) OAuth 2.0: refresh-token -> 1-hour access token sent in x-amz-access-token header; Restricted Data Tokens (RDT) required for PII operations. Fetched 'Connecting to the SP-API' shows only the LWA token flow (AWS SigV4 signing no longer part of the documented call flow).",
+    "access": "admin_approval",
+    "access_notes": "Must register as an SP-API developer via Solution Provider Portal: developer profile with security-controls questionnaire, reviewed by Amazon. Private seller apps additionally require a paid Professional selling account (Individual accounts ineligible); public apps face stricter review and must list on the Selling Partner Appstore.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Very broad: orders, listings, catalog, feeds, reports, FBA inbound/outbound/inventory, finances, pricing, fees, messaging, notifications, shipping, vendor APIs, Data Kiosk (GraphQL-based queries), sandbox available."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official Amazon SP-API MCP; community servers include mattcoatsworth/AmazonSeller-mcp-server, jay-trivedi/amazon_sp_mcp, Pipedream's amazon_selling_partner MCP, DataDoe."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Developer registration/approval process plus a paid Professional seller account for private apps; sandbox helps but production data needs approval."
+    },
+    "evidence": [
+      {"claim": "access", "url": "https://developer-docs.amazon.com/sp-api/docs/sp-api-registration-overview"},
+      {"claim": "auth", "url": "https://developer-docs.amazon.com/sp-api/docs/connecting-to-the-selling-partner-api"},
+      {"claim": "mcp", "url": "https://mcp.pipedream.com/app/amazon_selling_partner"},
+      {"claim": "composio", "url": "https://composio.dev/category/e-commerce"}
+    ],
+    "confidence": "high",
+    "open_questions": "Approval turnaround time not stated in fetched pages. Composio has no SP-API toolkit visible (composio.dev/toolkits/amazon redirects to the e-commerce category, where no Amazon Selling Partner toolkit is listed). developer-docs.amazon.com pages emit a broken redirect for fetch tools; content was retrieved via curl."
+  },
+  {
+    "id": 50,
+    "name": "fanbasis",
+    "category": "Ecommerce",
+    "one_liner": "Payments/monetization infrastructure for creators and coaches: checkouts, subscriptions, and payouts.",
+    "auth_methods": ["API key"],
+    "auth_notes": "Per apidocs.fan (FanBasis API Reference): REST API authenticated with an x-api-key header; API key copied from the FanBasis dashboard 'API Keys' section. Webhooks for payment/subscription/dispute events. Also a @fanbasis/checkout-sdk npm package.",
+    "access": "self_serve_free",
+    "access_notes": "Docs describe copying your API key from the dashboard (self-serve for account holders) with sandbox (qa.dev-fan-basis.com) and production environments. However, becoming a FanBasis creator/merchant is a payments-onboarding flow and may involve vetting/KYC not documented publicly.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "Checkout sessions/payment links, subscriptions, customers, refunds/disputes, discount codes, webhooks. Payments-focused; not a general store-management API."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No dedicated MCP server found; only Zapier's generic MCP gateway exposes FanBasis actions (zapier.com/mcp/fanbasis)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Thin, partly unverifiable documentation: main dev portal (dev-docs.fanbasis.com) is behind a login; unclear whether merchant account onboarding requires approval/KYC before API keys are issued."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://apidocs.fan/"},
+      {"claim": "access", "url": "https://apidocs.fan/"},
+      {"claim": "other", "url": "https://dev-docs.fanbasis.com/"},
+      {"claim": "mcp", "url": "https://zapier.com/mcp/fanbasis"},
+      {"claim": "composio", "url": "https://composio.dev/category/e-commerce"}
+    ],
+    "confidence": "low",
+    "open_questions": "Is apidocs.fan the official FanBasis API reference (branding matches but it is not on the fanbasis.com domain)? dev-docs.fanbasis.com requires login so its contents could not be verified. Whether API keys are available on all FanBasis accounts or only after merchant approval/KYC is unresolved."
+  }
+]

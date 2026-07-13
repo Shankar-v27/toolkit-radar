@@ -1,0 +1,324 @@
+[
+  {
+    "id": 71,
+    "name": "Notion",
+    "category": "Productivity and Project Management",
+    "one_liner": "Connected workspace for docs, wikis, and databases used for notes, knowledge bases, and project tracking.",
+    "auth_methods": ["OAuth2", "Token"],
+    "auth_notes": "Internal connections use a static installation access token; user-scoped Personal Access Tokens (PATs) are created in the developer portal; public multi-workspace connections use OAuth 2.0. Public connections must be submitted for review before their authorization URL goes live.",
+    "access": "self_serve_free",
+    "access_notes": "Anyone on a free Notion workspace can create an internal integration/PAT self-serve at no charge via the developer portal. On Business/Enterprise plans PAT creation is restricted by default and must be enabled by a workspace owner. Public OAuth app distribution requires a review step.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "REST API covering pages, databases/data sources, blocks, users, comments, and search. Core objects well covered but not every product feature is exposed."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Notion-hosted remote MCP at mcp.notion.com (OAuth, ~13 tools) plus official open-source makenotion/notion-mcp-server; community servers also exist (e.g. suekou/mcp-notion-server)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.notion.com/docs/authorization"},
+      {"claim": "access", "url": "https://developers.notion.com/docs/create-a-notion-integration"},
+      {"claim": "mcp", "url": "https://github.com/makenotion/notion-mcp-server"},
+      {"claim": "mcp", "url": "https://developers.notion.com/guides/mcp/overview"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/notion"}
+    ],
+    "confidence": "high",
+    "open_questions": "Review timeline/criteria for public OAuth connections not documented on the fetched pages; exact API rate limits by plan not verified."
+  },
+  {
+    "id": 72,
+    "name": "Airtable",
+    "category": "Productivity and Project Management",
+    "one_liner": "Spreadsheet-database hybrid platform for building collaborative apps and tracking structured data.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "Personal access tokens (created at airtable.com/create/tokens) for individual use and OAuth access tokens for third-party integrations. Legacy API keys were deprecated Feb 1, 2024 and no longer work. Both token types use configurable scopes.",
+    "access": "self_serve_free",
+    "access_notes": "Free plan users can create personal access tokens self-serve. Per official support docs (seen in search results), the Free plan is capped at 1,000 API calls per workspace per month (30-day grace period on first overage), 5 req/s per base; paid plans raise the monthly cap.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Web API covers records CRUD, bases, tables, fields, comments, views, webhooks, plus metadata and enterprise admin APIs. Core data operations well covered."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted MCP server at mcp.airtable.com/mcp (documented at support.airtable.com); popular community servers too (e.g. domdomegg/airtable-mcp-server)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://airtable.com/developers/web/api/authentication"},
+      {"claim": "access", "url": "https://support.airtable.com/docs/managing-api-call-limits-in-airtable"},
+      {"claim": "mcp", "url": "https://support.airtable.com/docs/using-the-airtable-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/airtable"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Free-plan API cap (1,000 calls/workspace/month) taken from official support page surfaced in search results, not fetched directly; confirm current per-plan limits before relying on free tier for agent workloads."
+  },
+  {
+    "id": 73,
+    "name": "Linear",
+    "category": "Productivity and Project Management",
+    "one_liner": "Issue tracking and project management tool for software teams (issues, cycles, projects, roadmaps).",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "Official developer docs: 'Use OAuth 2.0 or personal API keys to authenticate your requests to the Linear API.' Personal API keys are created self-serve in workspace settings; OAuth 2.0 for multi-user apps.",
+    "access": "self_serve_free",
+    "access_notes": "Free plan (self-serve signup, unlimited members, 2 teams, 250 issues) explicitly includes 'API and webhook access' per the official pricing page.",
+    "api_surface": {
+      "type": "GraphQL",
+      "breadth": "broad",
+      "notes": "Single GraphQL endpoint exposing essentially the full product model: issues, projects, teams, cycles, users, comments, labels, attachments, webhooks. Query and mutate."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted MCP at https://mcp.linear.app/mcp using OAuth 2.1 with dynamic client registration (also accepts API key/OAuth bearer header); documented at linear.app/docs/mcp. Community servers also exist."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://linear.app/developers"},
+      {"claim": "access", "url": "https://linear.app/pricing"},
+      {"claim": "mcp", "url": "https://linear.app/docs/mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/linear"}
+    ],
+    "confidence": "high",
+    "open_questions": "GraphQL rate/complexity limits on the free plan not verified."
+  },
+  {
+    "id": 74,
+    "name": "Jira",
+    "category": "Productivity and Project Management",
+    "one_liner": "Atlassian's issue tracking and agile project management platform for software and business teams.",
+    "auth_methods": ["Basic", "OAuth2", "JWT"],
+    "auth_notes": "Jira Cloud REST API: Basic auth with Atlassian account email + API token (passwords deprecated; recommended only for scripts), OAuth 2.0 authorization code (3LO) apps via the developer console, and Forge (OAuth2) / Connect (JWT) app frameworks.",
+    "access": "self_serve_free",
+    "access_notes": "Jira Cloud Free plan is self-serve, free forever for up to 10 users (per Atlassian support docs); API tokens are generated self-serve from Atlassian account settings. OAuth 2.0 app creation in the developer console is also self-serve.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Very large REST surface: Jira platform REST API v2/v3 (issues, projects, users, fields, workflows, permissions), plus Jira Software (agile/boards/sprints) and JSM APIs, webhooks, and JQL search. Hundreds of endpoints."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Atlassian Remote (Rovo) MCP Server covering Jira, Confluence, JSM, Bitbucket, Compass with OAuth 2.1 or API tokens (github.com/atlassian/atlassian-mcp-server); strong community options too (e.g. sooperset/mcp-atlassian)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/"},
+      {"claim": "access", "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/"},
+      {"claim": "mcp", "url": "https://github.com/atlassian/atlassian-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/jira"}
+    ],
+    "confidence": "medium",
+    "open_questions": "atlassian.com/software/jira/pricing fetch was truncated; free-plan confirmation came from Atlassian support pages surfaced in search. Per-plan API rate limits not verified."
+  },
+  {
+    "id": 75,
+    "name": "Asana",
+    "category": "Productivity and Project Management",
+    "one_liner": "Work management platform for tracking tasks, projects, portfolios, and goals across teams.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "Personal Access Tokens ('quickest and simplest way to authenticate'), OAuth 2.0 for multi-user apps, OpenID Connect for sign-in, and Enterprise-only Service Accounts (org-wide, super-admin created).",
+    "access": "self_serve_free",
+    "access_notes": "PATs and OAuth app registration are available through the self-serve developer console on standard (including free Personal) accounts; only Service Accounts require Enterprise tier.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Comprehensive REST API (tasks, projects, portfolios, goals, users, teams, custom fields, attachments, stories), webhooks, batch API, and official SDKs in JS/Python/Ruby/Java/PHP."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Asana MCP server, GA at https://mcp.asana.com/v2/mcp with OAuth authorization (docs at developers.asana.com/docs/mcp-server); beta server deprecated. Community servers also exist."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.asana.com/docs/authentication"},
+      {"claim": "mcp", "url": "https://developers.asana.com/docs/mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/asana"},
+      {"claim": "access", "url": "https://developers.asana.com/docs/authentication"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Free (Personal) plan API rate limits vs paid plans not verified from a fetched page; auth docs imply but do not explicitly state that PATs are available on the free tier."
+  },
+  {
+    "id": 76,
+    "name": "Monday.com",
+    "category": "Productivity and Project Management",
+    "one_liner": "Work OS for building boards, workflows, and project tracking apps for teams.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "Personal V2 API tokens passed in the Authorization header (mirror the user's UI permissions); OAuth2 with permission scopes for marketplace/platform apps.",
+    "access": "self_serve_free",
+    "access_notes": "Per monday.com pages surfaced in search (including monday.com/agents-signup), API access is included on the Free plan (2 seats, 3 boards, 200 items) and all paid plans; no credit card required to sign up.",
+    "api_surface": {
+      "type": "GraphQL",
+      "breadth": "broad",
+      "notes": "GraphQL platform API covering boards, items, columns, groups, users, teams, workspaces, docs, updates, and more; complexity-based rate limiting."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official open-source MCP server maintained by monday.com's AI team (github.com/mondaycom/mcp, @mondaydotcomorg/monday-api-mcp), including dynamic tools over the full GraphQL API."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.monday.com/api-reference/docs/authentication"},
+      {"claim": "access", "url": "https://monday.com/agents-signup"},
+      {"claim": "mcp", "url": "https://github.com/mondaycom/mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/monday"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Free-plan API inclusion confirmed via search snippets of official pages, not a directly fetched developer doc; historical monday docs restricted API on trial/free accounts, so verify current free-plan API rate/complexity budget before committing."
+  },
+  {
+    "id": 77,
+    "name": "ClickUp",
+    "category": "Productivity and Project Management",
+    "one_liner": "All-in-one productivity platform for tasks, docs, goals, whiteboards, and time tracking.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "Personal API tokens (prefixed pk_) self-generated in ClickUp settings for individual/testing use; OAuth 2.0 authorization-code flow for multi-user apps (app creation requires workspace owner/admin).",
+    "access": "self_serve_free",
+    "access_notes": "Personal tokens are self-serve with no approval, per the official auth docs, and ClickUp has a Free Forever plan. Docs reference 'API availability by Plan', so some limits vary by tier.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST API v2 and v3 covering tasks, lists, folders, spaces, docs, comments, custom fields, time tracking, goals, webhooks, and workspace administration."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted MCP server at https://mcp.clickup.com/mcp (documented at developer.clickup.com and help.clickup.com); multiple community servers as well (e.g. taazkareem/clickup-mcp-server)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.clickup.com/docs/authentication"},
+      {"claim": "access", "url": "https://developer.clickup.com/docs/authentication"},
+      {"claim": "mcp", "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/clickup"}
+    ],
+    "confidence": "high",
+    "open_questions": "Exact per-plan API rate limits ('API availability by Plan') not verified for the free tier."
+  },
+  {
+    "id": 78,
+    "name": "Coda",
+    "category": "Productivity and Project Management",
+    "one_liner": "Doc platform blending documents, tables, and automations into app-like team docs (rebranding to Superhuman Docs).",
+    "auth_methods": ["Token"],
+    "auth_notes": "Bearer API token generated from account settings ('Authorization: Bearer <token>'). The public v1 REST API is token-based; no OAuth flow documented for the public API.",
+    "access": "self_serve_free",
+    "access_notes": "Official docs state: 'We make the Superhuman Docs API available to all of our users free of charge, in both free and paid workspaces.' Token creation is self-serve.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "REST API v1 (base https://coda.io/apis/v1) covering docs, pages/page content, tables, columns, rows (insert/upsert/update/delete), formulas, controls, folders, permissions, publishing, and analytics."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Coda offers an official MCP (help.coda.io 'Connect to the Coda MCP'); several community servers exist too (e.g. orellazri/coda-mcp, TJC-LP/coda-mcp-server)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.superhuman.com/developers/apis/v1"},
+      {"claim": "access", "url": "https://docs.superhuman.com/developers/apis/v1"},
+      {"claim": "mcp", "url": "https://help.coda.io/hc/en-us/articles/44722661982989-Connect-to-the-Coda-MCP"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/coda"}
+    ],
+    "confidence": "high",
+    "open_questions": "coda.io/developers now redirects to docs.superhuman.com (Coda is rebranding to Superhuman Docs under Grammarly/Superhuman); watch for API base URL, branding, or auth changes during the migration."
+  },
+  {
+    "id": 79,
+    "name": "Smartsheet",
+    "category": "Productivity and Project Management",
+    "one_liner": "Enterprise work management platform built around spreadsheet-like sheets, reports, and dashboards.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "Raw access tokens (Bearer header) generated from Personal Settings > API Access for machine-to-machine use, and three-legged OAuth 2.0 for user-interactive apps. Developer Tools registration (for OAuth apps/sandbox) requires an email belonging to a licensed user on Business plan or higher.",
+    "access": "paid_plan_required",
+    "access_notes": "Official docs: 'Required plan: Business, Enterprise, or Advanced Work Management.' The 30-day free trial does NOT allow generating API access tokens (per Smartsheet trial FAQ), so there is no free/trial path to working credentials.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST API 2.0 covering sheets, rows, columns, cells, reports, dashboards, folders, workspaces, users, groups, webhooks, attachments, and admin operations."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Smartsheet MCP Server, GA, documented at developers.smartsheet.com/ai-mcp; connects via OAuth 2.0 or personal access token; also a Claude connector. Community servers exist too."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "API access requires a paid Business/Enterprise plan; trial accounts cannot generate API tokens, so no self-serve free credentials."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.smartsheet.com/api/smartsheet/guides/basics/authentication"},
+      {"claim": "access", "url": "https://developers.smartsheet.com/api/smartsheet/introduction"},
+      {"claim": "access", "url": "https://help.smartsheet.com/articles/529590-smartsheet-free-trial-faqs"},
+      {"claim": "mcp", "url": "https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/smartsheet"}
+    ],
+    "confidence": "high",
+    "open_questions": "composio.dev/toolkits/smartsheet and docs.composio.dev/toolkits/smartsheet both 404 and search found no Composio Smartsheet toolkit, so marked false, though Composio claims 1000+ toolkits. Trial API-token restriction sourced from official trial FAQ via search snippet, not a direct fetch."
+  },
+  {
+    "id": 80,
+    "name": "Harvest",
+    "category": "Productivity and Project Management",
+    "one_liner": "Time tracking and invoicing tool for teams, tracking hours against clients, projects, and budgets.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "Personal access tokens generated self-serve from the Developers section of Harvest ID (sent as header or query string, plus Harvest-Account-Id), and OAuth2 (authorization code and implicit flows) for multi-user integrations.",
+    "access": "self_serve_free",
+    "access_notes": "Harvest has a free plan (limited to 1 active person and 2 active projects, per official help center) plus a 30-day free trial of paid features with no credit card; PATs are self-serve on any account.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "REST API v2 (api.harvestapp.com/v2) covering time entries/timers, clients, projects, tasks, users, invoices, estimates, expenses, and reports — most of the product surface for a focused tool."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official 'Harvest MCP' documented in the Harvest Help Center (timers, logging hours, budgets, respecting user permissions); several community servers too (e.g. ianaleck/harvest-mcp-server with 60+ tools)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"},
+      {"claim": "access", "url": "https://support.getharvest.com/hc/en-us/articles/26145254105613-Is-there-a-free-version-of-Harvest"},
+      {"claim": "mcp", "url": "https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/harvest"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Direct fetch of the free-plan support article returned HTTP 403 (bot-blocked); free-plan details (1 seat, 2 projects) come from official support pages quoted in search results. Confirm whether the free plan's project/person caps are workable for the intended agent test flows."
+  }
+]

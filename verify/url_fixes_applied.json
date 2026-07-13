@@ -1,0 +1,34 @@
+[
+ {
+  "id": 9,
+  "app": "Copper",
+  "field": "evidence.url",
+  "old": "https://mcp.pipedream.com/app/copper",
+  "new": "https://zapier.com/mcp/copper",
+  "reason": "loop-1 URL check: cited URL 404'd; replaced with live authoritative source verified by HTTP 200"
+ },
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "field": "evidence.url",
+  "old": "https://mcp.pipedream.com/app/ecwid",
+  "new": "https://zapier.com/mcp/ecwid",
+  "reason": "loop-1 URL check: cited URL 404'd; replaced with live authoritative source verified by HTTP 200"
+ },
+ {
+  "id": 49,
+  "app": "Amazon Selling Partner",
+  "field": "evidence.url",
+  "old": "https://mcp.pipedream.com/app/amazon_selling_partner",
+  "new": "https://github.com/mattcoatsworth/AmazonSeller-mcp-server",
+  "reason": "loop-1 URL check: cited URL 404'd; replaced with live authoritative source verified by HTTP 200"
+ },
+ {
+  "id": 66,
+  "app": "Neo4j",
+  "field": "evidence.url",
+  "old": "https://neo4j.com/docs/aura/platform/api/authentication/",
+  "new": "https://neo4j.com/docs/aura/api/authentication/",
+  "reason": "loop-1 URL check: cited URL 404'd; replaced with live authoritative source verified by HTTP 200"
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "id": 34,
+ "name": "GoHighLevel",
+ "category": "Marketing, Ads, Email and Social",
+ "auth_methods": [
+  "OAuth2",
+  "Token"
+ ],
+ "access": "self_serve_trial",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "broad",
+  "notes": "Documented REST API 2.0 covering contacts, conversations/messaging (SMS/email/calls), calendars, opportunities/pipelines, payments, locations, custom fields, plus 50+ webhook events."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official HighLevel (LeadConnector) MCP server at https://services.leadconnectorhq.com/mcp/ (~21 tools; needs Private Integration Token + location ID); popular community servers too (mastanley13/GoHighLevel-MCP)."
+ },
+ "composio_toolkit": true,
+ "buildability": {
+  "verdict": "yellow",
+  "blocker": "No free tier \u2014 a paid/trial HighLevel account is needed to obtain a Private Integration Token or test an OAuth app."
+ }
+}

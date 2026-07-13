@@ -1,0 +1,324 @@
+[
+  {
+    "id": 51,
+    "name": "DataForSEO",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "Pay-as-you-go SEO data APIs: SERPs, keywords, backlinks, on-page audits, domain analytics and more via REST.",
+    "auth_methods": ["Basic"],
+    "auth_notes": "HTTP Basic auth: API login + API password (auto-generated, distinct from account password), Base64-encoded in the Authorization header. Credentials cannot be passed as URL params.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve registration ('Try for free') grants API credentials with trial credit; ongoing use is pay-as-you-go with a $50 minimum payment. No subscription required.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Very large surface: SERP, Keywords Data, OnPage, DataForSEO Labs, Backlinks, Business Data, Domain Analytics, Content Analysis, AI Optimization, Merchant modules (hundreds of endpoints, task-based async + live modes)."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official MCP server: github.com/dataforseo/mcp-server-typescript, hosted remote endpoint at https://mcp.dataforseo.com/mcp; covers 10 API modules. Community servers also exist."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.dataforseo.com/v3/auth/"},
+      {"claim": "access", "url": "https://dataforseo.com/pricing"},
+      {"claim": "mcp", "url": "https://dataforseo.com/help-center/setting-up-the-official-dataforseo-mcp-server-simple-guide"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/dataforseo"}
+    ],
+    "confidence": "high",
+    "open_questions": "Exact size of the free trial credit on signup was not stated on the pricing page (historically ~$1); minimum top-up is $50."
+  },
+  {
+    "id": 52,
+    "name": "SE Ranking",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "All-in-one SEO platform (rank tracking, keyword research, backlinks, site audit, AI search visibility) with a REST data API.",
+    "auth_methods": ["API key"],
+    "auth_notes": "API key retrieved from the API section of the SE Ranking account dashboard; structured JSON responses, Postman collection provided, no first-party SDKs.",
+    "access": "self_serve_trial",
+    "access_notes": "API access is included in every SE Ranking plan, including the free trial. No permanent free plan; standalone API plans start at $50 for 250K credits and an API add-on from $149/mo for higher volume.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Covers keyword research, domain/competitor analysis, backlinks, site audit, rank tracking, SERP data and AI search visibility; official MCP exposes 160+ tools over the same data."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted MCP server (seranking.com/api/integrations/mcp/, seranking.com/mcp.html) with 160+ tools; included in every paid subscription. Community forks exist (e.g. TeamDay-AI/se-ranking-mcp)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none (trial gives working API key; sustained use needs a paid plan starting ~$129/mo or API credits)"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://seranking.com/api.html"},
+      {"claim": "access", "url": "https://seranking.com/api.html"},
+      {"claim": "mcp", "url": "https://seranking.com/api/integrations/mcp/"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/seranking"}
+    ],
+    "confidence": "high",
+    "open_questions": "Trial length/credit limits for API calls during the free trial not itemized on the API landing page. Composio slug 'seranking' 404s; no SE Ranking toolkit found under other names."
+  },
+  {
+    "id": 53,
+    "name": "Ahrefs",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "SEO toolset (backlinks index, keyword research, site audit, rank tracking) with API v3 for programmatic data access.",
+    "auth_methods": ["API key"],
+    "auth_notes": "API key created by workspace owners/admins, sent as a bearer-style header. OpenAPI spec published. Default rate limit 60 req/min; requests consume API units (min 50/request). The official remote MCP separately uses OAuth sign-in.",
+    "access": "paid_plan_required",
+    "access_notes": "No longer Enterprise-only: as of 2026, API v3 is available on all paid plans (Lite 25K units/mo, Standard 150K, Advanced 500K, Enterprise 2M). Free accounts get only a limited set of free test queries; Rank Tracker/Management/Web Analytics/Public endpoints are free.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Endpoint groups: Site Explorer, Keywords Explorer, Site Audit, Rank Tracker, SERP Overview, Batch Analysis, Brand Radar, Social Media Management, plus management/subscription endpoints — covers most of the product."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Ahrefs MCP: hosted remote endpoint https://api.ahrefs.com/mcp/mcp (OAuth, Lite plan or higher) and github.com/ahrefs/ahrefs-mcp-server; docs at docs.ahrefs.com/en/mcp/docs/introduction."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Paid plan required for real API access (Lite ~$129/mo); free tier only allows limited test queries and unit-based metering constrains volume."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.ahrefs.com/en/api/docs/introduction"},
+      {"claim": "access", "url": "https://help.ahrefs.com/en/articles/6559232-about-api-v3"},
+      {"claim": "access", "url": "https://ahrefs.com/blog/new-features-february-march-2026/"},
+      {"claim": "mcp", "url": "https://github.com/ahrefs/ahrefs-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/ahrefs"}
+    ],
+    "confidence": "high",
+    "open_questions": "Whether the free test queries are sufficient for CI/integration testing (set is described as 'restricted' but not enumerated on the intro page)."
+  },
+  {
+    "id": 54,
+    "name": "MrScraper",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "AI-powered web scraping platform (AI scraper, manual/bulk scrapers, proxies, scheduling) with a REST API.",
+    "auth_methods": ["API key"],
+    "auth_notes": "API token obtained from the dashboard/Playground; passed as 'x-api-token' header or 'token' query parameter (some endpoints documented with Bearer Authorization). POST JSON to api.mrscraper.com.",
+    "access": "self_serve_free",
+    "access_notes": "Self-serve signup; 'Scraper Free' plan at $0/mo includes 1,000 tokens and 10 concurrent requests. Paid Standard/Pro tiers and $0.01/token pay-as-you-go overage.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Endpoints for AI scraper, manual scraper workflows, bulk scraping, proxy management, scheduling, and integrations (webhooks, email, database). Dashboard playground for testing requests."
+    },
+    "existing_mcp": {
+      "exists": "none_found",
+      "notes": "No official or dedicated community MrScraper MCP server found; searches surface only generic scraping MCPs and Apify-hosted actors."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.mrscraper.com/docs/getting-started/quickstart"},
+      {"claim": "api_surface", "url": "https://docs.mrscraper.com/docs/getting-started/overview"},
+      {"claim": "access", "url": "https://mrscraper.com/pricing"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/mrscraper"}
+    ],
+    "confidence": "high",
+    "open_questions": "Docs mention both 'x-api-token' and legacy Bearer auth for different endpoint generations; entry paid-tier price not rendered on the pricing page. Smaller vendor — API stability/versioning maturity unverified."
+  },
+  {
+    "id": 55,
+    "name": "Apify",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "Cloud platform for web scraping and automation: run thousands of ready-made 'Actors' or your own, with storage, scheduling and webhooks.",
+    "auth_methods": ["Token", "API key"],
+    "auth_notes": "Personal API token from the Console Integrations page, sent as 'Authorization: Bearer <token>' (recommended) or as a URL query parameter.",
+    "access": "self_serve_free",
+    "access_notes": "Free plan with $5 monthly prepaid usage credit, no credit card required; API token available immediately on signup.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "RESTful JSON API covering Actors (versions/builds/runs), tasks, datasets, key-value stores, request queues, webhooks, schedules, logs, users — ~40+ resource categories. Official SDKs/clients for JS and Python."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Apify MCP server: hosted at https://mcp.apify.com (github.com/apify/apify-mcp-server); exposes Actor discovery/running, runs, datasets, docs search. Documented at docs.apify.com/platform/integrations/mcp."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.apify.com/api/v2"},
+      {"claim": "access", "url": "https://apify.com/pricing"},
+      {"claim": "mcp", "url": "https://docs.apify.com/platform/integrations/mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/apify"}
+    ],
+    "confidence": "high",
+    "open_questions": ""
+  },
+  {
+    "id": 56,
+    "name": "Firecrawl",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "Web scraping/crawling/search API for AI that turns websites into structured, LLM-ready data (markdown, JSON).",
+    "auth_methods": ["API key"],
+    "auth_notes": "API key sent as Bearer token in the Authorization header. Docs state 'No API key needed to get started' for initial low-rate use; add a key for higher limits.",
+    "access": "self_serve_free",
+    "access_notes": "Free tier with free credits on self-serve signup (API keys at firecrawl.dev/app/api-keys); no card required to start. Open-source core also available (github.com/firecrawl/firecrawl).",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Focused surface covering the whole product: /scrape, /crawl, /map, /search, /extract plus page interaction (click/fill) and batch operations at api.firecrawl.dev/v2. SDKs for Python, Node.js, CLI."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official MCP server: github.com/firecrawl/firecrawl-mcp-server (works with Claude, Cursor, etc.; FIRECRAWL_API_KEY env var)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.firecrawl.dev/introduction"},
+      {"claim": "access", "url": "https://docs.firecrawl.dev/introduction"},
+      {"claim": "mcp", "url": "https://github.com/firecrawl/firecrawl-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/firecrawl"}
+    ],
+    "confidence": "high",
+    "open_questions": "Exact free-tier credit count not confirmed from the fetched pages (historically ~500 credits)."
+  },
+  {
+    "id": 57,
+    "name": "Bright Data",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "Enterprise web data platform: proxy networks, Web Unlocker, SERP API, Scraping Browser, ready-made scrapers and datasets.",
+    "auth_methods": ["API key"],
+    "auth_notes": "Hashed API key generated in the control panel Account settings, used as 'Authorization: Bearer <token>'; shown only once, one key per user, admin-generated. Proxy products also support native username:password proxy authentication.",
+    "access": "self_serve_free",
+    "access_notes": "Self-serve control-panel signup. The official MCP tier gives 5,000 free credits/month with no credit card (base tools); broader product APIs are usage-based pay-as-you-go. Enterprise contracts via sales for large volumes.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "APIs across Web Unlocker, SERP API, Scraping Browser, Web Scrapers/datasets, zone and account management; parameters for zone, format, geo, method. Product breadth is large but spread across distinct products."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official MCP: github.com/brightdata/brightdata-mcp, hosted at mcp.brightdata.com. Rapid mode free (search/scrape as markdown); Pro mode adds 60+ tools (browser automation, structured extraction)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none (free monthly MCP credits and PAYG API; some products like residential proxies require KYC/approval)"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.brightdata.com/api-reference/authentication"},
+      {"claim": "access", "url": "https://github.com/brightdata/brightdata-mcp"},
+      {"claim": "mcp", "url": "https://github.com/brightdata/brightdata-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/brightdata"}
+    ],
+    "confidence": "high",
+    "open_questions": "brightdata.com/pricing rendered only enterprise contact-sales content when fetched; per-product PAYG entry pricing and whether residential-proxy KYC gates any API paths were not confirmed from official pages."
+  },
+  {
+    "id": 58,
+    "name": "Sherlock",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "Open-source OSINT CLI that hunts for social media accounts by username across 400+ sites.",
+    "auth_methods": ["None/Public"],
+    "auth_notes": "No API keys or authentication — it queries public social platforms directly. Not a SaaS API; MIT-licensed Python CLI installed via pipx/pip/uv/Docker.",
+    "access": "self_serve_free",
+    "access_notes": "Free open-source software; install and run locally (e.g. 'sherlock user123'). Output to txt/CSV/Excel; proxy support available.",
+    "api_surface": {
+      "type": "SDK/CLI only",
+      "breadth": "narrow",
+      "notes": "Single-purpose CLI (username search across sites); no hosted REST API. An agent toolkit would wrap the CLI or the Python package."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "Community MCP wrappers exist, e.g. github.com/Burnsedia/sherlock-mcp (FastMCP) and multi-tool OSINT MCP servers (frishtik/osint-tools-mcp-server, OpenOSINT). No official MCP from sherlock-project."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none (no credentials needed; requires local execution environment rather than a hosted API, and site checks can be slow/flaky by nature)"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://github.com/sherlock-project/sherlock"},
+      {"claim": "access", "url": "https://github.com/sherlock-project/sherlock"},
+      {"claim": "mcp", "url": "https://github.com/Burnsedia/sherlock-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/sherlock"}
+    ],
+    "confidence": "high",
+    "open_questions": "None material — evaluated as an OSS CLI, not a SaaS API."
+  },
+  {
+    "id": 59,
+    "name": "Waterfall.io",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "API-first B2B contact/company intelligence that waterfalls 30+ data vendors: prospecting, email/phone enrichment, job-change tracking, email verification.",
+    "auth_methods": ["API key"],
+    "auth_notes": "All requests require an API key in the 'x-api-key' header (per docs.waterfall.io).",
+    "access": "self_serve_trial",
+    "access_notes": "Usage-based pricing; docs and third-party sources indicate every user gets an API key after signing up, but pricing is not published and the site pushes 'Book a Call' for quotes/onboarding — activation may be sales-assisted for real volume.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "13 documented endpoints: Prospector, Contact/Company search and enrichment, Phone Enrichment, Job Changes, email verification, and account management. cURL/Python/Node examples."
+    },
+    "existing_mcp": {
+      "exists": "none_found",
+      "notes": "No official or community Waterfall.io MCP server found; 'waterfall enrichment' MCP results belong to other vendors (FullEnrich, SyncGTM, etc.)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Opaque access: no published pricing or documented free credits; signup appears self-serve for an API key but working volume likely requires a sales conversation and prepaid usage."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.waterfall.io/"},
+      {"claim": "access", "url": "https://www.waterfall.io/"},
+      {"claim": "api_surface", "url": "https://docs.waterfall.io/"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/waterfall"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Could not verify from official pages whether signup grants free trial credits or requires payment setup first; docs intro page has no pricing/onboarding info (full index at docs.waterfall.io/llms.txt not crawled). Whether an app.waterfall.io self-serve signup exists without a sales call is unconfirmed."
+  },
+  {
+    "id": 60,
+    "name": "Clay",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "GTM data enrichment workspace (clay.com) that waterfalls 150+ data providers in spreadsheet-style tables for prospecting and outbound.",
+    "auth_methods": ["API key"],
+    "auth_notes": "Clay API key (Settings > Account) is used for Clay-native integrations, table lookups, and authenticating webhook-based data ingestion. Clay's docs state it is not built as a typical request/response API.",
+    "access": "self_serve_free",
+    "access_notes": "Lowest gate: self-serve signup (free tier exists) gives an API key + per-table webhook endpoints for pushing data in — 'the most API-like workflow'. The real read API ('Enterprise API': person by email/LinkedIn URL, company by domain; excludes emails/phones/revenue) is Enterprise-plan-only. No general public developer API.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "Inbound webhooks per table + limited Enterprise-only People/Company lookup API. The documented 'HTTP API' feature is Clay calling OUT to third-party APIs from tables, not a public Clay API. Third-party wrappers (Zapier/Make/pipe0/Val Town) proxy around this gap."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Clay.com MCP (clay.com/mcp) for ChatGPT/Claude/Codex: people search, enrichment, workflows; free tier 500 bonus credits, full enrichment on paid plans. Caution: the 'clay-inc/clay-mcp' server at mcp.clay.earth is a DIFFERENT company (Clay.earth personal CRM)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "No general public read/enrichment API below Enterprise: self-serve creds only get you webhook ingestion into tables (async, table-scoped); programmatic data retrieval requires Enterprise plan or brittle wrapper patterns."
+    },
+    "evidence": [
+      {"claim": "access", "url": "https://university.clay.com/docs/using-clay-as-an-api"},
+      {"claim": "auth", "url": "https://university.clay.com/docs/guide-find-clay-api-key"},
+      {"claim": "api_surface", "url": "https://university.clay.com/docs/http-api-integration-overview"},
+      {"claim": "mcp", "url": "https://www.clay.com/mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/clay"}
+    ],
+    "confidence": "high",
+    "open_questions": "Docs reference a 'Clay CLI and Public API' in passing but the only concrete public offering found is webhooks + Enterprise API; scope of that CLI/Public API (and whether it exposes reads below Enterprise) is unresolved. Composio lists only Clay.earth (the other Clay), not clay.com."
+  }
+]

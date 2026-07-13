@@ -1,0 +1,23 @@
+{
+ "id": 59,
+ "name": "Waterfall.io",
+ "category": "Data, SEO and Scraping",
+ "auth_methods": [
+  "API key"
+ ],
+ "access": "self_serve_trial",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "moderate",
+  "notes": "13 documented endpoints: Prospector, Contact/Company search and enrichment, Phone Enrichment, Job Changes, email verification, and account management. cURL/Python/Node examples."
+ },
+ "existing_mcp": {
+  "exists": "none_found",
+  "notes": "No official or community Waterfall.io MCP server found; 'waterfall enrichment' MCP results belong to other vendors (FullEnrich, SyncGTM, etc.)."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "yellow",
+  "blocker": "Opaque access: no published pricing or documented free credits; signup appears self-serve for an API key but working volume likely requires a sales conversation and prepaid usage."
+ }
+}

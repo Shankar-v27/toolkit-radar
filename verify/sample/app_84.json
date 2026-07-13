@@ -1,0 +1,23 @@
+{
+ "id": 84,
+ "name": "Paygent Connect",
+ "category": "Finance and Fintech",
+ "auth_methods": [
+  "Other"
+ ],
+ "access": "no_public_api",
+ "api_surface": {
+  "type": "None",
+  "breadth": "none",
+  "notes": "No public API surface. If the target is Japanese Paygent, a gateway API (cards, konbini, carrier billing, wallets) exists but specs are distributed only under merchant contract; public traces are third-party plugins/adapters only."
+ },
+ "existing_mcp": {
+  "exists": "none_found",
+  "notes": "No MCP server for Paygent Connect / Paygent Co., Ltd. found. Caution: paygent.net ships an MCP-installable 'agents' payment assistant' (crypto wallet) \u2014 an unrelated namesake."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "red",
+  "blocker": "Identity unresolved and no public developer docs for any candidate: the hinted NMI-powered 'Paygent Connect' could not be found at all, and the most plausible match (Paygent Co., Ltd., Japan) gates integration specs behind a merchant contract."
+ }
+}

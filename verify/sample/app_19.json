@@ -1,0 +1,25 @@
+{
+ "id": 19,
+ "name": "Gorgias",
+ "category": "Support and Helpdesk",
+ "auth_methods": [
+  "API key",
+  "Basic",
+  "OAuth2"
+ ],
+ "access": "self_serve_trial",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "moderate",
+  "notes": "Resource-oriented JSON REST API; covers core helpdesk objects (tickets, messages, customers, macros, tags, teams, users, views, events, satisfaction surveys, integrations) - solid core coverage rather than hundreds of endpoints."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "First-party Gorgias MCP in open beta: remote server at mcp.gorgias.com/mcp, 19 tools, included on all plans; some write operations still gated during beta. Community/aggregator servers also exist (Zapier, Pipedream, Composio)."
+ },
+ "composio_toolkit": true,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

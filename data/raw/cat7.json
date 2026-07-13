@@ -1,0 +1,324 @@
+[
+  {
+    "id": 61,
+    "name": "GitHub",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Code hosting and collaboration platform with repos, issues, pull requests, Actions CI/CD, and security tooling.",
+    "auth_methods": ["OAuth2", "Token", "JWT", "Basic"],
+    "auth_notes": "REST API supports fine-grained and classic personal access tokens (recommended: fine-grained), GitHub Apps (JWT for app auth, installation access tokens for API calls), OAuth apps, GITHUB_TOKEN in Actions, and Basic auth (client ID/secret) for app-management endpoints.",
+    "access": "self_serve_free",
+    "access_notes": "Any free GitHub account can create PATs from settings immediately; no approval or paid plan needed for API access.",
+    "api_surface": {
+      "type": "REST+GraphQL",
+      "breadth": "broad",
+      "notes": "Very broad REST API (repos, issues, PRs, Actions, code scanning, orgs, teams, etc.) plus a full GraphQL API. One of the most complete public APIs anywhere."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "github/github-mcp-server, GitHub's official MCP server; also hosted remotely at api.githubcopilot.com/mcp/ with OAuth."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api"},
+      {"claim": "access", "url": "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api"},
+      {"claim": "mcp", "url": "https://github.com/github/github-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/github"}
+    ],
+    "confidence": "high",
+    "open_questions": "None. Note official MCP + Composio toolkit (846 tools) already exist, so differentiation of a new toolkit is the real question, not buildability."
+  },
+  {
+    "id": 62,
+    "name": "Vercel",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Frontend cloud for deploying and hosting web apps (Next.js et al.) with previews, edge functions, and domains.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "REST API uses account access tokens sent as 'Authorization: Bearer <TOKEN>', created self-serve under Account Settings > Tokens (scopable to teams). OAuth2 available via integrations / Sign in with Vercel for third-party apps. Full OpenAPI spec at openapi.vercel.sh.",
+    "access": "self_serve_free",
+    "access_notes": "Free Hobby plan signup gives full access-token creation from account settings; no plan gating on API token creation mentioned in docs. Team resources need teamId query param.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Covers deployments, projects, domains, DNS, env vars, teams, logs, auth tokens, webhooks, etc. Machine-readable OpenAPI spec published."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official remote MCP at mcp.vercel.com (OAuth, public beta); docs at vercel.com/docs/agent-resources/vercel-mcp. Initially read-only tools for projects, deployments, logs, docs."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://vercel.com/docs/rest-api/authentication/create-an-auth-token"},
+      {"claim": "access", "url": "https://vercel.com/docs/rest-api"},
+      {"claim": "mcp", "url": "https://vercel.com/docs/agent-resources/vercel-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/vercel"}
+    ],
+    "confidence": "high",
+    "open_questions": "The top-level vercel.com/docs/rest-api URL 404'd on direct fetch (docs restructure); auth verified from the authentication sub-page which was fetched successfully."
+  },
+  {
+    "id": 63,
+    "name": "Netlify",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Web platform for building, deploying, and hosting sites/apps with serverless functions, forms, and DNS.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "Personal access tokens (Bearer) generated self-serve under Applications > Personal access tokens; OAuth2 (client key/secret, authorize endpoint at app.netlify.com/authorize) for public integrations.",
+    "access": "self_serve_free",
+    "access_notes": "API available to all Netlify users at no extra cost on the free plan. Rate limits: 500 req/min general; 3 deploys/min and 100 deploys/day.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Open API (api.netlify.com/api/v1) covering site deploys (digest/zip), site management, env vars, forms, DNS/SSL, snippets, webhooks, deploy rollbacks. OpenAPI/Swagger spec published."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "netlify/netlify-mcp (official, launched June 2025); remote server at netlify-mcp.netlify.app/mcp and npx @netlify/mcp; documented at docs.netlify.com."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.netlify.com/api/get-started/"},
+      {"claim": "access", "url": "https://docs.netlify.com/api/get-started/"},
+      {"claim": "mcp", "url": "https://github.com/netlify/netlify-mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/netlify"}
+    ],
+    "confidence": "high",
+    "open_questions": "Composio lists a Netlify page but with 'Composio Managed App Available? No' and 0 tools/0 triggers, so recorded as false — worth rechecking if Composio ships it later."
+  },
+  {
+    "id": 64,
+    "name": "Cloudflare",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Global network platform for DNS, CDN, security, Zero Trust, and developer compute (Workers, R2, D1).",
+    "auth_methods": ["Token", "API key", "Other"],
+    "auth_notes": "API tokens (recommended, scoped, Bearer) — both user tokens and account-owned tokens; legacy global API key + email header; Origin CA keys for certificate endpoints. Tokens created self-serve from the dashboard (My Profile > API Tokens) with templates or custom scopes, IP filtering, and TTL.",
+    "access": "self_serve_free",
+    "access_notes": "API tokens are available to all accounts including the free plan; account API tokens are generally available for all accounts. Some products behind tokens (e.g. certain Zero Trust features) require paid plans, but core API access is free.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Extremely broad: Cloudflare's own materials cite 2,500+ endpoints across DNS, Workers, R2, Zero Trust, and every product. OpenAPI schema published at developers.cloudflare.com/api."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Cloudflare runs a catalog of managed remote MCP servers (OAuth) plus cloudflare/mcp-server-cloudflare and a 'code mode' server (cloudflare/mcp) exposing the whole API via search()/execute()."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.cloudflare.com/fundamentals/api/get-started/"},
+      {"claim": "access", "url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/"},
+      {"claim": "mcp", "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/cloudflare"}
+    ],
+    "confidence": "high",
+    "open_questions": "None significant. Composio's Cloudflare toolkit is comparatively small (20 tools) versus the 2,500+ endpoint API."
+  },
+  {
+    "id": 65,
+    "name": "Supabase",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Open-source Firebase alternative: hosted Postgres with auto-generated APIs, auth, storage, realtime, and edge functions.",
+    "auth_methods": ["Token", "OAuth2", "API key", "JWT"],
+    "auth_notes": "Two surfaces: (1) Management API (api.supabase.com) authenticated with personal access tokens (Bearer) from the account dashboard, or OAuth2 (authorization code + PKCE) for third-party integrations acting on behalf of users; (2) per-project data APIs (PostgREST etc.) authenticated with project API keys / JWTs (anon, service role).",
+    "access": "self_serve_free",
+    "access_notes": "Free plan ($0, up to 2 active projects, 500 MB DB) is self-serve; PATs are generated from the account page on any plan. Free projects pause after 1 week of inactivity.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Management API covers projects, orgs, database config, functions, secrets, branches, etc.; each project additionally exposes auto-generated REST (PostgREST), GraphQL (pg_graphql), Auth, Storage, and Realtime APIs."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Supabase MCP server (github.com/supabase-community/supabase-mcp), hosted with dynamic client registration/OAuth, plus local CLI MCP at localhost:54321/mcp; docs at supabase.com/docs/guides/ai-tools/mcp."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration"},
+      {"claim": "auth", "url": "https://supabase.com/docs/reference/api/introduction"},
+      {"claim": "access", "url": "https://supabase.com/pricing"},
+      {"claim": "mcp", "url": "https://supabase.com/docs/guides/ai-tools/mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/supabase"}
+    ],
+    "confidence": "medium",
+    "open_questions": "The Management API reference page (supabase.com/docs/reference/api/introduction) exceeded fetch size limits, so PAT support was confirmed via search excerpts of that official page rather than a full fetch; OAuth2 flow was fetched directly. Free-plan details came from search results citing supabase.com/pricing."
+  },
+  {
+    "id": 66,
+    "name": "Neo4j",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Native graph database (Cypher query language); Aura is its managed cloud service.",
+    "auth_methods": ["OAuth2", "Basic"],
+    "auth_notes": "Aura management API: OAuth2 client-credentials — create client ID/secret under Aura Console Account Details, exchange via HTTP Basic at https://api.neo4j.io/oauth/token for a bearer token (1h expiry). The database itself (Bolt driver / HTTP Query API) uses username/password basic auth per instance.",
+    "access": "self_serve_free",
+    "access_notes": "Aura Free tier is self-serve, and the Aura API works on all tiers including Free (rate limit 25 req/min on Free/Pro Trial vs 125 req/min on paid tiers).",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Distinguish two layers: Aura REST management API (instances, snapshots, tenants — relatively narrow admin surface) vs the query layer (Bolt protocol drivers and Cypher over the HTTP Query API), which is where the real database power is."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Neo4j MCP server at github.com/neo4j/mcp (get-schema, read-cypher, etc.; works with Aura/self-managed/Desktop), plus Neo4j Labs community servers at neo4j-contrib/mcp-neo4j."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://neo4j.com/docs/aura/platform/api/authentication/"},
+      {"claim": "access", "url": "https://neo4j.com/docs/aura/api/overview/"},
+      {"claim": "mcp", "url": "https://github.com/neo4j/mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/neo4j"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Direct fetch of the Aura API authentication page returned 404 twice, though search results quoted its full content (OAuth client-credentials flow, api.neo4j.io/oauth/token) from the same official URL; the Aura API overview page (tier availability, rate limits) was fetched successfully. Whether Aura API credential creation is enabled for Free-tier accounts without billing info was stated as yes (25 req/min bucket includes Free) but not exercised."
+  },
+  {
+    "id": 67,
+    "name": "Snowflake",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Cloud data warehouse / AI data cloud for SQL analytics, data sharing, and Cortex AI workloads.",
+    "auth_methods": ["OAuth2", "JWT", "Token", "Other"],
+    "auth_notes": "SQL API (and REST APIs) support OAuth (Bearer), key-pair JWT (RSA keypair signed JWT), programmatic access tokens (PAT), and Workload Identity Federation (AWS/Azure/GCP/OIDC). No plain API keys.",
+    "access": "self_serve_trial",
+    "access_notes": "30-day self-serve free trial with usage credits; email only, no credit card required. After trial/credits, a paid account is needed — there is no perpetual free tier.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Two layers: the SQL API (submit any SQL statement over REST — effectively unbounded capability) and Snowflake REST APIs for management (databases, schemas, warehouses, tasks, users, etc.). Query capability is via SQL, not per-resource endpoints."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Snowflake-managed MCP server (docs.snowflake.com cortex-agents-mcp) is the official, supported path; the earlier open-source Snowflake-Labs/mcp is deprecated in its favor."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "No perpetual free tier — credentials come from a 30-day/credit-limited trial; sustained agent usage requires a paid account. Key-pair/PAT setup is also heavier than a simple API key."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.snowflake.com/en/developer-guide/sql-api/authenticating"},
+      {"claim": "access", "url": "https://docs.snowflake.com/en/user-guide/admin-trial-account"},
+      {"claim": "mcp", "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/snowflake"}
+    ],
+    "confidence": "high",
+    "open_questions": "Did not verify the exact credit amount granted on trial ($400-equivalent historically) or PAT availability constraints (PATs require network policy setup in some editions)."
+  },
+  {
+    "id": 68,
+    "name": "MongoDB Atlas",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Managed MongoDB database-as-a-service across AWS/GCP/Azure with search, vector search, and admin tooling.",
+    "auth_methods": ["OAuth2", "API key"],
+    "auth_notes": "Atlas Administration API supports service accounts (OAuth2 client-credentials access tokens) and programmatic API keys using HTTP Digest authentication (not Basic). Org- or project-scoped; creating them requires Org Owner / Project Owner roles in your own org. Database access itself is via MongoDB wire protocol (drivers) with SCRAM/X.509 etc.",
+    "access": "self_serve_free",
+    "access_notes": "Free self-serve signup with a perpetual free M0 cluster (512 MB, no credit card); Admin API programmatic access is set up from any org/project you own. Admin API is public-internet only (not over peering/private endpoints).",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Atlas Administration API is broad (projects, clusters, users, backups, alerts, network access, etc., versioned OpenAPI spec). Distinguish from the query layer: data operations go through MongoDB drivers/wire protocol — the standalone HTTPS Data API was deprecated/EOL'd."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official MongoDB MCP Server (github.com/mongodb-js/mongodb-mcp-server, docs at mongodb.com/docs/mcp-server) — GA, connects to Atlas, Community, and Enterprise; includes Atlas admin tools."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://www.mongodb.com/docs/atlas/configure-api-access/"},
+      {"claim": "api_surface", "url": "https://www.mongodb.com/docs/atlas/api/"},
+      {"claim": "access", "url": "https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/"},
+      {"claim": "mcp", "url": "https://github.com/mongodb-js/mongodb-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/mongodb"}
+    ],
+    "confidence": "high",
+    "open_questions": "composio.dev/toolkits/mongodb and docs.composio.dev/toolkits/mongodb both 404'd and search found no MongoDB/Atlas toolkit, so recorded false — possible it exists under an unusual slug. Docs do not explicitly state Admin API availability on free-tier orgs, though nothing indicates a plan gate."
+  },
+  {
+    "id": 69,
+    "name": "Datadog",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Observability and security platform: metrics, logs, traces, monitors, dashboards, and incident management.",
+    "auth_methods": ["API key"],
+    "auth_notes": "API key (DD-API-KEY) required for write/ingest; application key (DD-APPLICATION-KEY) additionally required for read/management endpoints. Per the official auth docs, the public API does not use OAuth (OAuth2 exists only for published marketplace integrations). Keys are region-scoped (us1, eu1, etc.).",
+    "access": "self_serve_free",
+    "access_notes": "Self-serve signup, no credit card: 14-day full-platform free trial, and a perpetual free tier (core infrastructure monitoring, up to 5 hosts, 1-day retention). API/app keys are created from any account, but many API areas (logs, APM, RUM, synthetics) only return data if the corresponding paid product is active.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Very broad v1/v2 REST API: metrics, logs, monitors, dashboards, events, incidents, SLOs, users, security. Official OpenAPI specs and client libraries in many languages."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Datadog MCP Server (docs.datadoghq.com/mcp_server, github.com/datadog-labs/mcp-server) — remote server with toolsets for metrics, logs, traces, incidents; community servers also exist."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.datadoghq.com/api/latest/authentication/"},
+      {"claim": "access", "url": "https://www.datadoghq.com/free-datadog-trial/"},
+      {"claim": "mcp", "url": "https://docs.datadoghq.com/mcp_server/"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/datadog"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Free-tier specifics (5 hosts, 1-day retention) and 'no credit card for trial' came from search summaries of official pages plus third-party pricing sites, not a direct fetch of datadoghq.com/pricing. Also unverified exactly which API endpoints stay usable on the perpetual free tier after the 14-day trial lapses."
+  },
+  {
+    "id": 70,
+    "name": "Sentry",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Application error tracking and performance monitoring platform with issue triage, alerts, and release health.",
+    "auth_methods": ["Token", "OAuth2", "Basic", "Other"],
+    "auth_notes": "Bearer auth tokens: user auth tokens (personal settings, scoped) and organization tokens via internal integrations. OAuth2 for third-party apps (authorization code + PKCE, plus device authorization flow for CLIs). Legacy API keys (HTTP Basic, key as username) deprecated but still supported. Limited DSN-based auth on a few endpoints ('Other').",
+    "access": "self_serve_free",
+    "access_notes": "Free-forever Developer plan (5K events/month, 1 user) is self-serve at sentry.io; auth tokens can be created immediately from settings. Self-hosted open-source Sentry is also an option.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST API covers organizations, projects, teams, issues/events (search, triage, stack traces), releases, alerts/monitors, discover queries, integrations."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Sentry MCP: hosted at mcp.sentry.dev with OAuth, source at github.com/getsentry/sentry-mcp (plus sentry-mcp-stdio and @sentry/mcp-server on npm)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.sentry.io/api/auth/"},
+      {"claim": "access", "url": "https://sentry.io/pricing/"},
+      {"claim": "mcp", "url": "https://github.com/getsentry/sentry-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/sentry"}
+    ],
+    "confidence": "high",
+    "open_questions": "None significant; free-plan event caps (5K/month shared across error and transaction events) could constrain heavy agent testing."
+  }
+]

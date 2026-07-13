@@ -1,0 +1,4163 @@
+{
+ "total_citations": 437,
+ "unique_urls": 388,
+ "ok": 396,
+ "negative_evidence": 17,
+ "bot_blocked": 23,
+ "dead": 1,
+ "dead_list": [
+  {
+   "id": 73,
+   "app": "Linear",
+   "claim": "mcp",
+   "url": "https://linear.app/docs/mcp",
+   "status": 503,
+   "ok": false,
+   "negative_evidence": false
+  }
+ ],
+ "blocked_list": [
+  {
+   "id": 1,
+   "app": "Salesforce",
+   "claim": "auth",
+   "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_rest.htm",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 1,
+   "app": "Salesforce",
+   "claim": "access",
+   "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart_dev_org.htm",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 1,
+   "app": "Salesforce",
+   "claim": "mcp",
+   "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 28,
+   "app": "WhatsApp Business",
+   "claim": "auth",
+   "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 28,
+   "app": "WhatsApp Business",
+   "claim": "access",
+   "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 30,
+   "app": "Vonage",
+   "claim": "access",
+   "url": "https://api.support.vonage.com/hc/en-us/articles/212554438-What-are-the-limitations-of-a-trial-account",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 32,
+   "app": "Meta Ads",
+   "claim": "access",
+   "url": "https://developers.facebook.com/docs/marketing-apis/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 32,
+   "app": "Meta Ads",
+   "claim": "auth",
+   "url": "https://developers.facebook.com/docs/marketing-api/overview/authorization/",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 39,
+   "app": "Threads (Meta)",
+   "claim": "auth",
+   "url": "https://developers.facebook.com/docs/threads/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 39,
+   "app": "Threads (Meta)",
+   "claim": "access",
+   "url": "https://developers.facebook.com/docs/threads/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 43,
+   "app": "BigCommerce",
+   "claim": "access",
+   "url": "https://www.bigcommerce.com/free-trial/",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 43,
+   "app": "BigCommerce",
+   "claim": "mcp",
+   "url": "https://www.bigcommerce.com/blog/storefront-mcp/",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 44,
+   "app": "Salesforce Commerce Cloud",
+   "claim": "auth",
+   "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization.html",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 44,
+   "app": "Salesforce Commerce Cloud",
+   "claim": "access",
+   "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/slas.html",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 78,
+   "app": "Coda",
+   "claim": "mcp",
+   "url": "https://help.coda.io/hc/en-us/articles/44722661982989-Connect-to-the-Coda-MCP",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 80,
+   "app": "Harvest",
+   "claim": "access",
+   "url": "https://support.getharvest.com/hc/en-us/articles/26145254105613-Is-there-a-free-version-of-Harvest",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 80,
+   "app": "Harvest",
+   "claim": "mcp",
+   "url": "https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 90,
+   "app": "PitchBook",
+   "claim": "access",
+   "url": "https://pitchbook.com/help/PitchBook-api",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 90,
+   "app": "PitchBook",
+   "claim": "access",
+   "url": "https://pitchbook.com/products/direct-access-data/api",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 92,
+   "app": "Otter AI",
+   "claim": "access",
+   "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 92,
+   "app": "Otter AI",
+   "claim": "mcp",
+   "url": "https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 92,
+   "app": "Otter AI",
+   "claim": "auth",
+   "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 94,
+   "app": "Consensus",
+   "claim": "access",
+   "url": "https://consensus.app/home/api/",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  }
+ ],
+ "all": [
+  {
+   "id": 1,
+   "app": "Salesforce",
+   "claim": "auth",
+   "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_rest.htm",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 1,
+   "app": "Salesforce",
+   "claim": "access",
+   "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart_dev_org.htm",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 1,
+   "app": "Salesforce",
+   "claim": "mcp",
+   "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 1,
+   "app": "Salesforce",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/salesforce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 2,
+   "app": "HubSpot",
+   "claim": "auth",
+   "url": "https://developers.hubspot.com/docs/api/intro-to-auth",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 2,
+   "app": "HubSpot",
+   "claim": "access",
+   "url": "https://developers.hubspot.com/docs/getting-started/account-types",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 2,
+   "app": "HubSpot",
+   "claim": "mcp",
+   "url": "https://developers.hubspot.com/ai-tools/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 2,
+   "app": "HubSpot",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/hubspot",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 3,
+   "app": "Pipedrive",
+   "claim": "auth",
+   "url": "https://pipedrive.readme.io/docs/core-api-concepts-authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 3,
+   "app": "Pipedrive",
+   "claim": "access",
+   "url": "https://pipedrive.readme.io/docs/developer-sandbox-account",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 3,
+   "app": "Pipedrive",
+   "claim": "mcp",
+   "url": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 3,
+   "app": "Pipedrive",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/pipedrive",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 4,
+   "app": "Attio",
+   "claim": "auth",
+   "url": "https://docs.attio.com/rest-api/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 4,
+   "app": "Attio",
+   "claim": "auth",
+   "url": "https://attio.com/help/apps/other-apps/generating-an-api-key",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 4,
+   "app": "Attio",
+   "claim": "access",
+   "url": "https://attio.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 4,
+   "app": "Attio",
+   "claim": "mcp",
+   "url": "https://github.com/kesslerio/attio-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 4,
+   "app": "Attio",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/attio",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 5,
+   "app": "Twenty",
+   "claim": "auth",
+   "url": "https://docs.twenty.com/developers/extend/api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 5,
+   "app": "Twenty",
+   "claim": "access",
+   "url": "https://github.com/twentyhq/twenty",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 5,
+   "app": "Twenty",
+   "claim": "api_surface",
+   "url": "https://docs.twenty.com/developers/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 5,
+   "app": "Twenty",
+   "claim": "mcp",
+   "url": "https://github.com/mhenry3164/twenty-crm-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 5,
+   "app": "Twenty",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/twenty",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 6,
+   "app": "Podio",
+   "claim": "auth",
+   "url": "https://developers.podio.com/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 6,
+   "app": "Podio",
+   "claim": "access",
+   "url": "https://www.progress.com/podio/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 6,
+   "app": "Podio",
+   "claim": "mcp",
+   "url": "https://docs.sharefile.com/en-us/podio/using-podio/general-features/podio-mcp-server.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 6,
+   "app": "Podio",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/podio",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 7,
+   "app": "Zoho CRM",
+   "claim": "auth",
+   "url": "https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 7,
+   "app": "Zoho CRM",
+   "claim": "auth",
+   "url": "https://www.zoho.com/crm/developer/docs/api/v8/register-client.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 7,
+   "app": "Zoho CRM",
+   "claim": "access",
+   "url": "https://www.zoho.com/crm/pricing.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 7,
+   "app": "Zoho CRM",
+   "claim": "mcp",
+   "url": "https://www.zoho.com/crm/developer/mcp.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 7,
+   "app": "Zoho CRM",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/zoho",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 8,
+   "app": "Close",
+   "claim": "auth",
+   "url": "https://developer.close.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 8,
+   "app": "Close",
+   "claim": "access",
+   "url": "https://www.close.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 8,
+   "app": "Close",
+   "claim": "mcp",
+   "url": "https://developer.close.com/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 8,
+   "app": "Close",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/close",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 9,
+   "app": "Copper",
+   "claim": "auth",
+   "url": "https://developer.copper.com/introduction/requests.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 9,
+   "app": "Copper",
+   "claim": "access",
+   "url": "https://www.copper.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 9,
+   "app": "Copper",
+   "claim": "access",
+   "url": "https://support.copper.com/en/articles/9623758-copper-plans-feature-comparison",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 9,
+   "app": "Copper",
+   "claim": "mcp",
+   "url": "https://zapier.com/mcp/copper",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 9,
+   "app": "Copper",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/copper",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 10,
+   "app": "DealCloud",
+   "claim": "auth",
+   "url": "https://api.docs.dealcloud.com/docs/token",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 10,
+   "app": "DealCloud",
+   "claim": "access",
+   "url": "https://api.docs.dealcloud.com/docs/apikeys",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 10,
+   "app": "DealCloud",
+   "claim": "api_surface",
+   "url": "https://api.docs.dealcloud.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 10,
+   "app": "DealCloud",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/dealcloud",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 11,
+   "app": "Zendesk",
+   "claim": "auth",
+   "url": "https://developer.zendesk.com/api-reference/introduction/security-and-auth/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 11,
+   "app": "Zendesk",
+   "claim": "access",
+   "url": "https://developer.zendesk.com/documentation/api-basics/getting-started/getting-a-trial-or-sponsored-account-for-development/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 11,
+   "app": "Zendesk",
+   "claim": "api_surface",
+   "url": "https://developer.zendesk.com/api-reference/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 11,
+   "app": "Zendesk",
+   "claim": "mcp",
+   "url": "https://github.com/reminia/zendesk-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 11,
+   "app": "Zendesk",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/zendesk",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 12,
+   "app": "Intercom",
+   "claim": "auth",
+   "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 12,
+   "app": "Intercom",
+   "claim": "access",
+   "url": "https://www.intercom.com/help/en/articles/9086429-create-a-developer-workspace-in-intercom",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 12,
+   "app": "Intercom",
+   "claim": "api_surface",
+   "url": "https://developers.intercom.com/docs/references/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 12,
+   "app": "Intercom",
+   "claim": "mcp",
+   "url": "https://developers.intercom.com/docs/guides/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 12,
+   "app": "Intercom",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 13,
+   "app": "Freshdesk",
+   "claim": "auth",
+   "url": "https://developers.freshdesk.com/api/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 13,
+   "app": "Freshdesk",
+   "claim": "access",
+   "url": "https://www.freshworks.com/freshdesk/pricing/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 13,
+   "app": "Freshdesk",
+   "claim": "api_surface",
+   "url": "https://developers.freshdesk.com/api/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 13,
+   "app": "Freshdesk",
+   "claim": "mcp",
+   "url": "https://support.freshdesk.com/support/solutions/articles/50000012670-model-context-protocol-mcp-integration-in-freshdesk-eap-",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 13,
+   "app": "Freshdesk",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/freshdesk/framework/claude-code",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 14,
+   "app": "Front",
+   "claim": "auth",
+   "url": "https://dev.frontapp.com/docs/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 14,
+   "app": "Front",
+   "claim": "access",
+   "url": "https://front.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 14,
+   "app": "Front",
+   "claim": "api_surface",
+   "url": "https://dev.frontapp.com/reference/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 14,
+   "app": "Front",
+   "claim": "mcp",
+   "url": "https://dev.frontapp.com/docs/mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 14,
+   "app": "Front",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 15,
+   "app": "Pylon",
+   "claim": "auth",
+   "url": "https://docs.usepylon.com/pylon-docs/developer/api/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 15,
+   "app": "Pylon",
+   "claim": "access",
+   "url": "https://usepylon.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 15,
+   "app": "Pylon",
+   "claim": "api_surface",
+   "url": "https://docs.usepylon.com/pylon-docs/developer/api/api-reference",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 15,
+   "app": "Pylon",
+   "claim": "mcp",
+   "url": "https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 15,
+   "app": "Pylon",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 16,
+   "app": "LiveAgent",
+   "claim": "auth",
+   "url": "https://support.liveagent.com/741982-API-key",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 16,
+   "app": "LiveAgent",
+   "claim": "access",
+   "url": "https://www.liveagent.com/pricing/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 16,
+   "app": "LiveAgent",
+   "claim": "api_surface",
+   "url": "https://support.liveagent.com/840770-Complete-API-reference",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 16,
+   "app": "LiveAgent",
+   "claim": "mcp",
+   "url": "https://www.liveagent.com/blog/liveagent-may-2026-product-update/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 16,
+   "app": "LiveAgent",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 17,
+   "app": "Plain",
+   "claim": "auth",
+   "url": "https://www.plain.com/docs/graphql/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 17,
+   "app": "Plain",
+   "claim": "access",
+   "url": "https://www.plain.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 17,
+   "app": "Plain",
+   "claim": "api_surface",
+   "url": "https://www.plain.com/docs/graphql/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 17,
+   "app": "Plain",
+   "claim": "mcp",
+   "url": "https://www.plain.com/changelog/plain-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 17,
+   "app": "Plain",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/plain",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 18,
+   "app": "Help Scout",
+   "claim": "auth",
+   "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 18,
+   "app": "Help Scout",
+   "claim": "access",
+   "url": "https://www.helpscout.com/pricing/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 18,
+   "app": "Help Scout",
+   "claim": "api_surface",
+   "url": "https://developer.helpscout.com/mailbox-api/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 18,
+   "app": "Help Scout",
+   "claim": "mcp",
+   "url": "https://github.com/drewburchfield/help-scout-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 18,
+   "app": "Help Scout",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 19,
+   "app": "Gorgias",
+   "claim": "auth",
+   "url": "https://developers.gorgias.com/reference/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 19,
+   "app": "Gorgias",
+   "claim": "access",
+   "url": "https://www.gorgias.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 19,
+   "app": "Gorgias",
+   "claim": "api_surface",
+   "url": "https://developers.gorgias.com/reference/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 19,
+   "app": "Gorgias",
+   "claim": "mcp",
+   "url": "https://updates.gorgias.com/publications/gorgias-mcp-is-now-in-open-beta",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 19,
+   "app": "Gorgias",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/gorgias/framework/claude-code",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 20,
+   "app": "Gladly",
+   "claim": "auth",
+   "url": "https://developer.gladly.com/rest/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 20,
+   "app": "Gladly",
+   "claim": "access",
+   "url": "https://www.gladly.ai/pricing/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 20,
+   "app": "Gladly",
+   "claim": "api_surface",
+   "url": "https://developer.gladly.com/rest/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 20,
+   "app": "Gladly",
+   "claim": "mcp",
+   "url": "https://www.getguru.com/reference/gladly-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 20,
+   "app": "Gladly",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 21,
+   "app": "Slack",
+   "claim": "auth",
+   "url": "https://docs.slack.dev/authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 21,
+   "app": "Slack",
+   "claim": "access",
+   "url": "https://docs.slack.dev/quickstart",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 21,
+   "app": "Slack",
+   "claim": "mcp",
+   "url": "https://github.com/korotovsky/slack-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 21,
+   "app": "Slack",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/slack",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 22,
+   "app": "Twilio",
+   "claim": "auth",
+   "url": "https://www.twilio.com/docs/usage/requests-to-twilio",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 22,
+   "app": "Twilio",
+   "claim": "access",
+   "url": "https://www.twilio.com/docs/usage/api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 22,
+   "app": "Twilio",
+   "claim": "api_surface",
+   "url": "https://www.twilio.com/docs/usage/api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 22,
+   "app": "Twilio",
+   "claim": "mcp",
+   "url": "https://github.com/twilio-labs/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 22,
+   "app": "Twilio",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/twilio",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 23,
+   "app": "Zoho Cliq",
+   "claim": "auth",
+   "url": "https://www.zoho.com/cliq/help/restapi/v2/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 23,
+   "app": "Zoho Cliq",
+   "claim": "api_surface",
+   "url": "https://www.zoho.com/cliq/help/restapi/v2/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 23,
+   "app": "Zoho Cliq",
+   "claim": "access",
+   "url": "https://www.zoho.com/cliq/pricing.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 23,
+   "app": "Zoho Cliq",
+   "claim": "mcp",
+   "url": "https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp-tools.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 23,
+   "app": "Zoho Cliq",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/zoho_cliq",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 24,
+   "app": "Lark (Larksuite)",
+   "claim": "auth",
+   "url": "https://open.larksuite.com/document/faq/trouble-shooting/how-to-choose-which-type-of-token-to-use",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 24,
+   "app": "Lark (Larksuite)",
+   "claim": "access",
+   "url": "https://www.larksuite.com/en_us/plans",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 24,
+   "app": "Lark (Larksuite)",
+   "claim": "mcp",
+   "url": "https://github.com/larksuite/lark-openapi-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 24,
+   "app": "Lark (Larksuite)",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/lark",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 25,
+   "app": "Pumble",
+   "claim": "auth",
+   "url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 25,
+   "app": "Pumble",
+   "claim": "access",
+   "url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 25,
+   "app": "Pumble",
+   "claim": "api_surface",
+   "url": "https://pumble-api-keys.addons.marketplace.cake.com/api-docs/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 25,
+   "app": "Pumble",
+   "claim": "mcp",
+   "url": "https://lobehub.com/mcp/shoutkol-pumble-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 26,
+   "app": "Discord",
+   "claim": "auth",
+   "url": "https://docs.discord.com/developers/reference",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 26,
+   "app": "Discord",
+   "claim": "access",
+   "url": "https://docs.discord.com/developers/quick-start/getting-started",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 26,
+   "app": "Discord",
+   "claim": "api_surface",
+   "url": "https://docs.discord.com/developers/reference",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 26,
+   "app": "Discord",
+   "claim": "mcp",
+   "url": "https://github.com/SaseQ/discord-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 26,
+   "app": "Discord",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/discord",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 27,
+   "app": "Telegram",
+   "claim": "auth",
+   "url": "https://core.telegram.org/bots/api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 27,
+   "app": "Telegram",
+   "claim": "access",
+   "url": "https://core.telegram.org/bots/features#botfather",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 27,
+   "app": "Telegram",
+   "claim": "mcp",
+   "url": "https://github.com/chigwell/telegram-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 27,
+   "app": "Telegram",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/telegram",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 28,
+   "app": "WhatsApp Business",
+   "claim": "auth",
+   "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 28,
+   "app": "WhatsApp Business",
+   "claim": "access",
+   "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 28,
+   "app": "WhatsApp Business",
+   "claim": "mcp",
+   "url": "https://github.com/lharries/whatsapp-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 28,
+   "app": "WhatsApp Business",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/whatsapp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 29,
+   "app": "Aircall",
+   "claim": "auth",
+   "url": "https://developer.aircall.io/tutorials/basic-authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 29,
+   "app": "Aircall",
+   "claim": "access",
+   "url": "https://aircall.io/pricing/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 29,
+   "app": "Aircall",
+   "claim": "api_surface",
+   "url": "https://developer.aircall.io/api-references/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 29,
+   "app": "Aircall",
+   "claim": "mcp",
+   "url": "https://github.com/themobilefirstco/aircall-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 29,
+   "app": "Aircall",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/aircall",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 30,
+   "app": "Vonage",
+   "claim": "auth",
+   "url": "https://developer.vonage.com/en/getting-started/concepts/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 30,
+   "app": "Vonage",
+   "claim": "access",
+   "url": "https://api.support.vonage.com/hc/en-us/articles/212554438-What-are-the-limitations-of-a-trial-account",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 30,
+   "app": "Vonage",
+   "claim": "mcp",
+   "url": "https://github.com/Vonage-Community/vonage-mcp-server-api-bindings",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 30,
+   "app": "Vonage",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/vonage",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 31,
+   "app": "Google Ads",
+   "claim": "access",
+   "url": "https://developers.google.com/google-ads/api/docs/get-started/dev-token",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 31,
+   "app": "Google Ads",
+   "claim": "auth",
+   "url": "https://developers.google.com/google-ads/api/docs/oauth/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 31,
+   "app": "Google Ads",
+   "claim": "mcp",
+   "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 31,
+   "app": "Google Ads",
+   "claim": "mcp",
+   "url": "https://github.com/googleads/google-ads-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 31,
+   "app": "Google Ads",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/googleads",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 32,
+   "app": "Meta Ads",
+   "claim": "access",
+   "url": "https://developers.facebook.com/docs/marketing-apis/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 32,
+   "app": "Meta Ads",
+   "claim": "auth",
+   "url": "https://developers.facebook.com/docs/marketing-api/overview/authorization/",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 32,
+   "app": "Meta Ads",
+   "claim": "mcp",
+   "url": "https://github.com/pipeboard-co/meta-ads-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 32,
+   "app": "Meta Ads",
+   "claim": "mcp",
+   "url": "https://www.admove.ai/blog/metas-mcp-and-cli-for-advertisers",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 32,
+   "app": "Meta Ads",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/facebook",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 33,
+   "app": "LinkedIn Ads",
+   "claim": "access",
+   "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 33,
+   "app": "LinkedIn Ads",
+   "claim": "auth",
+   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 33,
+   "app": "LinkedIn Ads",
+   "claim": "mcp",
+   "url": "https://github.com/danielpopamd/linkedin-ads-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 33,
+   "app": "LinkedIn Ads",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/linkedin_ads",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 34,
+   "app": "GoHighLevel",
+   "claim": "auth",
+   "url": "https://marketplace.gohighlevel.com/docs/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 34,
+   "app": "GoHighLevel",
+   "claim": "access",
+   "url": "https://help.gohighlevel.com/support/solutions/articles/155000003054-private-integrations-everything-you-need-to-know",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 34,
+   "app": "GoHighLevel",
+   "claim": "mcp",
+   "url": "https://marketplace.gohighlevel.com/docs/other/mcp/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 34,
+   "app": "GoHighLevel",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/highlevel",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 35,
+   "app": "Mailchimp",
+   "claim": "auth",
+   "url": "https://mailchimp.com/developer/marketing/docs/fundamentals/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 35,
+   "app": "Mailchimp",
+   "claim": "access",
+   "url": "https://mailchimp.com/developer/marketing/docs/fundamentals/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 35,
+   "app": "Mailchimp",
+   "claim": "mcp",
+   "url": "https://mailchimp.com/developer/transactional/guides/how-to-use-mailchimps-transactional-messaging-mcp/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 35,
+   "app": "Mailchimp",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/mailchimp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 36,
+   "app": "Klaviyo",
+   "claim": "auth",
+   "url": "https://developers.klaviyo.com/en/docs/authenticate_",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 36,
+   "app": "Klaviyo",
+   "claim": "access",
+   "url": "https://developers.klaviyo.com/en/docs/authenticate_",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 36,
+   "app": "Klaviyo",
+   "claim": "mcp",
+   "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 36,
+   "app": "Klaviyo",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/klaviyo/framework/claude-code",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 37,
+   "app": "systeme.io",
+   "claim": "auth",
+   "url": "https://developer.systeme.io/reference/api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 37,
+   "app": "systeme.io",
+   "claim": "access",
+   "url": "https://help.systeme.io/article/2323-how-to-create-a-public-api-key-on-systeme-io",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 37,
+   "app": "systeme.io",
+   "claim": "mcp",
+   "url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 37,
+   "app": "systeme.io",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 38,
+   "app": "Pinterest",
+   "claim": "auth",
+   "url": "https://developers.pinterest.com/docs/getting-started/connect-app/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 38,
+   "app": "Pinterest",
+   "claim": "access",
+   "url": "https://developers.pinterest.com/docs/getting-started/connect-app/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 38,
+   "app": "Pinterest",
+   "claim": "mcp",
+   "url": "https://github.com/collactivelabs/pinterest-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 38,
+   "app": "Pinterest",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/pinterest",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 39,
+   "app": "Threads (Meta)",
+   "claim": "auth",
+   "url": "https://developers.facebook.com/docs/threads/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 39,
+   "app": "Threads (Meta)",
+   "claim": "access",
+   "url": "https://developers.facebook.com/docs/threads/get-started",
+   "status": 400,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 39,
+   "app": "Threads (Meta)",
+   "claim": "mcp",
+   "url": "https://github.com/tttn13/threads-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 39,
+   "app": "Threads (Meta)",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 40,
+   "app": "SendGrid",
+   "claim": "auth",
+   "url": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 40,
+   "app": "SendGrid",
+   "claim": "access",
+   "url": "https://www.twilio.com/en-us/changelog/sendgrid-free-plan",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 40,
+   "app": "SendGrid",
+   "claim": "mcp",
+   "url": "https://github.com/Garoth/sendgrid-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 40,
+   "app": "SendGrid",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/sendgrid",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 41,
+   "app": "Shopify",
+   "claim": "auth",
+   "url": "https://shopify.dev/docs/api/usage/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 41,
+   "app": "Shopify",
+   "claim": "api_surface",
+   "url": "https://shopify.dev/docs/api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 41,
+   "app": "Shopify",
+   "claim": "access",
+   "url": "https://shopify.dev/docs/storefronts/themes/tools/development-stores",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 41,
+   "app": "Shopify",
+   "claim": "mcp",
+   "url": "https://shopify.dev/changelog/mcp-server-for-the-shopify-dev-assistant",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 41,
+   "app": "Shopify",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/shopify",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 42,
+   "app": "WooCommerce",
+   "claim": "auth",
+   "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 42,
+   "app": "WooCommerce",
+   "claim": "api_surface",
+   "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 42,
+   "app": "WooCommerce",
+   "claim": "mcp",
+   "url": "https://developer.woocommerce.com/docs/features/mcp/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 42,
+   "app": "WooCommerce",
+   "claim": "composio",
+   "url": "https://composio.dev/category/e-commerce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 43,
+   "app": "BigCommerce",
+   "claim": "auth",
+   "url": "https://developer.bigcommerce.com/docs/start/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 43,
+   "app": "BigCommerce",
+   "claim": "access",
+   "url": "https://developer.bigcommerce.com/docs/start/about/sandboxes",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 43,
+   "app": "BigCommerce",
+   "claim": "access",
+   "url": "https://www.bigcommerce.com/free-trial/",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 43,
+   "app": "BigCommerce",
+   "claim": "mcp",
+   "url": "https://www.bigcommerce.com/blog/storefront-mcp/",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 43,
+   "app": "BigCommerce",
+   "claim": "composio",
+   "url": "https://composio.dev/category/e-commerce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 44,
+   "app": "Salesforce Commerce Cloud",
+   "claim": "auth",
+   "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization.html",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 44,
+   "app": "Salesforce Commerce Cloud",
+   "claim": "access",
+   "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/slas.html",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 44,
+   "app": "Salesforce Commerce Cloud",
+   "claim": "mcp",
+   "url": "https://github.com/SalesforceCommerceCloud/b2c-developer-tooling",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 44,
+   "app": "Salesforce Commerce Cloud",
+   "claim": "composio",
+   "url": "https://composio.dev/category/e-commerce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 45,
+   "app": "Magento (Adobe Commerce)",
+   "claim": "auth",
+   "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 45,
+   "app": "Magento (Adobe Commerce)",
+   "claim": "api_surface",
+   "url": "https://developer.adobe.com/commerce/webapi/graphql/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 45,
+   "app": "Magento (Adobe Commerce)",
+   "claim": "access",
+   "url": "https://github.com/magento/magento2",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 45,
+   "app": "Magento (Adobe Commerce)",
+   "claim": "mcp",
+   "url": "https://github.com/thomastx05/magento-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 45,
+   "app": "Magento (Adobe Commerce)",
+   "claim": "composio",
+   "url": "https://composio.dev/category/e-commerce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 46,
+   "app": "Squarespace",
+   "claim": "auth",
+   "url": "https://developers.squarespace.com/commerce-apis/authentication-and-permissions",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 46,
+   "app": "Squarespace",
+   "claim": "access",
+   "url": "https://developers.squarespace.com/commerce-apis/authentication-and-permissions",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 46,
+   "app": "Squarespace",
+   "claim": "api_surface",
+   "url": "https://developers.squarespace.com/commerce-apis/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 46,
+   "app": "Squarespace",
+   "claim": "mcp",
+   "url": "https://github.com/BusyBee3333/squarespace-mcp-2026-complete",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 46,
+   "app": "Squarespace",
+   "claim": "composio",
+   "url": "https://composio.dev/category/e-commerce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 47,
+   "app": "Ecwid",
+   "claim": "access",
+   "url": "https://docs.ecwid.com/get-started/set-up-your-dev-environment-in-ecwid.md",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 47,
+   "app": "Ecwid",
+   "claim": "auth",
+   "url": "https://docs.ecwid.com/get-started/make-your-first-api-request.md",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 47,
+   "app": "Ecwid",
+   "claim": "mcp",
+   "url": "https://zapier.com/mcp/ecwid",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 47,
+   "app": "Ecwid",
+   "claim": "composio",
+   "url": "https://composio.dev/category/e-commerce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 48,
+   "app": "Gumroad",
+   "claim": "auth",
+   "url": "https://gumroad.com/api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 48,
+   "app": "Gumroad",
+   "claim": "access",
+   "url": "https://gumroad.com/help/article/280-create-application-api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 48,
+   "app": "Gumroad",
+   "claim": "mcp",
+   "url": "https://github.com/rmarescu/gumroad-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 48,
+   "app": "Gumroad",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/gumroad",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 49,
+   "app": "Amazon Selling Partner",
+   "claim": "access",
+   "url": "https://developer-docs.amazon.com/sp-api/docs/sp-api-registration-overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 49,
+   "app": "Amazon Selling Partner",
+   "claim": "auth",
+   "url": "https://developer-docs.amazon.com/sp-api/docs/connecting-to-the-selling-partner-api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 49,
+   "app": "Amazon Selling Partner",
+   "claim": "mcp",
+   "url": "https://github.com/mattcoatsworth/AmazonSeller-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 49,
+   "app": "Amazon Selling Partner",
+   "claim": "composio",
+   "url": "https://composio.dev/category/e-commerce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 50,
+   "app": "fanbasis",
+   "claim": "auth",
+   "url": "https://apidocs.fan/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 50,
+   "app": "fanbasis",
+   "claim": "access",
+   "url": "https://apidocs.fan/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 50,
+   "app": "fanbasis",
+   "claim": "other",
+   "url": "https://dev-docs.fanbasis.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 50,
+   "app": "fanbasis",
+   "claim": "mcp",
+   "url": "https://zapier.com/mcp/fanbasis",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 50,
+   "app": "fanbasis",
+   "claim": "composio",
+   "url": "https://composio.dev/category/e-commerce",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 51,
+   "app": "DataForSEO",
+   "claim": "auth",
+   "url": "https://docs.dataforseo.com/v3/auth/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 51,
+   "app": "DataForSEO",
+   "claim": "access",
+   "url": "https://dataforseo.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 51,
+   "app": "DataForSEO",
+   "claim": "mcp",
+   "url": "https://dataforseo.com/help-center/setting-up-the-official-dataforseo-mcp-server-simple-guide",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 51,
+   "app": "DataForSEO",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/dataforseo",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 52,
+   "app": "SE Ranking",
+   "claim": "auth",
+   "url": "https://seranking.com/api.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 52,
+   "app": "SE Ranking",
+   "claim": "access",
+   "url": "https://seranking.com/api.html",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 52,
+   "app": "SE Ranking",
+   "claim": "mcp",
+   "url": "https://seranking.com/api/integrations/mcp/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 52,
+   "app": "SE Ranking",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/seranking",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 53,
+   "app": "Ahrefs",
+   "claim": "auth",
+   "url": "https://docs.ahrefs.com/en/api/docs/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 53,
+   "app": "Ahrefs",
+   "claim": "access",
+   "url": "https://help.ahrefs.com/en/articles/6559232-about-api-v3",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 53,
+   "app": "Ahrefs",
+   "claim": "access",
+   "url": "https://ahrefs.com/blog/new-features-february-march-2026/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 53,
+   "app": "Ahrefs",
+   "claim": "mcp",
+   "url": "https://github.com/ahrefs/ahrefs-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 53,
+   "app": "Ahrefs",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/ahrefs",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 54,
+   "app": "MrScraper",
+   "claim": "auth",
+   "url": "https://docs.mrscraper.com/docs/getting-started/quickstart",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 54,
+   "app": "MrScraper",
+   "claim": "api_surface",
+   "url": "https://docs.mrscraper.com/docs/getting-started/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 54,
+   "app": "MrScraper",
+   "claim": "access",
+   "url": "https://mrscraper.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 54,
+   "app": "MrScraper",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/mrscraper",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 55,
+   "app": "Apify",
+   "claim": "auth",
+   "url": "https://docs.apify.com/api/v2",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 55,
+   "app": "Apify",
+   "claim": "access",
+   "url": "https://apify.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 55,
+   "app": "Apify",
+   "claim": "mcp",
+   "url": "https://docs.apify.com/platform/integrations/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 55,
+   "app": "Apify",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/apify",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 56,
+   "app": "Firecrawl",
+   "claim": "auth",
+   "url": "https://docs.firecrawl.dev/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 56,
+   "app": "Firecrawl",
+   "claim": "access",
+   "url": "https://docs.firecrawl.dev/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 56,
+   "app": "Firecrawl",
+   "claim": "mcp",
+   "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 56,
+   "app": "Firecrawl",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/firecrawl",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 57,
+   "app": "Bright Data",
+   "claim": "auth",
+   "url": "https://docs.brightdata.com/api-reference/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 57,
+   "app": "Bright Data",
+   "claim": "access",
+   "url": "https://github.com/brightdata/brightdata-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 57,
+   "app": "Bright Data",
+   "claim": "mcp",
+   "url": "https://github.com/brightdata/brightdata-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 57,
+   "app": "Bright Data",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/brightdata",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 58,
+   "app": "Sherlock",
+   "claim": "auth",
+   "url": "https://github.com/sherlock-project/sherlock",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 58,
+   "app": "Sherlock",
+   "claim": "access",
+   "url": "https://github.com/sherlock-project/sherlock",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 58,
+   "app": "Sherlock",
+   "claim": "mcp",
+   "url": "https://github.com/Burnsedia/sherlock-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 58,
+   "app": "Sherlock",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/sherlock",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 59,
+   "app": "Waterfall.io",
+   "claim": "auth",
+   "url": "https://docs.waterfall.io/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 59,
+   "app": "Waterfall.io",
+   "claim": "access",
+   "url": "https://www.waterfall.io/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 59,
+   "app": "Waterfall.io",
+   "claim": "api_surface",
+   "url": "https://docs.waterfall.io/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 59,
+   "app": "Waterfall.io",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/waterfall",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 60,
+   "app": "Clay",
+   "claim": "access",
+   "url": "https://university.clay.com/docs/using-clay-as-an-api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 60,
+   "app": "Clay",
+   "claim": "auth",
+   "url": "https://university.clay.com/docs/guide-find-clay-api-key",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 60,
+   "app": "Clay",
+   "claim": "api_surface",
+   "url": "https://university.clay.com/docs/http-api-integration-overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 60,
+   "app": "Clay",
+   "claim": "mcp",
+   "url": "https://www.clay.com/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 60,
+   "app": "Clay",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/clay",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 61,
+   "app": "GitHub",
+   "claim": "auth",
+   "url": "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 61,
+   "app": "GitHub",
+   "claim": "access",
+   "url": "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 61,
+   "app": "GitHub",
+   "claim": "mcp",
+   "url": "https://github.com/github/github-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 61,
+   "app": "GitHub",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/github",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 62,
+   "app": "Vercel",
+   "claim": "auth",
+   "url": "https://vercel.com/docs/rest-api/authentication/create-an-auth-token",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 62,
+   "app": "Vercel",
+   "claim": "access",
+   "url": "https://vercel.com/docs/rest-api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 62,
+   "app": "Vercel",
+   "claim": "mcp",
+   "url": "https://vercel.com/docs/agent-resources/vercel-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 62,
+   "app": "Vercel",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/vercel",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 63,
+   "app": "Netlify",
+   "claim": "auth",
+   "url": "https://docs.netlify.com/api/get-started/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 63,
+   "app": "Netlify",
+   "claim": "access",
+   "url": "https://docs.netlify.com/api/get-started/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 63,
+   "app": "Netlify",
+   "claim": "mcp",
+   "url": "https://github.com/netlify/netlify-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 63,
+   "app": "Netlify",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/netlify",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 64,
+   "app": "Cloudflare",
+   "claim": "auth",
+   "url": "https://developers.cloudflare.com/fundamentals/api/get-started/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 64,
+   "app": "Cloudflare",
+   "claim": "access",
+   "url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 64,
+   "app": "Cloudflare",
+   "claim": "mcp",
+   "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 64,
+   "app": "Cloudflare",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/cloudflare",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 65,
+   "app": "Supabase",
+   "claim": "auth",
+   "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 65,
+   "app": "Supabase",
+   "claim": "auth",
+   "url": "https://supabase.com/docs/reference/api/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 65,
+   "app": "Supabase",
+   "claim": "access",
+   "url": "https://supabase.com/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 65,
+   "app": "Supabase",
+   "claim": "mcp",
+   "url": "https://supabase.com/docs/guides/ai-tools/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 65,
+   "app": "Supabase",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/supabase",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 66,
+   "app": "Neo4j",
+   "claim": "auth",
+   "url": "https://neo4j.com/docs/aura/api/authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 66,
+   "app": "Neo4j",
+   "claim": "access",
+   "url": "https://neo4j.com/docs/aura/api/overview/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 66,
+   "app": "Neo4j",
+   "claim": "mcp",
+   "url": "https://github.com/neo4j/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 66,
+   "app": "Neo4j",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/neo4j",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 67,
+   "app": "Snowflake",
+   "claim": "auth",
+   "url": "https://docs.snowflake.com/en/developer-guide/sql-api/authenticating",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 67,
+   "app": "Snowflake",
+   "claim": "access",
+   "url": "https://docs.snowflake.com/en/user-guide/admin-trial-account",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 67,
+   "app": "Snowflake",
+   "claim": "mcp",
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 67,
+   "app": "Snowflake",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/snowflake",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 68,
+   "app": "MongoDB Atlas",
+   "claim": "auth",
+   "url": "https://www.mongodb.com/docs/atlas/configure-api-access/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 68,
+   "app": "MongoDB Atlas",
+   "claim": "api_surface",
+   "url": "https://www.mongodb.com/docs/atlas/api/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 68,
+   "app": "MongoDB Atlas",
+   "claim": "access",
+   "url": "https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 68,
+   "app": "MongoDB Atlas",
+   "claim": "mcp",
+   "url": "https://github.com/mongodb-js/mongodb-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 68,
+   "app": "MongoDB Atlas",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/mongodb",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 69,
+   "app": "Datadog",
+   "claim": "auth",
+   "url": "https://docs.datadoghq.com/api/latest/authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 69,
+   "app": "Datadog",
+   "claim": "access",
+   "url": "https://www.datadoghq.com/free-datadog-trial/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 69,
+   "app": "Datadog",
+   "claim": "mcp",
+   "url": "https://docs.datadoghq.com/mcp_server/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 69,
+   "app": "Datadog",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/datadog",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 70,
+   "app": "Sentry",
+   "claim": "auth",
+   "url": "https://docs.sentry.io/api/auth/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 70,
+   "app": "Sentry",
+   "claim": "access",
+   "url": "https://sentry.io/pricing/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 70,
+   "app": "Sentry",
+   "claim": "mcp",
+   "url": "https://github.com/getsentry/sentry-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 70,
+   "app": "Sentry",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/sentry",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 71,
+   "app": "Notion",
+   "claim": "auth",
+   "url": "https://developers.notion.com/docs/authorization",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 71,
+   "app": "Notion",
+   "claim": "access",
+   "url": "https://developers.notion.com/docs/create-a-notion-integration",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 71,
+   "app": "Notion",
+   "claim": "mcp",
+   "url": "https://github.com/makenotion/notion-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 71,
+   "app": "Notion",
+   "claim": "mcp",
+   "url": "https://developers.notion.com/guides/mcp/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 71,
+   "app": "Notion",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/notion",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 72,
+   "app": "Airtable",
+   "claim": "auth",
+   "url": "https://airtable.com/developers/web/api/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 72,
+   "app": "Airtable",
+   "claim": "access",
+   "url": "https://support.airtable.com/docs/managing-api-call-limits-in-airtable",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 72,
+   "app": "Airtable",
+   "claim": "mcp",
+   "url": "https://support.airtable.com/docs/using-the-airtable-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 72,
+   "app": "Airtable",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/airtable",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 73,
+   "app": "Linear",
+   "claim": "auth",
+   "url": "https://linear.app/developers",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 73,
+   "app": "Linear",
+   "claim": "access",
+   "url": "https://linear.app/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 73,
+   "app": "Linear",
+   "claim": "mcp",
+   "url": "https://linear.app/docs/mcp",
+   "status": 503,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 73,
+   "app": "Linear",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/linear",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 74,
+   "app": "Jira",
+   "claim": "auth",
+   "url": "https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 74,
+   "app": "Jira",
+   "claim": "access",
+   "url": "https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 74,
+   "app": "Jira",
+   "claim": "mcp",
+   "url": "https://github.com/atlassian/atlassian-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 74,
+   "app": "Jira",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/jira",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 75,
+   "app": "Asana",
+   "claim": "auth",
+   "url": "https://developers.asana.com/docs/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 75,
+   "app": "Asana",
+   "claim": "mcp",
+   "url": "https://developers.asana.com/docs/mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 75,
+   "app": "Asana",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/asana",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 75,
+   "app": "Asana",
+   "claim": "access",
+   "url": "https://developers.asana.com/docs/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 76,
+   "app": "Monday.com",
+   "claim": "auth",
+   "url": "https://developer.monday.com/api-reference/docs/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 76,
+   "app": "Monday.com",
+   "claim": "access",
+   "url": "https://monday.com/agents-signup",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 76,
+   "app": "Monday.com",
+   "claim": "mcp",
+   "url": "https://github.com/mondaycom/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 76,
+   "app": "Monday.com",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/monday",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 77,
+   "app": "ClickUp",
+   "claim": "auth",
+   "url": "https://developer.clickup.com/docs/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 77,
+   "app": "ClickUp",
+   "claim": "access",
+   "url": "https://developer.clickup.com/docs/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 77,
+   "app": "ClickUp",
+   "claim": "mcp",
+   "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 77,
+   "app": "ClickUp",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/clickup",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 78,
+   "app": "Coda",
+   "claim": "auth",
+   "url": "https://docs.superhuman.com/developers/apis/v1",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 78,
+   "app": "Coda",
+   "claim": "access",
+   "url": "https://docs.superhuman.com/developers/apis/v1",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 78,
+   "app": "Coda",
+   "claim": "mcp",
+   "url": "https://help.coda.io/hc/en-us/articles/44722661982989-Connect-to-the-Coda-MCP",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 78,
+   "app": "Coda",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/coda",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 79,
+   "app": "Smartsheet",
+   "claim": "auth",
+   "url": "https://developers.smartsheet.com/api/smartsheet/guides/basics/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 79,
+   "app": "Smartsheet",
+   "claim": "access",
+   "url": "https://developers.smartsheet.com/api/smartsheet/introduction",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 79,
+   "app": "Smartsheet",
+   "claim": "access",
+   "url": "https://help.smartsheet.com/articles/529590-smartsheet-free-trial-faqs",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 79,
+   "app": "Smartsheet",
+   "claim": "mcp",
+   "url": "https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 79,
+   "app": "Smartsheet",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/smartsheet",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 80,
+   "app": "Harvest",
+   "claim": "auth",
+   "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 80,
+   "app": "Harvest",
+   "claim": "access",
+   "url": "https://support.getharvest.com/hc/en-us/articles/26145254105613-Is-there-a-free-version-of-Harvest",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 80,
+   "app": "Harvest",
+   "claim": "mcp",
+   "url": "https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 80,
+   "app": "Harvest",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/harvest",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 81,
+   "app": "Stripe",
+   "claim": "auth",
+   "url": "https://docs.stripe.com/api/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 81,
+   "app": "Stripe",
+   "claim": "access",
+   "url": "https://docs.stripe.com/api/authentication",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 81,
+   "app": "Stripe",
+   "claim": "mcp",
+   "url": "https://docs.stripe.com/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 81,
+   "app": "Stripe",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/stripe",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 82,
+   "app": "Plaid",
+   "claim": "auth",
+   "url": "https://plaid.com/docs/api/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 82,
+   "app": "Plaid",
+   "claim": "access",
+   "url": "https://plaid.com/docs/api/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 82,
+   "app": "Plaid",
+   "claim": "mcp",
+   "url": "https://plaid.com/docs/resources/mcp/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 82,
+   "app": "Plaid",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/plaid",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 83,
+   "app": "Binance",
+   "claim": "auth",
+   "url": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-api-information",
+   "status": 202,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 83,
+   "app": "Binance",
+   "claim": "access",
+   "url": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-api-information",
+   "status": 202,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 83,
+   "app": "Binance",
+   "claim": "mcp",
+   "url": "https://github.com/TermiX-official/binance-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 83,
+   "app": "Binance",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/binance",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 84,
+   "app": "Paygent Connect",
+   "claim": "access",
+   "url": "https://docs.nmi.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 84,
+   "app": "Paygent Connect",
+   "claim": "auth",
+   "url": "https://documentation.ixopay.com/adapters/paygent",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 84,
+   "app": "Paygent Connect",
+   "claim": "other",
+   "url": "https://pkg.go.dev/github.com/qor/gomerchant/gateways/paygent",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 84,
+   "app": "Paygent Connect",
+   "claim": "other",
+   "url": "https://paygent.net/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 85,
+   "app": "iPayX",
+   "claim": "auth",
+   "url": "https://ipayx.ai/docs/api",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 85,
+   "app": "iPayX",
+   "claim": "access",
+   "url": "https://ipayx.ai/developers",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 85,
+   "app": "iPayX",
+   "claim": "access",
+   "url": "https://www.ipayx.ai/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 85,
+   "app": "iPayX",
+   "claim": "api_surface",
+   "url": "https://ipayx.ai/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 85,
+   "app": "iPayX",
+   "claim": "mcp",
+   "url": "https://ipayx.ai/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 86,
+   "app": "QuickBooks",
+   "claim": "auth",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 86,
+   "app": "QuickBooks",
+   "claim": "access",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes/manage-your-sandboxes",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 86,
+   "app": "QuickBooks",
+   "claim": "mcp",
+   "url": "https://github.com/intuit/quickbooks-online-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 86,
+   "app": "QuickBooks",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/quickbooks",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 87,
+   "app": "Xero",
+   "claim": "auth",
+   "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 87,
+   "app": "Xero",
+   "claim": "access",
+   "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 87,
+   "app": "Xero",
+   "claim": "mcp",
+   "url": "https://github.com/XeroAPI/xero-mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 87,
+   "app": "Xero",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/xero",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 88,
+   "app": "Brex",
+   "claim": "auth",
+   "url": "https://developer.brex.com/docs/authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 88,
+   "app": "Brex",
+   "claim": "access",
+   "url": "https://developer.brex.com/docs/authentication/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 88,
+   "app": "Brex",
+   "claim": "mcp",
+   "url": "https://developer.brex.com/docs/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 88,
+   "app": "Brex",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/brex",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 89,
+   "app": "Ramp",
+   "claim": "auth",
+   "url": "https://docs.ramp.com/llms-guides/authorization.txt",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 89,
+   "app": "Ramp",
+   "claim": "access",
+   "url": "https://docs.ramp.com/llms-guides/sandbox.txt",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 89,
+   "app": "Ramp",
+   "claim": "mcp",
+   "url": "https://github.com/ramp-public/ramp_mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 89,
+   "app": "Ramp",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/ramp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 90,
+   "app": "PitchBook",
+   "claim": "access",
+   "url": "https://pitchbook.com/help/PitchBook-api",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 90,
+   "app": "PitchBook",
+   "claim": "access",
+   "url": "https://pitchbook.com/products/direct-access-data/api",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 90,
+   "app": "PitchBook",
+   "claim": "api_surface",
+   "url": "https://documenter.getpostman.com/view/5190535/TzCV1iRc",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 90,
+   "app": "PitchBook",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/pitchbook",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 91,
+   "app": "NotebookLM",
+   "claim": "auth",
+   "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 91,
+   "app": "NotebookLM",
+   "claim": "access",
+   "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 91,
+   "app": "NotebookLM",
+   "claim": "api_surface",
+   "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks-sources",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 91,
+   "app": "NotebookLM",
+   "claim": "mcp",
+   "url": "https://github.com/google/mcp/issues/19",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 91,
+   "app": "NotebookLM",
+   "claim": "composio",
+   "url": "https://request.composio.dev/boards/tool-requests/posts/notebooklm",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 92,
+   "app": "Otter AI",
+   "claim": "access",
+   "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 92,
+   "app": "Otter AI",
+   "claim": "mcp",
+   "url": "https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 92,
+   "app": "Otter AI",
+   "claim": "mcp",
+   "url": "https://otter.ai/blog/otter-for-enterprise-connect-ai-to-ai-with-otters-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 92,
+   "app": "Otter AI",
+   "claim": "auth",
+   "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 93,
+   "app": "Fathom",
+   "claim": "auth",
+   "url": "https://developers.fathom.ai/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 93,
+   "app": "Fathom",
+   "claim": "access",
+   "url": "https://help.fathom.video/en/articles/8368641",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 93,
+   "app": "Fathom",
+   "claim": "api_surface",
+   "url": "https://developers.fathom.ai/llms.txt",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 93,
+   "app": "Fathom",
+   "claim": "mcp",
+   "url": "https://help.fathom.video/en/articles/11497793",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 93,
+   "app": "Fathom",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/fathom",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 94,
+   "app": "Consensus",
+   "claim": "mcp",
+   "url": "https://docs.consensus.app/docs/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 94,
+   "app": "Consensus",
+   "claim": "access",
+   "url": "https://consensus.app/home/api/",
+   "status": 403,
+   "ok": false,
+   "negative_evidence": false
+  },
+  {
+   "id": 94,
+   "app": "Consensus",
+   "claim": "api_surface",
+   "url": "https://docs.consensus.app/llms.txt",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 94,
+   "app": "Consensus",
+   "claim": "auth",
+   "url": "https://docs.consensus.app/docs/mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 95,
+   "app": "Reducto",
+   "claim": "auth",
+   "url": "https://docs.reducto.ai/quickstart",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 95,
+   "app": "Reducto",
+   "claim": "access",
+   "url": "https://docs.reducto.ai/quickstart",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 95,
+   "app": "Reducto",
+   "claim": "mcp",
+   "url": "https://docs.reducto.ai/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 95,
+   "app": "Reducto",
+   "claim": "composio",
+   "url": "https://docs.composio.dev/toolkits/reducto",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 95,
+   "app": "Reducto",
+   "claim": "api_surface",
+   "url": "https://github.com/reductoai/reducto-python-sdk",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 96,
+   "app": "Devin",
+   "claim": "auth",
+   "url": "https://docs.devin.ai/api-reference/overview",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 96,
+   "app": "Devin",
+   "claim": "access",
+   "url": "https://devin.ai/pricing",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 96,
+   "app": "Devin",
+   "claim": "mcp",
+   "url": "https://docs.devin.ai/work-with-devin/devin-mcp",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 96,
+   "app": "Devin",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/devin_mcp/framework/claude-code",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 97,
+   "app": "higgsfield",
+   "claim": "auth",
+   "url": "https://github.com/higgsfield-ai/higgsfield-client",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 97,
+   "app": "higgsfield",
+   "claim": "api_surface",
+   "url": "https://github.com/higgsfield-ai/cli",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 97,
+   "app": "higgsfield",
+   "claim": "access",
+   "url": "https://cloud.higgsfield.ai/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 97,
+   "app": "higgsfield",
+   "claim": "other",
+   "url": "https://docs.higgsfield.ai/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 97,
+   "app": "higgsfield",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/higgsfield",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  },
+  {
+   "id": 98,
+   "app": "Mermaid CLI",
+   "claim": "auth",
+   "url": "https://github.com/mermaid-js/mermaid-cli",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 98,
+   "app": "Mermaid CLI",
+   "claim": "access",
+   "url": "https://github.com/mermaid-js/mermaid-cli/blob/master/README.md",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 98,
+   "app": "Mermaid CLI",
+   "claim": "mcp",
+   "url": "https://mermaid.ai/docs/ai/mcp-server",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 98,
+   "app": "Mermaid CLI",
+   "claim": "mcp",
+   "url": "https://github.com/hustcc/mcp-mermaid",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 99,
+   "app": "YouTube Transcript (TranscriptAPI)",
+   "claim": "auth",
+   "url": "https://transcriptapi.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 99,
+   "app": "YouTube Transcript (TranscriptAPI)",
+   "claim": "access",
+   "url": "https://transcriptapi.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 99,
+   "app": "YouTube Transcript (TranscriptAPI)",
+   "claim": "api_surface",
+   "url": "https://transcriptapi.com/blog/youtube-transcript-api-complete-developer-guide",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 99,
+   "app": "YouTube Transcript (TranscriptAPI)",
+   "claim": "mcp",
+   "url": "https://transcriptapi.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 100,
+   "app": "Grain",
+   "claim": "auth",
+   "url": "https://developers.grain.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 100,
+   "app": "Grain",
+   "claim": "access",
+   "url": "https://grain.com/release-notes",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 100,
+   "app": "Grain",
+   "claim": "mcp",
+   "url": "https://grain.com/release-note/06-18-2025",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 100,
+   "app": "Grain",
+   "claim": "api_surface",
+   "url": "https://developers.grain.com/",
+   "status": 200,
+   "ok": true,
+   "negative_evidence": false
+  },
+  {
+   "id": 100,
+   "app": "Grain",
+   "claim": "composio",
+   "url": "https://composio.dev/toolkits/grain",
+   "status": 404,
+   "ok": false,
+   "negative_evidence": true
+  }
+ ]
+}

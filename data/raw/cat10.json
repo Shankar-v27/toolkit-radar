@@ -1,0 +1,327 @@
+[
+  {
+    "id": 91,
+    "name": "NotebookLM",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Google's AI research notebook that answers questions and generates overviews grounded exclusively in user-uploaded sources.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "Enterprise API authenticates with Google Cloud OAuth bearer tokens (Authorization: Bearer $(gcloud auth print-access-token)). No API keys. Consumer NotebookLM (notebooklm.google) has no API or auth surface at all.",
+    "access": "paid_plan_required",
+    "access_notes": "The only documented API is for NotebookLM Enterprise, served via the Discovery Engine API on Google Cloud; it requires a GCP project, NotebookLM Enterprise setup, and per-user enterprise licenses (Gemini Enterprise family). No API of any kind for the free consumer product. Community has an open request for official API/MCP (google/mcp issue #19).",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "v1alpha Discovery Engine endpoints: create/get/list/batchDelete/share notebooks plus add/manage data sources (Docs, Slides, text, web, YouTube). Notebook and source management only; chat/audio-overview generation not exposed in the documented API."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official Google MCP (open feature request at github.com/google/mcp/issues/19). Many community servers (PleasePrompto/notebooklm-mcp, jacob-bd/notebooklm-mcp-cli, roomi-fields/notebooklm-mcp, etc.), mostly browser-automation against the consumer app rather than a real API."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "red",
+      "blocker": "Consumer NotebookLM has no public API; the enterprise REST API requires Google Cloud + NotebookLM Enterprise licensing and covers only notebook/source management, not the core Q&A/generation features."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks"},
+      {"claim": "access", "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/overview"},
+      {"claim": "api_surface", "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks-sources"},
+      {"claim": "mcp", "url": "https://github.com/google/mcp/issues/19"},
+      {"claim": "composio", "url": "https://request.composio.dev/boards/tool-requests/posts/notebooklm"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Whether NotebookLM/Gemini Enterprise licenses can be purchased fully self-serve via the Cloud console or require a sales motion; whether the enterprise API exposes any generation (audio overview) endpoints beyond notebook/source management. Setup/licensing pages were not fully fetched."
+  },
+  {
+    "id": 92,
+    "name": "Otter AI",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI meeting assistant that records, transcribes, and summarizes meetings with searchable transcripts and action items.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "Public API uses Bearer-token API keys created in Integrations > Developer tab (max 2 keys/user). The hosted MCP server (https://mcp.otter.ai/mcp) uses an OAuth flow with per-meeting permission grants.",
+    "access": "partner_gated",
+    "access_notes": "Per help.otter.ai, the Public API is 'available for all Enterprise workspaces' and you must 'contact your Otter account manager to enable access' — sales-led Enterprise plan plus manual enablement. MCP is likewise positioned for Business/Enterprise. No self-serve developer tier.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "Read-oriented endpoints: channels, conversations, transcripts, audio, action items, insights, outlines, workspace details. Unofficial Python wrappers of the private API exist (gmchad/otterai-api) but are unsupported."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted Otter MCP server (mcp.otter.ai/mcp, OAuth, documented at help.otter.ai and otter.ai blog); community alternatives exist (DarrenZal/otter-mcp, bcharleson/otter-cli) using unofficial auth."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "red",
+      "blocker": "API and MCP are gated to Enterprise workspaces with account-manager enablement; no self-serve credentials for individual developers."
+    },
+    "evidence": [
+      {"claim": "access", "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"},
+      {"claim": "mcp", "url": "https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server"},
+      {"claim": "mcp", "url": "https://otter.ai/blog/otter-for-enterprise-connect-ai-to-ai-with-otters-mcp"},
+      {"claim": "auth", "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"}
+    ],
+    "confidence": "medium",
+    "open_questions": "help.otter.ai pages returned HTTP 403 to direct fetch (Cloudflare); auth/access details come from search-result snippets of those official articles plus a fetched official blog post. Exact plan tiers for MCP (Business vs Enterprise only) unconfirmed."
+  },
+  {
+    "id": 93,
+    "name": "Fathom",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Free AI meeting notetaker that records, transcribes, and summarizes Zoom/Meet/Teams calls (fathom.video).",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "API keys (user-level, created self-serve per the quickstart) for direct access; OAuth2 apps for building integrations distributed to mutual customers / marketplace listings.",
+    "access": "self_serve_free",
+    "access_notes": "Official help article: 'Anyone can browse the API docs and start building'; API keys are created at the user level and Fathom's base product is free. No approval process documented for direct API use; OAuth app registration needed only for marketplace listings. Rate limit 60 calls/min across all keys, no higher tiers offered.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "developers.fathom.ai: list meetings, list meeting types, get summary, get transcript, list teams/team members, create/delete webhooks (transcript, summary, action items, CRM matches). TypeScript and Python SDKs."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Fathom MCP at api.fathom.ai/mcp (help.fathom.video article 11497793, plus MCP sections in developer docs for Claude/ChatGPT). Numerous community servers too (agencyenterprise/fathom-mcp-server, lukas-bekr/fathom-mcp, etc.)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.fathom.ai/"},
+      {"claim": "access", "url": "https://help.fathom.video/en/articles/8368641"},
+      {"claim": "api_surface", "url": "https://developers.fathom.ai/llms.txt"},
+      {"claim": "mcp", "url": "https://help.fathom.video/en/articles/11497793"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/fathom"}
+    ],
+    "confidence": "high",
+    "open_questions": "Docs never explicitly state whether any endpoints are gated to paid (Premium/Team) plans; the 60 rpm cap is the only stated limit."
+  },
+  {
+    "id": 94,
+    "name": "Consensus",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI-powered academic search engine over 200M+ peer-reviewed papers with evidence-based answers (consensus.app).",
+    "auth_methods": ["OAuth2", "API key"],
+    "auth_notes": "Official MCP server uses OAuth (works even with no account for limited trial); enterprise/direct REST access uses a Bearer API key. Per consensus.app/home/api, direct API access is granted by application.",
+    "access": "self_serve_free",
+    "access_notes": "Lowest working gate: the official MCP (mcp.consensus.app/mcp) is usable with no account (3 papers/search) or a free account (10 papers, 30 searches/month) via OAuth. The direct REST API is a different story: application-only, ~$0.10/call plus platform fee, custom quotes — effectively partner_gated for raw API keys.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "Essentially a search product: documented v1 endpoint api.consensus.app/v1/quick_search ('Query for relevant papers'); MCP exposes search (and a fetch tool currently ChatGPT-only). OpenAPI index at docs.consensus.app/llms.txt."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted MCP at https://mcp.consensus.app/mcp with OAuth, documented at docs.consensus.app/docs/mcp; tiered limits by plan."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Direct REST API keys are application-only with per-call pricing; self-serve path is the OAuth MCP, which is free but rate-limited and search-only (very narrow surface)."
+    },
+    "evidence": [
+      {"claim": "mcp", "url": "https://docs.consensus.app/docs/mcp"},
+      {"claim": "access", "url": "https://consensus.app/home/api/"},
+      {"claim": "api_surface", "url": "https://docs.consensus.app/llms.txt"},
+      {"claim": "auth", "url": "https://docs.consensus.app/docs/mcp"}
+    ],
+    "confidence": "medium",
+    "open_questions": "consensus.app/home/api returned 403 to direct fetch (application-only + pricing claims come from official-page search snippets); exact API-key application criteria and turnaround unknown. Note: goconsensus.com search results are a different company (demo automation) and were excluded."
+  },
+  {
+    "id": 95,
+    "name": "Reducto",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Document ingestion API that parses, extracts, splits, and edits PDFs and 30+ file types into LLM-ready structured JSON.",
+    "auth_methods": ["API key"],
+    "auth_notes": "Bearer API key (REDUCTO_API_KEY env var convention); keys created self-serve at studio.reducto.ai > API Keys. Same key drives SDKs, CLI, and MCP (saved to ~/.reducto/config.yaml).",
+    "access": "self_serve_free",
+    "access_notes": "Create a free account at studio.reducto.ai and generate a key immediately; free trial credits included, no paid subscription required for initial access. Production volume is paid/usage-based.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Core endpoints at platform.reducto.ai: /parse, /extract (schema-driven), /split, /edit, plus async jobs, uploads, webhooks. Official Python and Node SDKs, CLI, and MCP server cover the whole product."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Reducto MCP server documented at docs.reducto.ai (tools for parse/extract/split/edit in Claude Code, Cursor, Codex); third-party hosted variants also exist (Gumloop guMCP)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.reducto.ai/quickstart"},
+      {"claim": "access", "url": "https://docs.reducto.ai/quickstart"},
+      {"claim": "mcp", "url": "https://docs.reducto.ai/overview"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits/reducto"},
+      {"claim": "api_surface", "url": "https://github.com/reductoai/reducto-python-sdk"}
+    ],
+    "confidence": "high",
+    "open_questions": "Exact size/expiry of free trial credits not stated in the quickstart."
+  },
+  {
+    "id": 96,
+    "name": "Devin",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Cognition's autonomous AI software engineer that runs coding sessions end-to-end (plan, code, test, PR).",
+    "auth_methods": ["API key"],
+    "auth_notes": "Bearer tokens with cog_ prefix: org-scoped service-user keys, enterprise service-user keys (need X-Org-Id), and personal access tokens. Legacy apk_ keys deprecated and rejected by the MCP server.",
+    "access": "paid_plan_required",
+    "access_notes": "Free plan does not list API access; per devin.ai/pricing the Devin API is included from Pro ($20/mo) through Max ($200/mo, higher quotas), Team, and Enterprise. Usage billed in ACUs on top of subscription.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "v3 REST API: api.devin.ai/v3/organizations/* (sessions create/search/control, knowledge, playbooks, users) and /v3/enterprise/* (multi-org analytics, audit logs, billing). v1/v2 deprecated."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted MCP at https://mcp.devin.ai/mcp (Streamable HTTP, Bearer cog_ key): wiki/DeepWiki tools, session management, playbooks, knowledge, schedules, integrations. Community wrappers also exist (kazuph/mcp-devin)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "No free API tier — requires at least the $20/mo Pro plan plus ACU usage costs; otherwise well-documented self-serve REST + official MCP."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.devin.ai/api-reference/overview"},
+      {"claim": "access", "url": "https://devin.ai/pricing"},
+      {"claim": "mcp", "url": "https://docs.devin.ai/work-with-devin/devin-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/devin_mcp/framework/claude-code"}
+    ],
+    "confidence": "high",
+    "open_questions": "Whether personal access tokens are available on all paid tiers or only Team/Enterprise; ACU pricing per tier not re-verified on the official page."
+  },
+  {
+    "id": 97,
+    "name": "higgsfield",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI content-generation suite (40+ image, video, 3D, and audio models) with a developer cloud API and agent-oriented CLI (higgsfield.ai/cli).",
+    "auth_methods": ["API key"],
+    "auth_notes": "Cloud API uses an API key + secret pair (HF_API_KEY / HF_API_SECRET, or combined HF_KEY=key:secret) obtained from the cloud.higgsfield.ai dashboard. The CLI uses `higgsfield auth login` with short-lived tokens.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve signup at cloud.higgsfield.ai (email/Google/Apple/Microsoft) then generate keys in the dashboard; usage is credit-based. Consumer site grants only a one-time ~10-credit trial and paid plans start ~$9/mo; whether the API platform includes any free credits was not verifiable from docs.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Async job-submission API (submit request, poll Queued/InProgress/Completed, webhooks, file uploads) across 40+ models — text-to-image (FLUX.2, Seedream), video (Kling, Veo 3.1, Seedance), 3D, TTS/music. Python SDK (higgsfield-client) and full-featured CLI."
+    },
+    "existing_mcp": {
+      "exists": "none_found",
+      "notes": "No official or notable community Higgsfield MCP server found; CLI docs and GitHub org make no MCP mention (searched July 2026)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "Credit-based billing with no confirmed free API allowance, and official docs are thin on auth/pricing details; otherwise self-serve keys and a solid SDK/CLI exist."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://github.com/higgsfield-ai/higgsfield-client"},
+      {"claim": "api_surface", "url": "https://github.com/higgsfield-ai/cli"},
+      {"claim": "access", "url": "https://cloud.higgsfield.ai/"},
+      {"claim": "other", "url": "https://docs.higgsfield.ai/"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/higgsfield"}
+    ],
+    "confidence": "medium",
+    "open_questions": "docs.higgsfield.ai pages fetched were sparse (auth/pricing details behind JS-rendered pages); could not confirm whether new cloud accounts get free API credits or must purchase before first call. Composio page for a 'higgsfield' toolkit 404s, but Composio blog content mentions a Higgsfield pipeline — treated as no toolkit."
+  },
+  {
+    "id": 98,
+    "name": "Mermaid CLI",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Open-source command-line tool (mmdc) that renders Mermaid text diagram definitions to SVG, PNG, or PDF.",
+    "auth_methods": ["None/Public"],
+    "auth_notes": "No authentication — it is a local MIT-licensed npm package (@mermaid-js/mermaid-cli), also runnable via npx or Docker. No hosted service or credentials involved.",
+    "access": "self_serve_free",
+    "access_notes": "npm install -g @mermaid-js/mermaid-cli and run; free and open source.",
+    "api_surface": {
+      "type": "SDK/CLI only",
+      "breadth": "narrow",
+      "notes": "Single-purpose: mmdc converts .mmd/markdown input to SVG/PNG/PDF with theme/CSS/config options; a Node.js run() API exists but does not follow semver. No network API."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Mermaid Chart (the Mermaid maintainers' company, mermaid.ai) publishes an official MCP server for creating/validating/rendering diagrams; abundant community servers wrap local rendering too (hustcc/mcp-mermaid, peng-shawn/mermaid-mcp-server, veelenga/claude-mermaid)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://github.com/mermaid-js/mermaid-cli"},
+      {"claim": "access", "url": "https://github.com/mermaid-js/mermaid-cli/blob/master/README.md"},
+      {"claim": "mcp", "url": "https://mermaid.ai/docs/ai/mcp-server"},
+      {"claim": "mcp", "url": "https://github.com/hustcc/mcp-mermaid"}
+    ],
+    "confidence": "high",
+    "open_questions": "None material; note the runtime dependency on headless Chromium (Puppeteer), which matters for sandboxed agent environments."
+  },
+  {
+    "id": 99,
+    "name": "YouTube Transcript (TranscriptAPI)",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Hosted REST API (transcriptapi.com) for extracting YouTube video transcripts plus video/channel/playlist search and listing.",
+    "auth_methods": ["API key"],
+    "auth_notes": "Bearer API key (Authorization: Bearer API_KEY); key issued immediately on signup.",
+    "access": "self_serve_free",
+    "access_notes": "100 free credits at signup, no credit card; paid from $5/mo for 1,000 credits (1 credit per successful request), top-ups available; some endpoints (channel resolve, RSS upload tracking) free.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "narrow",
+      "notes": "Seven endpoints: /youtube/transcript, /youtube/search, /youtube/channel/videos, /youtube/channel/search, /youtube/channel/resolve, /youtube/playlist/videos, /youtube/channel/latest. JSON/SRT-style output; 300 rpm on annual plan."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted MCP: `claude mcp add --transport http transcript-api https://transcriptapi.com/mcp`, advertised for Claude, ChatGPT, Cursor, and 20+ clients."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://transcriptapi.com/"},
+      {"claim": "access", "url": "https://transcriptapi.com/"},
+      {"claim": "api_surface", "url": "https://transcriptapi.com/blog/youtube-transcript-api-complete-developer-guide"},
+      {"claim": "mcp", "url": "https://transcriptapi.com/"}
+    ],
+    "confidence": "high",
+    "open_questions": "Small vendor reliability/ToS risk (scrapes YouTube data); dedicated /docs pages not fetched separately, but the homepage documents auth, pricing, endpoints, and MCP. Composio has a generic YouTube toolkit but nothing for transcriptapi.com specifically."
+  },
+  {
+    "id": 100,
+    "name": "Grain",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI meeting recorder/notetaker for sales and customer teams with transcripts, highlight clips, and coaching insights (grain.com).",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "Bearer tokens: Personal Access Tokens (per-user, generated at grain.com/app/settings/integrations?tab=api), Workspace Access Tokens (all workspace data), and OAuth2 Authorization Code + PKCE for registered client apps. Requests also require a Public-Api-Version header (current 2025-10-31).",
+    "access": "paid_plan_required",
+    "access_notes": "developers.grain.com documents auth but not plan gating; Grain release notes state the workspace API is 'available for the business plan' and Enterprise adds priority API support. PAT availability on Free/Starter plans is unconfirmed — treated as paid-gated.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Versioned JSON REST API: recordings (list/get/update/download/upload/tags/sharing), transcripts (JSON/TXT/VTT/SRT), highlights/clips, webhooks for recording/highlight lifecycle, users/teams/meeting types. 300 requests/min."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Grain shipped an official MCP server (release note 2025-06-18) with built-in prompts for VoC/pipeline/coaching reports via Claude Integrations; community server also exists (eadm/grain-mcp-server)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "API access appears gated to the paid Business plan (workspace API) and plan requirements for personal tokens are undocumented; API itself is well-documented REST once credentials exist."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.grain.com/"},
+      {"claim": "access", "url": "https://grain.com/release-notes"},
+      {"claim": "mcp", "url": "https://grain.com/release-note/06-18-2025"},
+      {"claim": "api_surface", "url": "https://developers.grain.com/"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/grain"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Could not confirm from an official fetched page which exact plans include PAT generation (grain.com/pricing fetch showed no API line items; Business-plan gating comes from release-notes search snippets). Whether the free plan allows any API use is unresolved."
+  }
+]

@@ -1,0 +1,24 @@
+{
+ "id": 24,
+ "name": "Lark (Larksuite)",
+ "category": "Communications and Messaging",
+ "auth_methods": [
+  "OAuth2",
+  "Token"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "broad",
+  "notes": "Open Platform server APIs cover messaging/IM, groups, contacts, calendar, docs/sheets/Base, tasks, meetings, approvals and more \u2014 hundreds of endpoints; official lark-mcp tool wraps this OpenAPI surface."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official: larksuite/lark-openapi-mcp (@larksuiteoapi/lark-mcp), Lark/Feishu-published MCP wrapping Open Platform APIs with tenant/user token support; documented on open.larksuite.com."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

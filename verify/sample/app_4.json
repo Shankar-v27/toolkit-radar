@@ -1,0 +1,24 @@
+{
+ "id": 4,
+ "name": "Attio",
+ "category": "CRM and Sales",
+ "auth_methods": [
+  "API key",
+  "OAuth2"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "moderate",
+  "notes": "Public JSON REST API covering objects, records, lists, entries, notes, tasks, comments, webhooks, with filtering/sorting/pagination; Composio wraps 99 tools."
+ },
+ "existing_mcp": {
+  "exists": "community",
+  "notes": "No official vendor server found; several community GitHub servers (kesslerio/attio-mcp-server is the most complete; also hmk/attio-mcp-server, redriverwest/attio-mcp)."
+ },
+ "composio_toolkit": true,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

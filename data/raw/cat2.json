@@ -1,0 +1,332 @@
+[
+  {
+    "id": 11,
+    "name": "Zendesk",
+    "category": "Support and Helpdesk",
+    "one_liner": "Cloud customer service platform with omnichannel ticketing, help center, chat, and voice.",
+    "auth_methods": ["API key", "Basic", "OAuth2"],
+    "auth_notes": "API tokens sent via Basic auth as {email}/token:{api_token}; OAuth2 bearer tokens per-instance; global OAuth tokens required for multi-customer marketplace apps; legacy email/password Basic auth still supported for existing accounts.",
+    "access": "self_serve_trial",
+    "access_notes": "Free self-serve 14-day trial gives a full instance with API access immediately. A free non-expiring sponsored developer account (up to 5 agents) exists but requires Zendesk approval via a request form.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Very large REST surface organized by product: ticketing/support, help center, live chat, talk (voice), sell (CRM), AI agents, conversations/messaging, custom data, webhooks, apps framework. Hundreds of endpoints."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official vendor MCP server; Zendesk ships an MCP *client* for its own AI, not a server exposing your instance. Multiple community servers (e.g. reminia/zendesk-mcp-server on GitHub) and third-party marketplace/managed options (Swifteq, Zapier, Merge)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.zendesk.com/api-reference/introduction/security-and-auth/"},
+      {"claim": "access", "url": "https://developer.zendesk.com/documentation/api-basics/getting-started/getting-a-trial-or-sponsored-account-for-development/"},
+      {"claim": "api_surface", "url": "https://developer.zendesk.com/api-reference/"},
+      {"claim": "mcp", "url": "https://github.com/reminia/zendesk-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/zendesk"}
+    ],
+    "confidence": "high",
+    "open_questions": "Trial instances expire after 14 days; the non-expiring sponsored dev account needs Zendesk approval (marketplace intent)."
+  },
+  {
+    "id": 12,
+    "name": "Intercom",
+    "category": "Support and Helpdesk",
+    "one_liner": "Customer messaging and support platform with shared inbox, Messenger, help center, and the Fin AI agent.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "Access Tokens (Bearer) issued automatically when you create an app in the Developer Hub, for private/own-workspace apps; OAuth2 required for public apps accessing other workspaces. Both sent as Authorization: Bearer <token>.",
+    "access": "self_serve_free",
+    "access_notes": "Free development workspaces: anyone can create them (no paid Intercom subscription needed), unlimited count. Limitations: US region only, max 20 users/leads, no outbound email/push, cannot convert to production.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "OpenAPI-specified REST API with 30+ resource categories: contacts, conversations, tickets, companies, articles/help center, messages, tags, segments, data attributes/events, admins/teams, Fin agent, reporting exports."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official remote MCP server documented at developers.intercom.com/docs/guides/mcp (github.com/intercom/intercom-mcp-server), OAuth or bearer-token auth, ~13 tools; currently read-oriented and US-hosted workspaces only."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"},
+      {"claim": "access", "url": "https://www.intercom.com/help/en/articles/9086429-create-a-developer-workspace-in-intercom"},
+      {"claim": "api_surface", "url": "https://developers.intercom.com/docs/references/introduction"},
+      {"claim": "mcp", "url": "https://developers.intercom.com/docs/guides/mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits"}
+    ],
+    "confidence": "high",
+    "open_questions": "Dev workspace is US-region only and capped at 20 users/leads; fine for toolkit development but not production-scale testing."
+  },
+  {
+    "id": 13,
+    "name": "Freshdesk",
+    "category": "Support and Helpdesk",
+    "one_liner": "Freshworks' helpdesk product for ticketing, knowledge base, and customer support automation.",
+    "auth_methods": ["API key", "Basic"],
+    "auth_notes": "HTTP Basic auth with the per-user API key as username and any dummy password (curl -u apikey:X). API key is self-served from Profile Settings in any account.",
+    "access": "self_serve_free",
+    "access_notes": "Self-serve signup, no credit card: 14-day trial instantly grants the Enterprise plan, and a $0 free tier exists (pricing page words it as '$0 for 1-2 agents for 6 months'). API key is visible in profile settings on signup.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST v2 API covering tickets, conversations, contacts, agents, companies, groups, skills, solutions (KB), surveys, time entries, email configs, products, business hours, SLA policies, custom objects."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Freshworks MCP server exists but is in beta via an Early Access Program limited to Enterprise-plan customers (API-key auth). Community servers (effytech/freshdesk_mcp, CData, Zapier) are freely available."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.freshdesk.com/api/"},
+      {"claim": "access", "url": "https://www.freshworks.com/freshdesk/pricing/"},
+      {"claim": "api_surface", "url": "https://developers.freshdesk.com/api/"},
+      {"claim": "mcp", "url": "https://support.freshdesk.com/support/solutions/articles/50000012670-model-context-protocol-mcp-integration-in-freshdesk-eap-"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/freshdesk/framework/claude-code"}
+    ],
+    "confidence": "high",
+    "open_questions": "Pricing page did not state API rate limits per plan; the free tier's '$0 for 6 months' wording is ambiguous (promo vs perpetual free plan). API access on the free tier not explicitly confirmed, though the trial definitely includes it."
+  },
+  {
+    "id": 14,
+    "name": "Front",
+    "category": "Support and Helpdesk",
+    "one_liner": "Shared-inbox customer communication platform combining email, chat, and other channels with team collaboration.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_notes": "API tokens generated self-serve in Front settings (Bearer) for internal integrations/testing; OAuth2 required for public integrations distributed via the Front App Store.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve free 14-day trial (Professional-plan features, no credit card). No perpetual free plan. API access is available on all plans (rate-limit increases sold as add-ons).",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Core API is JSON/REST with 'comprehensive control over all entities in Front' - conversations, messages, contacts, comments, tags, inboxes, channels, events, analytics."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official remote MCP server at mcp.frontapp.com/mcp, OAuth-authenticated with user-scoped permissions, documented at dev.frontapp.com/docs/mcp-server. Community servers also exist (zqushair/Frontapp-MCP, iktakahiro/frontapp-mcp-server)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://dev.frontapp.com/docs/authentication"},
+      {"claim": "access", "url": "https://front.com/pricing"},
+      {"claim": "api_surface", "url": "https://dev.frontapp.com/reference/introduction"},
+      {"claim": "mcp", "url": "https://dev.frontapp.com/docs/mcp-server"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits"}
+    ],
+    "confidence": "high",
+    "open_questions": "Composio: Front was absent from composio.dev's collaboration-toolkits listing and docs toolkit list, but the list rendering was truncated; a toolkit under an unusual slug can't be fully ruled out. Trial expires after 14 days."
+  },
+  {
+    "id": 15,
+    "name": "Pylon",
+    "category": "Support and Helpdesk",
+    "one_liner": "AI-native B2B customer support platform unifying ticketing across Slack, email, in-app chat, and Teams with account intelligence.",
+    "auth_methods": ["API key"],
+    "auth_notes": "Bearer authentication: API token generated in the Pylon dashboard (app.usepylon.com/settings/api-tokens), sent as Authorization: Bearer <token>.",
+    "access": "partner_gated",
+    "access_notes": "No self-serve signup found: homepage and all pricing-tier CTAs route to 'Book a Demo' / schedule-demo. Pricing meta text mentions a free trial but no self-serve path is exposed. API listed as a Professional-plan-and-above feature.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "REST API covering core objects: issues, messages, accounts, contacts, teams, users, user roles, attachments, custom fields, tags, knowledge base."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official remote MCP server at mcp.usepylon.com with OAuth (documented at docs.usepylon.com and support.usepylon.com); requires Member/Admin seat. Community servers also exist (JustinBeckwith/pylon-mcp, marcinwyszynski/pylon-mcp)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "red",
+      "blocker": "No self-serve signup or public trial: getting a workspace (and thus an API token) requires booking a sales demo, and API access is gated to Professional plan or above."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.usepylon.com/pylon-docs/developer/api/authentication"},
+      {"claim": "access", "url": "https://usepylon.com/pricing"},
+      {"claim": "api_surface", "url": "https://docs.usepylon.com/pylon-docs/developer/api/api-reference"},
+      {"claim": "mcp", "url": "https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Pricing-page meta description says 'Start your free trial today' while every visible CTA is demo-scheduling - unclear whether a sales-assisted trial yields credentials quickly. Composio toolkit page 404s and Pylon absent from truncated docs list; small chance of an unlisted slug."
+  },
+  {
+    "id": 16,
+    "name": "LiveAgent",
+    "category": "Support and Helpdesk",
+    "one_liner": "Help desk software with multichannel ticketing, live chat, call center, and knowledge base.",
+    "auth_methods": ["API key"],
+    "auth_notes": "API v3 authenticates with an 'apikey' HTTP header. Keys are created by admins under Configuration > System > API, with per-key permissions. Full API docs also served from your own instance at yourdomain.ladesk.com/docs/api/v3.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve 30-day free trial, no credit card. No perpetual free plan. API and integrations included in every subscription tier (key count varies by plan: 1-100).",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST API v3 with a complete Swagger reference covering tickets, agents, contacts, companies, chats, calls, departments, tags, filters, and admin configuration - most product objects."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "LiveAgent announced a built-in MCP server (May 2026 product update) for connecting Claude Desktop, Cursor, claude.ai etc.; third-party hosted options (viaSocket, Klavis, FlowHunt) also exist."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://support.liveagent.com/741982-API-key"},
+      {"claim": "access", "url": "https://www.liveagent.com/pricing/"},
+      {"claim": "api_surface", "url": "https://support.liveagent.com/840770-Complete-API-reference"},
+      {"claim": "mcp", "url": "https://www.liveagent.com/blog/liveagent-may-2026-product-update/"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits"}
+    ],
+    "confidence": "high",
+    "open_questions": "Composio: no toolkit page at composio.dev/toolkits/liveagent (404) and not seen in docs list, but one search summary claimed LiveAgent is listed as a Composio toolkit - marked false pending direct confirmation. Full API reference lives behind per-instance docs URLs."
+  },
+  {
+    "id": 17,
+    "name": "Plain",
+    "category": "Support and Helpdesk",
+    "one_liner": "API-first B2B support platform for technical teams, with threads, Slack/email channels, and tenant/customer context.",
+    "auth_methods": ["API key"],
+    "auth_notes": "GraphQL API authenticated with Authorization: Bearer <API key>. Keys created under Settings > Machine Users with fine-grained per-key permissions; endpoint https://core-api.uk.plain.com/graphql/v1.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve 7-day free trial, no credit card (higher tiers demo-gated). No perpetual free plan. API, webhooks, and events available on all plans.",
+    "api_surface": {
+      "type": "GraphQL",
+      "breadth": "broad",
+      "notes": "GraphQL core API with full UI parity - docs state 'no limitations in what can be done via the API vs the UI': threads, customers, tenants, labels, events, customer cards, help center. Public schema downloadable."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official remote MCP server at mcp.plain.com/mcp with OAuth, ~30 tools across threads, customers, tenants, help center; documented at help.plain.com and announced in the Plain changelog. Community servers also exist (tellahq/plain-mcp)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://www.plain.com/docs/graphql/introduction"},
+      {"claim": "access", "url": "https://www.plain.com/pricing"},
+      {"claim": "api_surface", "url": "https://www.plain.com/docs/graphql/introduction"},
+      {"claim": "mcp", "url": "https://www.plain.com/changelog/plain-mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/plain"}
+    ],
+    "confidence": "high",
+    "open_questions": "Trial is only 7 days, shortest in this category. GraphQL-only (no REST), which affects toolkit implementation approach."
+  },
+  {
+    "id": 18,
+    "name": "Help Scout",
+    "category": "Support and Helpdesk",
+    "one_liner": "Email-first shared-inbox help desk with Docs knowledge base and Beacon live chat for small/mid-size teams.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "Mailbox/Inbox API 2.0 is OAuth2-only: Authorization Code flow for multi-account integrations and Client Credentials flow for internal use. App credentials self-created under Your Profile > My Apps; bearer tokens valid ~2 days.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve signup; 15-day free trial of Standard/Plus (no credit card) and a free plan (5 users, 1 inbox). Pricing lists API rate limits only for paid tiers (200/400/800 calls per minute), so paid-tier trial is the confirmed credential path.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Inbox API 2.0 (HTTPS/JSON REST): conversations, threads, customers, inboxes, organizations, users, teams, tags, ratings, webhooks, workflows, extensive reports; separate Docs API for the knowledge base."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "Popular community server drewburchfield/help-scout-mcp-server (OAuth2 client credentials) plus Pipedream/StackOne hosted options. An endpoint at mcp-beta.helpscout.net (vendor domain) exists but is auth-gated and undocumented, suggesting an unannounced official beta."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/"},
+      {"claim": "access", "url": "https://www.helpscout.com/pricing/"},
+      {"claim": "api_surface", "url": "https://developer.helpscout.com/mailbox-api/"},
+      {"claim": "mcp", "url": "https://github.com/drewburchfield/help-scout-mcp-server"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits"}
+    ],
+    "confidence": "high",
+    "open_questions": "Whether the free plan includes API access is unconfirmed (pricing lists API limits only for paid tiers). Status of mcp-beta.helpscout.net (official beta?) unresolved - page is auth-gated with no public docs."
+  },
+  {
+    "id": 19,
+    "name": "Gorgias",
+    "category": "Support and Helpdesk",
+    "one_liner": "Ecommerce-focused helpdesk (deep Shopify integration) with ticketing across email, chat, social, and voice.",
+    "auth_methods": ["API key", "Basic", "OAuth2"],
+    "auth_notes": "Private apps: HTTP Basic auth with account email + API key. Public apps: OAuth2 required. API reference has a built-in test console using email + API key.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve 'Sign up free' trial signup on the pricing page (trial length not stated on-page). No perpetual free plan found. Gorgias states its MCP works on any plan at no extra cost, implying API availability across plans.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Resource-oriented JSON REST API; covers core helpdesk objects (tickets, messages, customers, macros, tags, teams, users, views, events, satisfaction surveys, integrations) - solid core coverage rather than hundreds of endpoints."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "First-party Gorgias MCP in open beta: remote server at mcp.gorgias.com/mcp, 19 tools, included on all plans; some write operations still gated during beta. Community/aggregator servers also exist (Zapier, Pipedream, Composio)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.gorgias.com/reference/authentication"},
+      {"claim": "access", "url": "https://www.gorgias.com/pricing"},
+      {"claim": "api_surface", "url": "https://developers.gorgias.com/reference/introduction"},
+      {"claim": "mcp", "url": "https://updates.gorgias.com/publications/gorgias-mcp-is-now-in-open-beta"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/gorgias/framework/claude-code"}
+    ],
+    "confidence": "high",
+    "open_questions": "Trial duration and per-plan API rate limits not stated on the pricing page. Exact endpoint count not verified from the intro page alone."
+  },
+  {
+    "id": 20,
+    "name": "Gladly",
+    "category": "Support and Helpdesk",
+    "one_liner": "Customer-centered (person-not-ticket) AI customer service platform for B2C retail, DTC, and hospitality brands.",
+    "auth_methods": ["API key", "Basic"],
+    "auth_notes": "Token-based Basic authentication: agent email + API token in the Authorization header. Tokens are created in-app under More Settings > API Tokens, but only by users granted the 'API User' permission by an administrator.",
+    "access": "partner_gated",
+    "access_notes": "No self-serve signup, free trial, or public pricing: gladly.ai offers only 'Get a demo' / 'Schedule a live tour' sales CTAs. A developer cannot obtain a Gladly instance (and therefore API credentials) without going through sales.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Comprehensive REST API (~80+ endpoints): customers, conversations, agents, tasks, topics, answers/knowledge, communications, webhooks, reports, and business operations."
+    },
+    "existing_mcp": {
+      "exists": "none_found",
+      "notes": "No official or community Gladly MCP server found; third-party coverage explicitly notes Gladly is not currently MCP-compatible. (lobehub 'mcp-gladia' is for Gladia audio AI, unrelated.)"
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "red",
+      "blocker": "Sales/demo-gated access: no self-serve signup, trial, or sandbox, so working API credentials require becoming a customer via contact-sales despite well-documented broad REST API."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.gladly.com/rest/"},
+      {"claim": "access", "url": "https://www.gladly.ai/pricing/"},
+      {"claim": "api_surface", "url": "https://developer.gladly.com/rest/"},
+      {"claim": "mcp", "url": "https://www.getguru.com/reference/gladly-mcp"},
+      {"claim": "composio", "url": "https://docs.composio.dev/toolkits"}
+    ],
+    "confidence": "high",
+    "open_questions": "Whether Gladly offers developer sandboxes to prospects/partners on request is unknown (nothing public). Composio absence based on truncated docs list plus no toolkit page."
+  }
+]

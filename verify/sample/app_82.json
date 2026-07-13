@@ -1,0 +1,24 @@
+{
+ "id": 82,
+ "name": "Plaid",
+ "category": "Finance and Fintech",
+ "auth_methods": [
+  "API key",
+  "Token"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "broad",
+  "notes": "JSON-over-HTTP, POST-only (RPC-flavored) at per-environment hosts. Broad product surface: Auth, Transactions, Balance, Identity, Investments, Assets, Income/Identity Verification, Transfer, plus Link token and webhook infrastructure."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Official Plaid MCP documented at plaid.com/docs/resources/mcp/: a local AI-coding-toolkit MCP server (mock data, sandbox tokens, webhook simulation, docs search) and a remote Dashboard MCP server that requires Production approval. Dashboard-oriented rather than a general wrapper over the core data API."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}

@@ -47,21 +47,32 @@ def main():
     with ThreadPoolExecutor(max_workers=16) as pool:
         by_url = {r["url"]: r for r in pool.map(check, urls)}
 
+    rows_by_id = {r["id"]: r for r in RESULTS}
     report = []
     for rid, name, claim, url in tasks:
         r = by_url[url]
-        report.append({"id": rid, "app": name, "claim": claim,
-                       "url": url, "status": r["status"], "ok": r["ok"]})
+        # A 404 on composio.dev/toolkits/<slug> cited for a composio_toolkit=false
+        # row is NEGATIVE EVIDENCE (proof of absence), not a dead link.
+        negative = (r["status"] == 404 and claim == "composio"
+                    and "composio.dev" in url
+                    and not rows_by_id[rid].get("composio_toolkit"))
+        report.append({"id": rid, "app": name, "claim": claim, "url": url,
+                       "status": r["status"], "ok": r["ok"],
+                       "negative_evidence": negative})
 
-    dead = [r for r in report if not r["ok"]]
-    # 403/429/999 usually mean bot-blocking, not a dead link; flag separately
-    blocked = [r for r in dead if r["status"] in (403, 429, 999)]
-    hard_dead = [r for r in dead if r["status"] not in (403, 429, 999)]
+    dead = [r for r in report if not r["ok"] and not r["negative_evidence"]]
+    negatives = [r for r in report if r["negative_evidence"]]
+    # 400/403/429/999 on big bot-shielded domains means blocking, not a dead link
+    BOT_SHIELDED = ("facebook.com", "linkedin.com", "ahrefs.com", "pitchbook.com")
+    blocked = [r for r in dead if r["status"] in (403, 429, 999)
+               or (r["status"] == 400 and any(d in r["url"] for d in BOT_SHIELDED))]
+    hard_dead = [r for r in dead if r not in blocked]
 
     OUT.write_text(json.dumps({
         "total_citations": len(report),
         "unique_urls": len(urls),
-        "ok": len(report) - len(dead),
+        "ok": len(report) - len(dead) - len(negatives),
+        "negative_evidence": len(negatives),
         "bot_blocked": len(blocked),
         "dead": len(hard_dead),
         "dead_list": hard_dead,
@@ -69,7 +80,8 @@ def main():
         "all": report,
     }, indent=1))
 
-    print(f"citations: {len(report)}  ok: {len(report)-len(dead)}  "
+    print(f"citations: {len(report)}  ok: {len(report)-len(dead)-len(negatives)}  "
+          f"negative-evidence 404s: {len(negatives)}  "
           f"bot-blocked: {len(blocked)}  dead: {len(hard_dead)}")
     for r in hard_dead:
         print(f"  DEAD [{r['status']}] #{r['id']} {r['app']} ({r['claim']}): {r['url']}")

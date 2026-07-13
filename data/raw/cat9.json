@@ -1,0 +1,491 @@
+[
+ {
+  "id": 81,
+  "name": "Stripe",
+  "category": "Finance and Fintech",
+  "one_liner": "Payments infrastructure API for accepting payments, billing/subscriptions, payouts, and embedded financial services.",
+  "auth_methods": [
+   "API key",
+   "Basic",
+   "OAuth2"
+  ],
+  "auth_notes": "Secret API key sent via HTTP Basic (key as username, no password) or as a Bearer token header. Test keys (sk_test_) have unrestricted sandbox access; live mode offers sk_live_ and scoped restricted keys (rk_live_). OAuth2 is used for Stripe Connect platform flows and the hosted MCP server; core API needs only the key.",
+  "access": "self_serve_free",
+  "access_notes": "Fully self-serve: signing up creates API keys immediately, managed in the Dashboard (test mode available without special setup, sample keys even shown in docs). Going live requires standard account activation (business/KYC) but working test credentials need no approval or payment.",
+  "api_surface": {
+   "type": "REST",
+   "breadth": "broad",
+   "notes": "Resource-oriented REST at api.stripe.com (form-encoded requests, JSON responses): payments, customers, subscriptions/billing, invoices, Connect, refunds, disputes, terminal, issuing, and more. Versioned API."
+  },
+  "existing_mcp": {
+   "exists": "official",
+   "notes": "Official hosted remote MCP at https://mcp.stripe.com (OAuth or restricted API key), documented at docs.stripe.com/mcp, ~23 tools covering billing/payments plus docs search; local server also available via @stripe/mcp (stripe/agent-toolkit)."
+  },
+  "composio_toolkit": true,
+  "buildability": {
+   "verdict": "green",
+   "blocker": "none"
+  },
+  "evidence": [
+   {
+    "claim": "auth",
+    "url": "https://docs.stripe.com/api/authentication"
+   },
+   {
+    "claim": "access",
+    "url": "https://docs.stripe.com/api/authentication"
+   },
+   {
+    "claim": "mcp",
+    "url": "https://docs.stripe.com/mcp"
+   },
+   {
+    "claim": "composio",
+    "url": "https://composio.dev/toolkits/stripe"
+   }
+  ],
+  "confidence": "high",
+  "open_questions": "None significant; live-mode processing requires standard Stripe account activation but does not gate integration building in test mode."
+ },
+ {
+  "id": 82,
+  "name": "Plaid",
+  "category": "Finance and Fintech",
+  "one_liner": "Financial data connectivity API that links bank accounts for transactions, auth, balance, identity, income, and payments data.",
+  "auth_methods": [
+   "API key",
+   "Token"
+  ],
+  "auth_notes": "Per-environment client_id + secret pair from the Plaid Dashboard, sent in the JSON request body or via PLAID-CLIENT-ID / PLAID-SECRET headers. Per-linked-account access_tokens (Items, obtained via the Plaid Link flow) are additionally required for data endpoints and must stay server-side.",
+  "access": "self_serve_free",
+  "access_notes": "Sandbox (sandbox.plaid.com) is free and self-serve after Dashboard signup, with simulated institutions/test data. Production requires requesting access via the Dashboard (application with company/use-case details and approval); free intermediate tiers exist (Limited Production, and auto-approved Trial plans with up to 10 live Items for new US/Canada teams).",
+  "api_surface": {
+   "type": "REST",
+   "breadth": "broad",
+   "notes": "JSON-over-HTTP, POST-only (RPC-flavored) at per-environment hosts. Broad product surface: Auth, Transactions, Balance, Identity, Investments, Assets, Income/Identity Verification, Transfer, plus Link token and webhook infrastructure."
+  },
+  "existing_mcp": {
+   "exists": "official",
+   "notes": "Official Plaid MCP documented at plaid.com/docs/resources/mcp/: a local AI-coding-toolkit MCP server (mock data, sandbox tokens, webhook simulation, docs search) and a remote Dashboard MCP server that requires Production approval. Dashboard-oriented rather than a general wrapper over the core data API."
+  },
+  "composio_toolkit": false,
+  "buildability": {
+   "verdict": "green",
+   "blocker": "none"
+  },
+  "evidence": [
+   {
+    "claim": "auth",
+    "url": "https://plaid.com/docs/api/"
+   },
+   {
+    "claim": "access",
+    "url": "https://plaid.com/docs/api/"
+   },
+   {
+    "claim": "mcp",
+    "url": "https://plaid.com/docs/resources/mcp/"
+   },
+   {
+    "claim": "composio",
+    "url": "https://composio.dev/toolkits/plaid"
+   }
+  ],
+  "confidence": "high",
+  "open_questions": "composio.dev/toolkits/plaid returned 404 (docs.composio.dev shows only a stub with 0 tools), so composio_toolkit=false. Exact Production approval turnaround and pricing not published on fetched pages."
+ },
+ {
+  "id": 83,
+  "name": "Binance",
+  "category": "Finance and Fintech",
+  "one_liner": "World's largest cryptocurrency exchange with extensive public REST/WebSocket APIs for market data, spot/margin/futures trading, and account management.",
+  "auth_methods": [
+   "API key",
+   "HMAC",
+   "None/Public",
+   "Other"
+  ],
+  "auth_notes": "API key via X-MBX-APIKEY header; SIGNED endpoints (TRADE/USER_DATA security types) require a request signature using HMAC-SHA256, RSA, or Ed25519 ('Other' covers Ed25519/RSA; Binance recommends Ed25519). Public market-data endpoints (security type NONE) need no auth. Keys are created self-serve on the account API Management page.",
+  "access": "self_serve_free",
+  "access_notes": "Spot Testnet (testnet.binance.vision) is free and self-serve with virtual balances. Production keys are self-serve from the API Management page of a registered Binance account (KYC required to trade, jurisdiction-dependent). Public market data requires no account at all.",
+  "api_surface": {
+   "type": "REST",
+   "breadth": "broad",
+   "notes": "Large REST surface (spot, margin, futures, wallet, sub-accounts) plus WebSocket market streams and a WebSocket API. Base api.binance.com; market-data-only base data-api.binance.vision; testnet base testnet.binance.vision/api."
+  },
+  "existing_mcp": {
+   "exists": "community",
+   "notes": "No official Binance MCP server found; multiple community implementations (e.g. TermiX-official/binance-mcp, node2flow-th/binance-mcp-community with 23 tools, ethancod1ng/binance-mcp-server) listed on Smithery/PulseMCP."
+  },
+  "composio_toolkit": false,
+  "buildability": {
+   "verdict": "green",
+   "blocker": "none"
+  },
+  "evidence": [
+   {
+    "claim": "auth",
+    "url": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-api-information"
+   },
+   {
+    "claim": "access",
+    "url": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/general-api-information"
+   },
+   {
+    "claim": "mcp",
+    "url": "https://github.com/TermiX-official/binance-mcp"
+   },
+   {
+    "claim": "composio",
+    "url": "https://composio.dev/toolkits/binance"
+   }
+  ],
+  "confidence": "high",
+  "open_questions": "composio.dev/toolkits/binance returns 404 and searches surface no Binance toolkit (Coinbase/CoinMarketCap exist), so composio_toolkit=false. Live-account key creation requires KYC depending on jurisdiction (Binance.US vs global); testnet avoids this."
+ },
+ {
+  "id": 84,
+  "name": "Paygent Connect",
+  "category": "Finance and Fintech",
+  "one_liner": "No product named 'Paygent Connect' with public developer documentation could be located; the closest match is the merchant-contract-gated connection API of Paygent Co., Ltd. (Japanese PSP), whose integrations use 'Connect ID'/'Connect Password' credentials.",
+  "auth_methods": [
+   "Other"
+  ],
+  "auth_notes": "No public auth docs exist to cite. Third-party integration code for Japanese Paygent (gomerchant Go library, WooCommerce plugin) shows Merchant ID + Connect ID + Connect Password plus client certificates; IXOPAY's Paygent adapter lists Merchant ID + hash key 'provided by Paygent'. All contract-issued, not self-serve.",
+  "access": "no_public_api",
+  "access_notes": "Search trail: (1) '\"Paygent Connect\" NMI payment gateway API documentation' returned only generic NMI docs (docs.nmi.com) with zero Paygent Connect mentions despite the 'NMI-powered' hint; (2) '\"Paygent Connect\" payment' and '\"Paygent Connect\" API developer docs' surfaced only namesakes (paygent.net crypto agent wallet, paygent.ai, withpaygent.com, Paya Connect) and the Japanese Paygent; (3) paygent.co.jp distributes integration specs only to contracted merchants. No publicly obtainable credentials path found.",
+  "api_surface": {
+   "type": "None",
+   "breadth": "none",
+   "notes": "No public API surface. If the target is Japanese Paygent, a gateway API (cards, konbini, carrier billing, wallets) exists but specs are distributed only under merchant contract; public traces are third-party plugins/adapters only."
+  },
+  "existing_mcp": {
+   "exists": "none_found",
+   "notes": "No MCP server for Paygent Connect / Paygent Co., Ltd. found. Caution: paygent.net ships an MCP-installable 'agents' payment assistant' (crypto wallet) \u2014 an unrelated namesake."
+  },
+  "composio_toolkit": false,
+  "buildability": {
+   "verdict": "red",
+   "blocker": "Identity unresolved and no public developer docs for any candidate: the hinted NMI-powered 'Paygent Connect' could not be found at all, and the most plausible match (Paygent Co., Ltd., Japan) gates integration specs behind a merchant contract."
+  },
+  "evidence": [
+   {
+    "claim": "access",
+    "url": "https://docs.nmi.com/"
+   },
+   {
+    "claim": "auth",
+    "url": "https://documentation.ixopay.com/adapters/paygent"
+   },
+   {
+    "claim": "other",
+    "url": "https://pkg.go.dev/github.com/qor/gomerchant/gateways/paygent"
+   },
+   {
+    "claim": "other",
+    "url": "https://paygent.net/"
+   }
+  ],
+  "confidence": "low",
+  "open_questions": "Which entity does the catalog's 'Paygent Connect' actually mean? The 'NMI-powered' hint found zero corroboration in three targeted searches; if it is a tiny NMI ISO reseller its portal may simply be unindexed \u2014 confirming requires the catalog owner's source. If it means Japanese Paygent, access is merchant-contract gated at best."
+ },
+ {
+  "id": 85,
+  "name": "iPayX",
+  "category": "Finance and Fintech",
+  "one_liner": "Forensic FX-audit fintech (ipayx.ai, FINTRAC-registered MSB) that scores international payment transactions against live mid-market rates to expose hidden FX spreads, via web app, REST API, and an MCP server.",
+  "auth_methods": [
+   "API key",
+   "Token"
+  ],
+  "auth_notes": "Bearer-token API keys ('Authorization: Bearer ipx_live_...') generated from the account dashboard after sign-in; docs warn keys are server-side secrets. HMAC-SHA256-signed webhooks for audit.completed events. Note: the hinted ipayx.ai/docs path returns 404 \u2014 real docs live at ipayx.ai/developers and ipayx.ai/docs/api.",
+  "access": "self_serve_trial",
+  "access_notes": "Self-serve signup with dashboard-issued keys. Pricing page lists a free tier (5 lifetime audits), a $99 one-time credit pack, and $299/mo unlimited \u2014 but does not mention API access; the /developers page lists a 'Developer $99/mo (100 audits, sandbox)' tier as the first documented API plan. Whether free-tier accounts can generate working API keys is unconfirmed.",
+  "api_surface": {
+   "type": "REST",
+   "breadth": "narrow",
+   "notes": "Single-purpose surface: POST /audit (transaction FX scoring), GET /rates (live mid-market rates), POST /audit/document (batch uploads), plus GET/PUT/DELETE /score-config. Production base URL is currently a raw Supabase edge-function URL (hvujzsdwcoweirroubeh.supabase.co), signalling an early-stage service. Zapier/n8n integrations advertised."
+  },
+  "existing_mcp": {
+   "exists": "official",
+   "notes": "Vendor-published MCP server at https://mcp.ipayx.ai/mcp, listed on the MCP Registry (v1.3.3), with tools check_fx_rate, audit_transaction, full_forensic_report; advertised for Claude, ChatGPT, Perplexity, n8n."
+  },
+  "composio_toolkit": false,
+  "buildability": {
+   "verdict": "yellow",
+   "blocker": "Conflicting access story (free tier advertised but the first documented API plan is $99/mo Developer), narrow single-purpose API, and an unbranded Supabase base URL indicating a very early-stage service."
+  },
+  "evidence": [
+   {
+    "claim": "auth",
+    "url": "https://ipayx.ai/docs/api"
+   },
+   {
+    "claim": "access",
+    "url": "https://ipayx.ai/developers"
+   },
+   {
+    "claim": "access",
+    "url": "https://www.ipayx.ai/pricing"
+   },
+   {
+    "claim": "api_surface",
+    "url": "https://ipayx.ai/"
+   },
+   {
+    "claim": "mcp",
+    "url": "https://ipayx.ai/"
+   }
+  ],
+  "confidence": "medium",
+  "open_questions": "Does the free tier (5 lifetime audits) include working API keys, or is API access effectively paid-only from the $99/mo Developer plan? Docs only show ipx_live_ key prefix \u2014 unclear if a separate sandbox key type exists. When does api.ipayx.ai replace the Supabase edge-function base URL?"
+ },
+ {
+  "id": 86,
+  "name": "QuickBooks",
+  "category": "Finance and Fintech",
+  "one_liner": "Intuit's QuickBooks Online small-business accounting platform, with an Accounting API for invoices, customers, vendors, payments, items, reports, and webhooks.",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 authorization code flow only (Intuit OAuth 2.0 Server), with optional OpenID Connect. App gets Client ID/Client Secret from the Intuit Developer portal; user consent returns an authorization code exchanged for access + refresh tokens tied to a company realmID. Access tokens ~1 hour, refresh tokens ~100 days. OAuth 2.0 Playground lets you mint tokens without code. No API keys or basic auth.",
+  "access": "self_serve_free",
+  "access_notes": "Free self-serve Intuit Developer account; creating an app immediately yields development keys and a sandbox QuickBooks company with sample data. Production against a real QBO company works for unlisted apps; QuickBooks App Store listing requires Intuit app review. Premium APIs (Projects, Custom Fields, Sales Tax, Payroll) gated to Silver/Gold/Platinum partners.",
+  "api_surface": {
+   "type": "REST+GraphQL",
+   "breadth": "broad",
+   "notes": "REST v3 covers all core accounting entities plus query language, batch operations, change data capture, and webhooks; GraphQL powers newer surfaces. Partner-tier Premium APIs extend further."
+  },
+  "existing_mcp": {
+   "exists": "official",
+   "notes": "Intuit publishes an official MCP server at github.com/intuit/quickbooks-online-mcp-server (early-preview local stdio server, ~20-34 tools for CRUD on core QBO entities). Multiple community servers also exist."
+  },
+  "composio_toolkit": true,
+  "buildability": {
+   "verdict": "green",
+   "blocker": "none"
+  },
+  "evidence": [
+   {
+    "claim": "auth",
+    "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0"
+   },
+   {
+    "claim": "access",
+    "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes"
+   },
+   {
+    "claim": "api_surface",
+    "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started"
+   },
+   {
+    "claim": "mcp",
+    "url": "https://github.com/intuit/quickbooks-online-mcp-server"
+   },
+   {
+    "claim": "composio",
+    "url": "https://composio.dev/toolkits/quickbooks"
+   }
+  ],
+  "confidence": "high",
+  "open_questions": "developer.intuit.com is a JS-only SPA: official pages were confirmed via a rendering proxy. Exact token lifetimes come from Intuit's OAuth FAQ via search. Whether unlisted production keys require the app-assessment questionnaire was not directly verified."
+ },
+ {
+  "id": 87,
+  "name": "Xero",
+  "category": "Finance and Fintech",
+  "one_liner": "Cloud accounting platform for small businesses; the Xero Accounting API covers invoicing, contacts, payments, bank transactions, chart of accounts, and financial reports.",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 only: authorization code flow, PKCE for native apps, and a client_credentials 'Custom Connections' premium option (machine-to-machine, single org, ~USD $5/month). Access token 30 min (JWT), refresh token 60 days; offline_access scope required. Multi-tenant: API calls carry a tenant id.",
+  "access": "self_serve_free",
+  "access_notes": "Free developer signup; every developer account includes a free Demo Company with sample data (auto-resets every 28 days). Uncertified apps are connection-limited (docs mid-transition: 25-tenant cap on OAuth overview vs starter(5)/Core(50)/Plus tier model on limits page); exceeding limits requires Xero App Partner certification. Rate limits: 60 calls/min, 1,000-5,000/day per tenant.",
+  "api_surface": {
+   "type": "REST",
+   "breadth": "broad",
+   "notes": "Accounting API is REST covering invoices, credit notes, contacts, payments, bank transactions, manual journals, chart of accounts, reports; supports pagination, webhooks, batch operations. Additional REST APIs for Payroll, Assets, Files, Projects, Practice Manager. Journals endpoint is premium (Advanced tier)."
+  },
+  "existing_mcp": {
+   "exists": "official",
+   "notes": "Official Xero MCP server maintained by XeroAPI at github.com/XeroAPI/xero-mcp-server (npm @xeroapi/xero-mcp-server; Custom Connections auth), plus an official xero-agent-toolkit repo. Several community servers also exist."
+  },
+  "composio_toolkit": true,
+  "buildability": {
+   "verdict": "green",
+   "blocker": "none"
+  },
+  "evidence": [
+   {
+    "claim": "auth",
+    "url": "https://developer.xero.com/documentation/guides/oauth2/overview/"
+   },
+   {
+    "claim": "auth",
+    "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/"
+   },
+   {
+    "claim": "access",
+    "url": "https://developer.xero.com/documentation/development-accounts/"
+   },
+   {
+    "claim": "access",
+    "url": "https://developer.xero.com/documentation/guides/oauth2/limits/"
+   },
+   {
+    "claim": "api_surface",
+    "url": "https://developer.xero.com/documentation/api/accounting/overview"
+   },
+   {
+    "claim": "mcp",
+    "url": "https://github.com/XeroAPI/xero-mcp-server"
+   },
+   {
+    "claim": "composio",
+    "url": "https://composio.dev/toolkits/xero"
+   }
+  ],
+  "confidence": "high",
+  "open_questions": "developer.xero.com timed out on direct fetch; content retrieved via the site's own Gatsby page-data JSON endpoints (first-party). Docs are mid-transition on uncertified connection limits (25-tenant vs tier model)."
+ },
+ {
+  "id": 88,
+  "name": "Brex",
+  "category": "Finance and Fintech",
+  "one_liner": "Corporate card and spend-management platform with APIs for expenses, cards, transactions, payments, budgets, and team management.",
+  "auth_methods": [
+   "Token",
+   "OAuth2"
+  ],
+  "auth_notes": "Two modes: (1) user tokens (Bearer) self-generated from dashboard.brex.com > Developer > Settings by account/card admins, scoped, expiring after 90 days of inactivity; (2) OAuth 2.0 authorization code flow for partner apps connecting other Brex accounts \u2014 OAuth client credentials are issued only to registered Brex partners.",
+  "access": "admin_approval",
+  "access_notes": "Lowest gate: be an account/card admin on a live Brex business account, then token creation is self-serve from the dashboard. Brex itself requires business onboarding/underwriting (no personal signup), and the official auth docs list only the production server (api.brex.com) \u2014 no self-serve sandbox. Partner OAuth requires Brex partner registration.",
+  "api_surface": {
+   "type": "REST",
+   "breadth": "moderate",
+   "notes": "REST JSON API at api.brex.com covering expenses, cards, transactions, payments, budgets/spend limits, team/users, webhooks, and travel. Composio maps 84 tools over it."
+  },
+  "existing_mcp": {
+   "exists": "official",
+   "notes": "Official hosted MCP server at https://api.brex.com/mcp (documented at developer.brex.com/docs/mcp) with OAuth browser flow or admin API-token Bearer auth; community servers also exist."
+  },
+  "composio_toolkit": true,
+  "buildability": {
+   "verdict": "yellow",
+   "blocker": "Real credentials require admin access to an approved Brex business account; docs show production-only (no self-serve sandbox), and third-party OAuth apps are gated behind Brex partner registration."
+  },
+  "evidence": [
+   {
+    "claim": "auth",
+    "url": "https://developer.brex.com/docs/authentication/"
+   },
+   {
+    "claim": "access",
+    "url": "https://developer.brex.com/docs/authentication/"
+   },
+   {
+    "claim": "mcp",
+    "url": "https://developer.brex.com/docs/mcp"
+   },
+   {
+    "claim": "composio",
+    "url": "https://composio.dev/toolkits/brex"
+   }
+  ],
+  "confidence": "high",
+  "open_questions": "Whether Brex provisions any test/demo account without full business underwriting is unconfirmed; the authentication page fetched does not mention a sandbox."
+ },
+ {
+  "id": 89,
+  "name": "Ramp",
+  "category": "Finance and Fintech",
+  "one_liner": "Spend-management and corporate-card platform with a broad developer API for transactions, cards, bills, reimbursements, accounting integrations, and entity/user management.",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 only: client_credentials for internal server-to-server integrations (10-day access tokens) and authorization_code (+ refresh, 1h tokens) for third-party apps; token endpoint uses HTTP Basic with client_id:client_secret. Granular resource:permission scopes; apps created in the Ramp Developer Console, and only Admin/Business Owner roles can authorize third-party apps.",
+  "access": "admin_approval",
+  "access_notes": "Lowest gate: an admin on a Ramp business account creates a developer app self-serve in the dashboard. A true sandbox exists (demo.ramp.com / demo-api.ramp.com, demo data, no real money movement) but the official sandbox doc does not describe self-serve provisioning \u2014 reportedly provisioned via a Ramp account manager. Third-party authorization_code apps go through Ramp's partner program.",
+  "api_surface": {
+   "type": "REST",
+   "breadth": "broad",
+   "notes": "Extensive REST API (docs.ramp.com): transactions, cards, bills/payments, reimbursements, accounting/GL, entities, users/departments, bank accounts, audit logs; published OpenAPI spec. Composio maps 88 tools."
+  },
+  "existing_mcp": {
+   "exists": "official",
+   "notes": "Official open-source github.com/ramp-public/ramp_mcp (defaults to the demo environment) plus a hosted Developer MCP documented in docs.ramp.com; community servers also exist."
+  },
+  "composio_toolkit": true,
+  "buildability": {
+   "verdict": "yellow",
+   "blocker": "Credentials require admin access to a Ramp business account; the sandbox (demo-api.ramp.com) is not documented as self-serve \u2014 provisioning appears to go through a Ramp account manager."
+  },
+  "evidence": [
+   {
+    "claim": "auth",
+    "url": "https://docs.ramp.com/llms-guides/authorization.txt"
+   },
+   {
+    "claim": "access",
+    "url": "https://docs.ramp.com/llms-guides/sandbox.txt"
+   },
+   {
+    "claim": "mcp",
+    "url": "https://github.com/ramp-public/ramp_mcp"
+   },
+   {
+    "claim": "composio",
+    "url": "https://composio.dev/toolkits/ramp"
+   }
+  ],
+  "confidence": "high",
+  "open_questions": "The official sandbox doc fetched confirms demo-api.ramp.com but does not state how access is granted; the 'contact your account manager' detail comes from Ramp help-center search snippets. Whether non-customers can obtain a demo business is unconfirmed."
+ },
+ {
+  "id": 90,
+  "name": "PitchBook",
+  "category": "Finance and Fintech",
+  "one_liner": "Private capital markets data provider (companies, deals, investors, funds, LPs) offering a Direct Data REST API and scheduled data feeds.",
+  "auth_methods": [
+   "API key",
+   "Token"
+  ],
+  "auth_notes": "PitchBook states its team 'will work with you to... establish the API connection through an API key or authentication token'; third-party integration docs (dltHub) show an 'Authorization: PB-Token {key}' header against api.pitchbook.com. Keys, including sandbox keys, are issued by a PitchBook account manager and usage consumes prepaid API credits. Official auth reference is not publicly fetchable.",
+  "access": "partner_gated",
+  "access_notes": "Contact-sales gated, per PitchBook's own help pages: the API 'is a separate offering from the PitchBook Platform that requires a standalone contract agreement' \u2014 access starts by contacting the Direct Data sales team (or via Plugins & Apps for existing clients). A sandbox exists but only via your account manager after contracting. No self-serve signup, keys, or public pricing.",
+  "api_surface": {
+   "type": "REST",
+   "breadth": "moderate",
+   "notes": "REST/JSON API v2 with endpoints for companies, deals, people, investors, funds, service providers, and LPs; separate scheduled data-feed product. A public Postman 'Public API V2 Documentation' page exists but full reference is effectively behind the contract gate."
+  },
+  "existing_mcp": {
+   "exists": "community",
+   "notes": "No official public MCP server; only unofficial scraper-based community servers (e.g. Apify PitchBook scrapers). PitchBook has announced generative-AI/OpenAI integrations for subscribers, but no public developer MCP."
+  },
+  "composio_toolkit": false,
+  "buildability": {
+   "verdict": "red",
+   "blocker": "API access requires a standalone paid contract negotiated with PitchBook's Direct Data sales team plus prepaid API credits; no self-serve credentials, sandbox only via account manager, and official docs are not publicly accessible."
+  },
+  "evidence": [
+   {
+    "claim": "access",
+    "url": "https://pitchbook.com/help/PitchBook-api"
+   },
+   {
+    "claim": "access",
+    "url": "https://pitchbook.com/products/direct-access-data/api"
+   },
+   {
+    "claim": "api_surface",
+    "url": "https://documenter.getpostman.com/view/5190535/TzCV1iRc"
+   },
+   {
+    "claim": "composio",
+    "url": "https://composio.dev/toolkits/pitchbook"
+   }
+  ],
+  "confidence": "medium",
+  "open_questions": "Direct fetches of pitchbook.com API/help pages return 403 (bot protection); access details come from official pitchbook.com pages surfaced in search snippets, and auth header specifics from third-party (dltHub) docs. Exact rate limits, credit pricing, and the full endpoint list remain unverified."
+ }
+]

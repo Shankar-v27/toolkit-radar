@@ -1,0 +1,23 @@
+{
+ "id": 91,
+ "name": "NotebookLM",
+ "category": "AI, Research and Media-native",
+ "auth_methods": [
+  "OAuth2"
+ ],
+ "access": "paid_plan_required",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "narrow",
+  "notes": "v1alpha Discovery Engine endpoints: create/get/list/batchDelete/share notebooks plus add/manage data sources (Docs, Slides, text, web, YouTube). Notebook and source management only; chat/audio-overview generation not exposed in the documented API."
+ },
+ "existing_mcp": {
+  "exists": "community",
+  "notes": "No official Google MCP (open feature request at github.com/google/mcp/issues/19). Many community servers (PleasePrompto/notebooklm-mcp, jacob-bd/notebooklm-mcp-cli, roomi-fields/notebooklm-mcp, etc.), mostly browser-automation against the consumer app rather than a real API."
+ },
+ "composio_toolkit": false,
+ "buildability": {
+  "verdict": "red",
+  "blocker": "Consumer NotebookLM has no public API; the enterprise REST API requires Google Cloud + NotebookLM Enterprise licensing and covers only notebook/source management, not the core Q&A/generation features."
+ }
+}

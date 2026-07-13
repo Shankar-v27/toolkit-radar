@@ -1,0 +1,26 @@
+{
+ "id": 67,
+ "name": "Snowflake",
+ "category": "Developer, Infra and Data platforms",
+ "auth_methods": [
+  "OAuth2",
+  "JWT",
+  "Token",
+  "Other"
+ ],
+ "access": "self_serve_trial",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "broad",
+  "notes": "Two layers: the SQL API (submit any SQL statement over REST \u2014 effectively unbounded capability) and Snowflake REST APIs for management (databases, schemas, warehouses, tasks, users, etc.). Query capability is via SQL, not per-resource endpoints."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Snowflake-managed MCP server (docs.snowflake.com cortex-agents-mcp) is the official, supported path; the earlier open-source Snowflake-Labs/mcp is deprecated in its favor."
+ },
+ "composio_toolkit": true,
+ "buildability": {
+  "verdict": "yellow",
+  "blocker": "No perpetual free tier \u2014 credentials come from a 30-day/credit-limited trial; sustained agent usage requires a paid account. Key-pair/PAT setup is also heavier than a simple API key."
+ }
+}

@@ -1,0 +1,326 @@
+[
+  {
+    "id": 1,
+    "name": "Salesforce",
+    "category": "CRM and Sales",
+    "one_liner": "Market-leading cloud CRM platform for sales, service, and marketing with an extensive customizable object model.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "REST API authorization is via OAuth 2.0 through External Client Apps / Connected Apps (web server, JWT bearer, client credentials, and other OAuth flows). Session IDs from SOAP login also work but OAuth2 is the documented path.",
+    "access": "self_serve_free",
+    "access_notes": "Free Developer Edition org is self-serve at developer.salesforce.com/signup, free forever, and includes full API access (5 MB data storage limit). Production API access otherwise requires Enterprise Edition or API add-on.",
+    "api_surface": {
+      "type": "REST+GraphQL",
+      "breadth": "broad",
+      "notes": "REST API covers hundreds of sObjects plus query (SOQL), search, and composite resources; SOAP, Bulk, and GraphQL APIs also exist. Docs span API versions 30.0-67.0."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Salesforce Hosted MCP Servers are GA (for Enterprise Edition orgs and above) and the open-source official Salesforce DX MCP server lives at github.com/salesforcecli/mcp; many community servers also exist (e.g. tsmztech/mcp-server-salesforce)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_rest.htm"},
+      {"claim": "access", "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart_dev_org.htm"},
+      {"claim": "mcp", "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/salesforce"}
+    ],
+    "confidence": "high",
+    "open_questions": "Hosted MCP servers require Enterprise Edition+; unclear if they work against a free Developer Edition org (the open-source DX MCP server does)."
+  },
+  {
+    "id": 2,
+    "name": "HubSpot",
+    "category": "CRM and Sales",
+    "one_liner": "All-in-one CRM, marketing, sales, and service platform with a free CRM tier and large app ecosystem.",
+    "auth_methods": ["OAuth2", "Token", "API key"],
+    "auth_notes": "OAuth 2.0 is required for multi-account (marketplace) apps; static private-app access tokens cover single-account use; a developer API key (hapikey) is used only for certain developer-account features; legacy account-wide API keys are sunset.",
+    "access": "self_serve_free",
+    "access_notes": "Free app developer account plus up to 10 free developer test accounts (90-day renewable enterprise-feature trial) are self-serve and support API calls; the free CRM tier also allows private app tokens.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "CRM objects (contacts, companies, deals, tickets, products, quotes, etc.), engagements, marketing, CMS, automation, webhooks; Composio wraps 244 tools for it."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official remote CRM MCP server at mcp.hubspot.com (GA April 2026) plus a local Developer MCP server for app/CMS development (GA Feb 2026); community servers also exist."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.hubspot.com/docs/api/intro-to-auth"},
+      {"claim": "access", "url": "https://developers.hubspot.com/docs/getting-started/account-types"},
+      {"claim": "mcp", "url": "https://developers.hubspot.com/ai-tools/mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/hubspot"}
+    ],
+    "confidence": "high",
+    "open_questions": ""
+  },
+  {
+    "id": 3,
+    "name": "Pipedrive",
+    "category": "CRM and Sales",
+    "one_liner": "Sales-focused CRM built around visual deal pipelines for small and mid-size sales teams.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "Personal API token sent in the x-api-token header (one active token per user) for direct integrations; OAuth 2.0 (register app in Developer Hub / Marketplace) for distributed apps.",
+    "access": "self_serve_free",
+    "access_notes": "Free developer sandbox account (a full Pipedrive company account, 5 seats) is self-serve via a signup form at developers.pipedrive.com; sandboxes are deactivated if no app is created within 45 days / published within 6 months. Production plans are paid with a free trial.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "v1 and v2 REST APIs covering deals, leads, persons, organizations, activities, products, pipelines, webhooks and more; Composio wraps 398 tools."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Pipedrive launched a native (vendor-hosted) MCP server in June 2026 using OAuth; multiple community servers on GitHub (e.g. WillDent/pipedrive-mcp-server, a 155-tool open-source server)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://pipedrive.readme.io/docs/core-api-concepts-authentication"},
+      {"claim": "access", "url": "https://pipedrive.readme.io/docs/developer-sandbox-account"},
+      {"claim": "mcp", "url": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/pipedrive"}
+    ],
+    "confidence": "high",
+    "open_questions": "Sandbox inactivity rules (45 days / 6 months) mean long-lived test credentials require some app activity."
+  },
+  {
+    "id": 4,
+    "name": "Attio",
+    "category": "CRM and Sales",
+    "one_liner": "Modern, data-model-flexible CRM aimed at startups and go-to-market teams, with real-time syncing and enrichment.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "Workspace-scoped access tokens (API keys) sent as Bearer tokens, generated self-serve in Workspace Settings > Developers; OAuth 2.0 is available and required only for published multi-workspace integrations.",
+    "access": "self_serve_free",
+    "access_notes": "Free plan (up to 3 seats, no credit card) includes API and webhook access, which the pricing page lists across all tiers.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "Public JSON REST API covering objects, records, lists, entries, notes, tasks, comments, webhooks, with filtering/sorting/pagination; Composio wraps 99 tools."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official vendor server found; several community GitHub servers (kesslerio/attio-mcp-server is the most complete; also hmk/attio-mcp-server, redriverwest/attio-mcp)."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.attio.com/rest-api/overview"},
+      {"claim": "auth", "url": "https://attio.com/help/apps/other-apps/generating-an-api-key"},
+      {"claim": "access", "url": "https://attio.com/pricing"},
+      {"claim": "mcp", "url": "https://github.com/kesslerio/attio-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/attio"}
+    ],
+    "confidence": "high",
+    "open_questions": "Exact rate limits per plan not checked; API key generation help page was seen in search results but not fetched directly."
+  },
+  {
+    "id": 5,
+    "name": "Twenty",
+    "category": "CRM and Sales",
+    "one_liner": "Open-source, self-hostable CRM ('the open alternative to Salesforce') with schema-driven REST and GraphQL APIs.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "API keys created in Settings > API & Webhooks, sent as 'Authorization: Bearer YOUR_API_KEY'; keys can be scoped to roles. Docs also mention OAuth support for integrations.",
+    "access": "self_serve_free",
+    "access_notes": "Fully open source (github.com/twentyhq/twenty, 52.9k stars) and self-hostable via Docker Compose for free; cloud version also available. API keys are self-serve in-app.",
+    "api_surface": {
+      "type": "REST+GraphQL",
+      "breadth": "moderate",
+      "notes": "Core API (CRUD on people, companies, opportunities, custom objects) and Metadata API (schema management), both in REST and GraphQL, auto-generated per workspace schema; ~100 req/min rate limit."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official server; multiple community servers on GitHub (mhenry3164/twenty-crm-mcp-server, jezweb/twenty-mcp with OAuth 2.1, Jdu278/twenty-mcp-server, etc.); an open issue on twentyhq/twenty requests a first-party one."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://docs.twenty.com/developers/extend/api"},
+      {"claim": "access", "url": "https://github.com/twentyhq/twenty"},
+      {"claim": "api_surface", "url": "https://docs.twenty.com/developers/introduction"},
+      {"claim": "mcp", "url": "https://github.com/mhenry3164/twenty-crm-mcp-server"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/twenty"}
+    ],
+    "confidence": "high",
+    "open_questions": "composio.dev/toolkits/twenty returns 404, so no toolkit assumed; exact license variant (AGPL vs enterprise dual-license split) not confirmed from the repo page."
+  },
+  {
+    "id": 6,
+    "name": "Podio",
+    "category": "CRM and Sales",
+    "one_liner": "Customizable work-management/CRM platform (now under Progress) where teams build their own apps, workspaces, and workflows.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "All access is OAuth2 with four flows: server-side, client-side, username/password (resource owner), and app authentication for single-app scripts. Register an app on the API key page to get client ID/secret; tokens sent as 'Authorization: OAuth2 ACCESS_TOKEN', 8h expiry with refresh tokens.",
+    "access": "self_serve_free",
+    "access_notes": "Free plan ($0, up to 5 users) exists and all plans include 1,000 API calls/hour baseline (paid add-ons up to 50,000/hour); API client registration is self-serve for account holders.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "Long-standing REST API covering apps, items, tasks, workspaces, files, comments, contacts, flows, webhooks, etc."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Vendor-hosted MCP server at mcp.podio.com with 22 tools, documented in the official Podio (ShareFile/Progress) docs; third-party hosted options (Zapier, Pipedream) also exist."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developers.podio.com/authentication"},
+      {"claim": "access", "url": "https://www.progress.com/podio/pricing"},
+      {"claim": "mcp", "url": "https://docs.sharefile.com/en-us/podio/using-podio/general-features/podio-mcp-server.html"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/podio"}
+    ],
+    "confidence": "high",
+    "open_questions": "composio.dev/toolkits/podio returns 404, so no toolkit assumed. Podio's long-term roadmap under Progress (product is in maintenance-ish mode per community chatter) not verified from official sources."
+  },
+  {
+    "id": 7,
+    "name": "Zoho CRM",
+    "category": "CRM and Sales",
+    "one_liner": "Full-featured CRM within the Zoho suite, covering sales automation, workflows, and analytics for SMB to enterprise.",
+    "auth_methods": ["OAuth2"],
+    "auth_notes": "API v8 uses OAuth 2.0 exclusively; no API keys. Clients (server-based, client-based, mobile, self-client) are registered self-serve in the Zoho Developer Console (api-console.zoho.com); endpoints are data-center specific.",
+    "access": "self_serve_free",
+    "access_notes": "Forever-free edition (up to 3 users) includes API access with 5,000 API calls/day; paid plans have free trials. OAuth client registration in the API console is self-serve.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "v8 REST APIs across standard/custom modules plus bulk read/write, notifications (webhooks), COQL query API, and metadata APIs. Composio's Zoho toolkit currently wraps only 14 tools."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official Zoho MCP platform (zoho.com/mcp) with four composable Zoho CRM MCP servers (Data Insights, Data Operations, Modules, Workflow & Automation), authenticated via OAuth; community servers also exist."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "green",
+      "blocker": "none"
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html"},
+      {"claim": "auth", "url": "https://www.zoho.com/crm/developer/docs/api/v8/register-client.html"},
+      {"claim": "access", "url": "https://www.zoho.com/crm/pricing.html"},
+      {"claim": "mcp", "url": "https://www.zoho.com/crm/developer/mcp.html"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/zoho"}
+    ],
+    "confidence": "high",
+    "open_questions": "Composio's toolkit slug is 'zoho' (generic, 14 CRM tools) rather than a dedicated deep Zoho CRM toolkit; API call limits on paid tiers not itemized on the pricing page."
+  },
+  {
+    "id": 8,
+    "name": "Close",
+    "category": "CRM and Sales",
+    "one_liner": "Sales-engagement CRM for SMBs with built-in calling, email, and SMS sequences.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "API keys for scripts/internal use (passed via HTTP Basic auth as the username) and OAuth 2.0 for user-facing/marketplace integrations; the hosted MCP endpoint supports OAuth 2.0 Dynamic Client Registration.",
+    "access": "self_serve_trial",
+    "access_notes": "No free plan; 14-day self-serve free trial with no credit card. 'API access + event log API' is listed on all paid plans (Solo $9 to Scale $139/user/mo), and API keys/OAuth are available from the account.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "broad",
+      "notes": "REST API covers leads, contacts, opportunities, activities (calls/email/SMS), sequences, bulk actions, webhooks/event log, reporting; official/community SDKs in Python, Node, Ruby, PHP, Go."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Official hosted MCP server at mcp.close.com/mcp (HTTP streamable, OAuth 2.0 DCR), documented at developer.close.com/mcp and help.close.com; community CLI/MCP projects also exist."
+    },
+    "composio_toolkit": true,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "No free tier — API credentials only via 14-day trial, then a paid plan is required for ongoing access."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.close.com/"},
+      {"claim": "access", "url": "https://www.close.com/pricing"},
+      {"claim": "mcp", "url": "https://developer.close.com/mcp"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/close"}
+    ],
+    "confidence": "high",
+    "open_questions": "Pricing page does not explicitly confirm API keys are issued during the trial period (strongly implied since API access is on all plans). Composio's Close toolkit is thin (only 6 tools)."
+  },
+  {
+    "id": 9,
+    "name": "Copper",
+    "category": "CRM and Sales",
+    "one_liner": "CRM built natively around Google Workspace, managing contacts, pipelines, and projects from Gmail.",
+    "auth_methods": ["API key", "OAuth2"],
+    "auth_notes": "Developer API uses an API key with custom headers (X-PW-AccessToken, X-PW-Application: developer_api, X-PW-UserEmail); an OAuth 2.0 flow is also documented for integrations.",
+    "access": "self_serve_trial",
+    "access_notes": "Self-serve free trial with instant activation and no credit card; API access ('Developer API') is gated to Professional ($59/seat) and Business ($99/seat) tiers — not Basic/Starter. No free plan.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "JSON REST API over core CRM entities: leads, people, companies, opportunities, projects, tasks, activities, custom fields, webhooks."
+    },
+    "existing_mcp": {
+      "exists": "community",
+      "notes": "No official vendor server found; third-party hosted MCP servers exist via Pipedream, Zapier, Apideck, n8n, viaSocket and similar aggregators (roughly 32-43 operations)."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "yellow",
+      "blocker": "API access requires Professional-tier or higher (trial or paid); no free tier, and the API is plan-gated."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://developer.copper.com/introduction/requests.html"},
+      {"claim": "access", "url": "https://www.copper.com/pricing"},
+      {"claim": "access", "url": "https://support.copper.com/en/articles/9623758-copper-plans-feature-comparison"},
+      {"claim": "mcp", "url": "https://mcp.pipedream.com/app/copper"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/copper"}
+    ],
+    "confidence": "medium",
+    "open_questions": "Not verified whether the free trial provisions a working API key (trial plan tier unclear); sources conflict on whether API starts at Professional (official support article) or Business only (third-party reviews) — official article taken as authoritative. composio.dev/toolkits/copper returns 404."
+  },
+  {
+    "id": 10,
+    "name": "DealCloud",
+    "category": "CRM and Sales",
+    "one_liner": "Intapp's deal and relationship management (CRM) platform for private capital markets and investment banking.",
+    "auth_methods": ["OAuth2", "API key"],
+    "auth_notes": "OAuth2 client credentials grant at POST {siteUrl}/api/rest/v1/oauth/token using client_id plus the user's API key as client_secret, with scopes (data, user_management, publish, ri_import, backup); bearer tokens expire after 15 minutes.",
+    "access": "partner_gated",
+    "access_notes": "Credentials require an existing Intapp DealCloud client site: a site admin must enable the 'API' capability for the user group, then the user generates an API key from their profile. No self-serve signup, trial, or public sandbox; the product is sold via contact-sales.",
+    "api_surface": {
+      "type": "REST",
+      "breadth": "moderate",
+      "notes": "REST API covering schema/metadata, data CRUD with filtering and querying, files, users/groups, publications/events, relationship intelligence, and site backups; Python and C# SDKs."
+    },
+    "existing_mcp": {
+      "exists": "official",
+      "notes": "Search results indicate a vendor DealCloud MCP server entering client preview in July 2026, documented within api.docs.dealcloud.com and gated to existing clients; not independently verified against a fetched vendor page. No community GitHub server found."
+    },
+    "composio_toolkit": false,
+    "buildability": {
+      "verdict": "red",
+      "blocker": "Partner/customer gate: API credentials only exist inside a paid DealCloud client site with admin-enabled API capability; no public sandbox or trial."
+    },
+    "evidence": [
+      {"claim": "auth", "url": "https://api.docs.dealcloud.com/docs/token"},
+      {"claim": "access", "url": "https://api.docs.dealcloud.com/docs/apikeys"},
+      {"claim": "api_surface", "url": "https://api.docs.dealcloud.com/"},
+      {"claim": "composio", "url": "https://composio.dev/toolkits/dealcloud"}
+    ],
+    "confidence": "high",
+    "open_questions": "MCP 'client preview July 2026' claim came from web-search summaries, not a directly fetched Intapp page — treat as provisional. Whether Intapp offers any developer/partner sandbox program was not found in public docs. composio.dev/toolkits/dealcloud returns 404."
+  }
+]

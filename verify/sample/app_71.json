@@ -1,0 +1,24 @@
+{
+ "id": 71,
+ "name": "Notion",
+ "category": "Productivity and Project Management",
+ "auth_methods": [
+  "OAuth2",
+  "Token"
+ ],
+ "access": "self_serve_free",
+ "api_surface": {
+  "type": "REST",
+  "breadth": "moderate",
+  "notes": "REST API covering pages, databases/data sources, blocks, users, comments, and search. Core objects well covered but not every product feature is exposed."
+ },
+ "existing_mcp": {
+  "exists": "official",
+  "notes": "Notion-hosted remote MCP at mcp.notion.com (OAuth, ~13 tools) plus official open-source makenotion/notion-mcp-server; community servers also exist (e.g. suekou/mcp-notion-server)."
+ },
+ "composio_toolkit": true,
+ "buildability": {
+  "verdict": "green",
+  "blocker": "none"
+ }
+}
