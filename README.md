@@ -5,7 +5,7 @@ Take-home for the Composio AI Product Ops Intern role. An agent pipeline researc
 coverage, buildability verdict), verifies its own answers, and publishes the
 findings as a single self-explanatory case-study page.
 
-**Live case study:** see `site/index.html` (deployed via GitHub Pages).
+**Live case study:** see `docs/index.html` (deployed via GitHub Pages).
 
 ## Layout
 
@@ -20,7 +20,7 @@ verify/check_urls.py    loop 1: liveness-check every evidence URL
 verify/verify_sample.py loop 2: adversarial re-check of a stratified sample
 verify/apply_corrections.py  apply human-adjudicated fixes, keep an audit log
 data/results.json       the 100 researched rows (final, post-correction)
-site/index.html         the case study (self-contained, no build step)
+docs/index.html         the case study (self-contained, no build step)
 ```
 
 ## How to run the research agent
