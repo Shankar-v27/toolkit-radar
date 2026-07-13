@@ -5,7 +5,7 @@ Take-home for the Composio AI Product Ops Intern role. An agent pipeline researc
 coverage, buildability verdict), verifies its own answers, and publishes the
 findings as a single self-explanatory case-study page.
 
-**Live case study:** see `docs/index.html` (deployed via GitHub Pages).
+**Live case study:** https://shankar-v27.github.io/toolkit-radar/ (GitHub Pages, served from `docs/`).
 
 ## Layout
 
