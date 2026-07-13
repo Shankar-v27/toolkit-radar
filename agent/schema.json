@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AppResearchRow",
+  "description": "One researched row per app. Every claim must be backed by an evidence URL.",
+  "type": "object",
+  "required": ["id", "name", "category", "one_liner", "auth_methods", "access", "api_surface", "existing_mcp", "composio_toolkit", "buildability", "evidence", "confidence"],
+  "properties": {
+    "id": {"type": "integer"},
+    "name": {"type": "string"},
+    "category": {"type": "string"},
+    "one_liner": {"type": "string", "description": "What the app does, one line"},
+    "auth_methods": {
+      "type": "array",
+      "items": {"enum": ["OAuth2", "API key", "Basic", "Token", "JWT", "HMAC", "AWS SigV4", "Session", "None/Public", "Other"]},
+      "description": "All supported auth methods for the public API"
+    },
+    "auth_notes": {"type": "string"},
+    "access": {
+      "enum": ["self_serve_free", "self_serve_trial", "paid_plan_required", "admin_approval", "partner_gated", "no_public_api"],
+      "description": "self_serve_free: dev can get working credentials free today; self_serve_trial: free trial signup gives creds; paid_plan_required: API only on paid plan; admin_approval: app review / approval process; partner_gated: contact-sales or partnership required; no_public_api: no documented public API"
+    },
+    "access_notes": {"type": "string"},
+    "api_surface": {
+      "type": "object",
+      "required": ["type", "breadth"],
+      "properties": {
+        "type": {"enum": ["REST", "GraphQL", "REST+GraphQL", "SOAP", "gRPC", "SDK/CLI only", "None", "Other"]},
+        "breadth": {"enum": ["broad", "moderate", "narrow", "none"], "description": "broad: 100+ endpoints/objects, covers most product features; moderate: core objects covered; narrow: a few endpoints"},
+        "notes": {"type": "string"}
+      }
+    },
+    "existing_mcp": {
+      "type": "object",
+      "required": ["exists"],
+      "properties": {
+        "exists": {"enum": ["official", "community", "none_found"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "composio_toolkit": {"type": "boolean", "description": "Does composio.dev already list a toolkit for this app"},
+    "buildability": {
+      "type": "object",
+      "required": ["verdict", "blocker"],
+      "properties": {
+        "verdict": {"enum": ["green", "yellow", "red"], "description": "green: agent toolkit buildable today with self-serve creds; yellow: buildable but real friction (approval process, paid plan, narrow API); red: blocked (partner gate, no public API)"},
+        "blocker": {"type": "string", "description": "Main blocker if yellow/red, or 'none'"}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["claim", "url"],
+        "properties": {
+          "claim": {"enum": ["auth", "access", "api_surface", "mcp", "composio", "other"]},
+          "url": {"type": "string"}
+        }
+      }
+    },
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "open_questions": {"type": "string", "description": "Anything the agent could not resolve"}
+  }
+}

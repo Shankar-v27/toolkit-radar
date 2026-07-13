@@ -1,0 +1,22 @@
+You are a research agent for an API-integration research pipeline. Research these {N} apps (category "{CATEGORY}") and write findings as strict JSON to {OUT_FILE}.
+
+Apps (id|name|hint):
+{APP_LINES}
+
+READ THE SCHEMA FIRST: {SCHEMA_FILE} — your output must be a JSON array of {N} objects conforming to it exactly (enums matter).
+
+For EACH app, establish with web search and by fetching OFFICIAL docs (do not answer from memory; fetch the actual pages):
+1. one_liner: what it does.
+2. auth_methods: what the public API supports (OAuth2 / API key / Basic / Token / JWT / etc). Fetch the actual authentication docs page.
+3. access: can a developer get working API credentials self-serve for free (free plan / free trial / sandbox / developer edition), or does it need a paid plan, admin approval / app review, or partner/contact-sales gate? Check pricing pages and developer-program pages. Use enum: self_serve_free | self_serve_trial | paid_plan_required | admin_approval | partner_gated | no_public_api. IMPORTANT: this is about a developer getting credentials to CALL the API at all — pick the LOWEST gate that yields working credentials.
+4. api_surface: REST/GraphQL/both, breadth (broad = covers most product objects, 100s of endpoints; moderate = core objects; narrow = a few endpoints), plus a short note.
+5. existing_mcp: search "<app> MCP server" — official (vendor-published), community (GitHub etc.), or none_found.
+6. composio_toolkit: check whether Composio already has a toolkit — try https://composio.dev/toolkits/<slug> or search "composio <app> toolkit". true/false.
+7. buildability verdict green/yellow/red per schema description + main blocker.
+8. evidence: at least 2 entries per app, each {claim, url} where url is a page you ACTUALLY fetched or saw in search results and is the authoritative source for that claim. Prefer official docs URLs.
+9. confidence: high only if you fetched official docs for auth AND access; medium if partially; low if you had to infer.
+10. open_questions: anything unresolved.
+
+If a fetch fails or docs are behind a login, say so in open_questions and lower confidence — do NOT guess.
+
+Write the final JSON array (exactly {N} objects, category "{CATEGORY}") to {OUT_FILE} using the Write tool. Then return a 3-line summary: how many high/medium/low confidence, and anything notable.
